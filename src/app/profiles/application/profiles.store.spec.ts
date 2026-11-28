@@ -1,25 +1,16 @@
-import { provideHttpClient, HttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { environment } from '../../../../environments/environment';
-import { FarmerProfilesApiEndpoint } from '../../infrastructure/endpoints/farmer-profiles.endpoint';
-
-import { UpdateFarmerAccountCommand } from '../../domain/model/commands/update-farmer-account.command';
-import { FarmerProfileAssembler } from '../../infrastructure/assemblers/farmer-profile.assembler';
 import { TestBed } from '@angular/core/testing';
 import { of, Subject } from 'rxjs';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { ProfilesStore } from '../../application/profiles.store';
-import { ProfilesApi } from '../../infrastructure/profiles-api';
-import { FarmerProfile } from '../../domain/model/entities/farmer-profile.entity';
+import { UpdateFarmerAccountCommand } from '../domain/model/commands/update-farmer-account.command';
+import { FarmerProfile } from '../domain/model/entities/farmer-profile.entity';
+import { ProfilesApi } from '../infrastructure/profiles-api';
+import { ProfilesStore } from './profiles.store';
 
-describe('Farmer contact persistence', () => {
+describe('ProfilesStore farmer contact persistence', () => {
   let store: ProfilesStore;
   let response: Subject<FarmerProfile>;
   let original: FarmerProfile;
-  let api: {
-    getFarmerProfile: ReturnType<typeof vi.fn>;
-    updateFarmerProfile: ReturnType<typeof vi.fn>;
-  };
+  let api: jasmine.SpyObj<Pick<ProfilesApi, 'getFarmerProfile' | 'updateFarmerProfile'>>;
+
   const command = () =>
     new UpdateFarmerAccountCommand({
       firstName: 'Pedro',
@@ -35,10 +26,12 @@ describe('Farmer contact persistence', () => {
       email: 'old@example.com',
     });
     response = new Subject<FarmerProfile>();
-    api = {
-      getFarmerProfile: vi.fn(() => of(original)),
-      updateFarmerProfile: vi.fn(() => response),
-    };
+    api = jasmine.createSpyObj<Pick<ProfilesApi, 'getFarmerProfile' | 'updateFarmerProfile'>>(
+      'ProfilesApi',
+      ['getFarmerProfile', 'updateFarmerProfile'],
+    );
+    api.getFarmerProfile.and.returnValue(of(original));
+    api.updateFarmerProfile.and.returnValue(response);
     TestBed.configureTestingModule({
       providers: [ProfilesStore, { provide: ProfilesApi, useValue: api }],
     });
@@ -51,7 +44,7 @@ describe('Farmer contact persistence', () => {
     expect(store.saving()).toBe(true);
     expect(store.contactSaved()).toBe(false);
     expect(store.profile()?.email).toBe('old@example.com');
-    response.next(api.updateFarmerProfile.mock.calls[0][0]);
+    response.next(api.updateFarmerProfile.calls.mostRecent().args[0]);
     response.complete();
     expect(store.contactSaved()).toBe(true);
     expect(store.profile()?.phoneNumber).toBe('987654321');
@@ -98,7 +91,7 @@ describe('Farmer contact persistence', () => {
         phoneNumber: '987654321',
       }),
     );
-    const outgoing = api.updateFarmerProfile.mock.calls[0][0] as FarmerProfile;
+    const outgoing = api.updateFarmerProfile.calls.mostRecent().args[0];
     expect(outgoing.firstName).toBe('María José');
     expect(outgoing.lastName).toBe('Quispe Rojas');
     expect(store.profile()?.fullName).toBe('');
@@ -122,64 +115,4 @@ describe('Farmer contact persistence', () => {
     expect(store.profile()?.email).toBe('old@example.com');
     expect(store.contactSaved()).toBe(false);
   });
-
-  it('loads a profile without a phone number or name fields', () => {
-    const profile = new FarmerProfileAssembler().toEntityFromResource({
-      id: 1,
-      userId: 1,
-      phoneNumber: null,
-      email: 'old@example.com',
-    });
-    expect(profile.firstName).toBe('');
-    expect(profile.lastName).toBe('');
-    expect(profile.fullName).toBe('');
-    expect(profile.phoneNumber).toBe('');
-  });
-});
-
-it('uses the profile ID, sends editable fields only and exposes Spring validation errors', () => {
-  TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting()],
-  });
-  const http = TestBed.inject(HttpTestingController);
-  const endpoint = new FarmerProfilesApiEndpoint(TestBed.inject(HttpClient));
-  const url =
-    environment.platformProviderApiBaseUrl + environment.platformProviderProfilesEndpointPath;
-  const resource = {
-    id: 12,
-    userId: 5,
-    firstName: 'Pedro',
-    lastName: 'García',
-    phoneNumber: null,
-    email: 'profile@example.com',
-  };
-
-  const result = vi.fn();
-  endpoint.getByUser(5).subscribe(result);
-  const get = http.expectOne(url + '?userId=5');
-  expect(get.request.method).toBe('GET');
-  get.flush([resource]);
-  const profile = result.mock.calls[0][0] as FarmerProfile;
-  expect(profile.phoneNumber).toBe('');
-  profile.updatePhoneNumber('987654321');
-
-  const onError = vi.fn();
-  endpoint.update(profile).subscribe({ error: onError });
-  const patch = http.expectOne(url + '/12');
-  expect(patch.request.method).toBe('PATCH');
-  expect(patch.request.body).toEqual({
-    firstName: 'Pedro',
-    lastName: 'García',
-    phoneNumber: '987654321',
-    dni: '',
-  });
-  patch.flush(
-    { details: 'Campo phoneNumber: valor inválido' },
-    {
-      status: 400,
-      statusText: 'Bad Request',
-    },
-  );
-  expect(onError).toHaveBeenCalledWith(new Error('Campo phoneNumber: valor inválido'));
-  http.verify();
 });

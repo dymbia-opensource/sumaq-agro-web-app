@@ -36,10 +36,7 @@ walk(root);
 for (const file of files) {
   const name = relative(file);
   if (/\/presentation\/views\/[^/]+$/.test(name)) {
-    fail(
-      file,
-      'views must contain view folders; keep styles with their component and move tests to tests/.',
-    );
+    fail(file, 'views must contain view folders; keep styles and specs with their component.');
   }
   if (!file.endsWith('.ts')) continue;
 
@@ -53,8 +50,8 @@ for (const file of files) {
   const from = location(file);
   if (isTest) {
     testCount++;
-    if (name !== 'app.spec.ts' && !name.includes('/tests/')) {
-      fail(file, 'place context tests in tests/unit or tests/integration.');
+    if (!fs.existsSync(file.replace(/\.spec\.ts$/, '.ts'))) {
+      fail(file, 'place each spec next to the file it tests (<name>.spec.ts beside <name>.ts).');
     }
   } else {
     productionCount++;
