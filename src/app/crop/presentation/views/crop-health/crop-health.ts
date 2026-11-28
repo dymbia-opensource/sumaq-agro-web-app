@@ -113,9 +113,9 @@ export class CropHealth implements AfterViewInit, OnDestroy {
       if (this.mapReady()) untracked(() => this.drawSector());
     });
     afterRenderEffect(() => {
-      const metadata = this.imagery.metadata();
-      const index = this.imagery.index();
-      const plot = this.store.selectedPlot();
+      this.imagery.metadata();
+      this.imagery.index();
+      this.store.selectedPlot();
       if (this.mapReady()) untracked(() => this.drawImagery());
     });
   }

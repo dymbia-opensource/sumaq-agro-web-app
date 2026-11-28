@@ -613,7 +613,7 @@ export class CropStore {
           this.loadBulletins(plot!.region);
       },
       onSaved,
-      () => {},
+      () => undefined,
       "crop.errors.save-bulletin",
     );
   }
@@ -844,7 +844,7 @@ export class CropStore {
     );
   }
 
-  applyPrescription(id: number, onSaved: () => void = () => {}): void {
+  applyPrescription(id: number, onSaved: () => void = () => undefined): void {
     this.mutate(
       () => {
         const prescription = this.prescriptions().find((rx) => rx.id === id);
@@ -857,7 +857,7 @@ export class CropStore {
           items.map((rx) => (rx.id === id ? saved : rx)),
         ),
       onSaved,
-      () => {},
+      () => undefined,
       "crop.errors.apply-prescription",
     );
   }
