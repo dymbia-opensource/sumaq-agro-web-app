@@ -32,7 +32,7 @@ export class PasswordRecoveryApiEndpoint {
    */
   requestReset = (command: RequestPasswordResetCommand): Observable<void> =>
     this.http.post<void>(
-      `${passwordRecoveryApiEndpointUrl}/request`,
+      `${passwordRecoveryApiEndpointUrl}/requests`,
       this.assembler.toRecoveryRequestFromCommand(command),
     );
 
@@ -43,7 +43,7 @@ export class PasswordRecoveryApiEndpoint {
    */
   reset = (command: ResetPasswordCommand): Observable<void> =>
     this.http.post<void>(
-      `${passwordRecoveryApiEndpointUrl}/reset`,
+      `${passwordRecoveryApiEndpointUrl}/resets`,
       this.assembler.toResetRequestFromCommand(command),
     );
 }
