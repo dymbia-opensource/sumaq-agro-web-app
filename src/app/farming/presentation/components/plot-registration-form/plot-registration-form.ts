@@ -55,7 +55,7 @@ export class PlotRegistrationForm {
   readonly submitted = output<PlotRegistrationData>();
 
   /** The producer leaves without saving. */
-  readonly cancel = output<void>();
+  readonly cancelled = output<void>();
 
   /**
    * Form group for the plot registration form.

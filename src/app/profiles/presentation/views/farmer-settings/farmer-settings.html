@@ -4,36 +4,45 @@
 
 <header class="settings-header">
   <h1>{{ (isFarmer() ? 'profiles.settings.title' : 'layout.profile') | translate }}</h1>
-  <p>{{ (isFarmer() ? 'profiles.settings.subtitle' : 'profiles.settings.account-subtitle') | translate }}</p>
+  <p>
+    {{
+      (isFarmer() ? 'profiles.settings.subtitle' : 'profiles.settings.account-subtitle') | translate
+    }}
+  </p>
 </header>
 
 <!-- The help manuals walk through the producer's pages only. -->
 @if (isFarmer()) {
-<nav class="settings-tabs" [attr.aria-label]="'profiles.settings.title' | translate">
-  <button
-    mat-stroked-button
-    [class.active-tab]="tab() === 'account'"
-    [attr.aria-current]="tab() === 'account' ? 'page' : null"
-    (click)="tab.set('account')"
-  >
-    <mat-icon>person</mat-icon>{{ 'profiles.settings.account-tab' | translate }}
-  </button>
-  <button
-    mat-stroked-button
-    [class.active-tab]="tab() === 'help'"
-    [attr.aria-current]="tab() === 'help' ? 'page' : null"
-    (click)="tab.set('help')"
-  >
-    <mat-icon>help_outline</mat-icon>{{ 'profiles.settings.help-tab' | translate }}
-  </button>
-</nav>
+  <nav class="settings-tabs" [attr.aria-label]="'profiles.settings.title' | translate">
+    <button
+      mat-stroked-button
+      [class.active-tab]="tab() === 'account'"
+      [attr.aria-current]="tab() === 'account' ? 'page' : null"
+      (click)="tab.set('account')"
+    >
+      <mat-icon>person</mat-icon>{{ 'profiles.settings.account-tab' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      [class.active-tab]="tab() === 'help'"
+      [attr.aria-current]="tab() === 'help' ? 'page' : null"
+      (click)="tab.set('help')"
+    >
+      <mat-icon>help_outline</mat-icon>{{ 'profiles.settings.help-tab' | translate }}
+    </button>
+  </nav>
 }
 @if (tab() === 'account') {
   <mat-card class="profile-summary"
     ><mat-card-content>
       <mat-icon>account_circle</mat-icon>
       <div>
-        <h2>{{ (isFarmer() ? 'profiles.settings.profile-title' : 'profiles.settings.account-title') | translate }}</h2>
+        <h2>
+          {{
+            (isFarmer() ? 'profiles.settings.profile-title' : 'profiles.settings.account-title')
+              | translate
+          }}
+        </h2>
         @if (profile()?.fullName || session.activeUser()?.displayName; as name) {
           <p class="profile-name">{{ name }}</p>
         }

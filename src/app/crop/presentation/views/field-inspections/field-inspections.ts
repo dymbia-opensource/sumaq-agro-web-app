@@ -144,7 +144,7 @@ export class FieldInspections {
         this.savedMessage.set('crop.inspection-completed');
         this.saved.set(true);
       },
-      () => {},
+      () => undefined,
     );
   }
 }

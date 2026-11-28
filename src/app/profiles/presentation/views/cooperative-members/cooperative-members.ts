@@ -1,4 +1,3 @@
-import { CooperativeMember } from '../../../domain/model/entities/cooperative-member.entity';
 import { FarmingStore } from '../../../../farming/application/farming.store';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -19,7 +18,10 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, finalize, map, of, startWith, switchMap } from 'rxjs';
 import { IamStore } from '../../../../iam/application/iam.store';
-import { Breadcrumb, PageHeader } from '../../../../shared/presentation/components/page-header/page-header';
+import {
+  Breadcrumb,
+  PageHeader,
+} from '../../../../shared/presentation/components/page-header/page-header';
 import { PlotAdvisorAssignment } from '../../components/plot-advisor-assignment/plot-advisor-assignment';
 import { ProfilesApi } from '../../../infrastructure/profiles-api';
 import { ProfilesStore } from '../../../application/profiles.store';
@@ -95,9 +97,9 @@ export class CooperativeMembers {
   /** Producer account found by email; the member is linked to it when he is saved. */
   protected readonly candidate = signal<MemberCandidate | null>(null);
   /** Outcome of the last lookup, shown under the email field. */
-  protected readonly lookupResult = signal<'found' | 'not-found' | 'already-member' | 'error' | null>(
-    null,
-  );
+  protected readonly lookupResult = signal<
+    'found' | 'not-found' | 'already-member' | 'error' | null
+  >(null);
   protected readonly lookingUp = signal(false);
 
   constructor() {

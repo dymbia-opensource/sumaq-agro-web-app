@@ -23,7 +23,8 @@ import {
  * Result of the last payment attempt, shown in the last step of the checkout.
  * Mercado Pago can also leave a payment PENDING (for example, cash payments).
  */
-export type PaymentResult = PaymentStatus.COMPLETED | PaymentStatus.REJECTED | PaymentStatus.PENDING;
+export type PaymentResult =
+  PaymentStatus.COMPLETED | PaymentStatus.REJECTED | PaymentStatus.PENDING;
 
 /**
  * Holds the Subscriptions and Payments state and coordinates its behavior.
@@ -246,7 +247,10 @@ export class SubscriptionsStore {
   };
 
   /** Submits a demo payment (`dev` profile only) and refreshes the data recorded by Spring. */
-  submitPayment = (outcome: PaymentStatus.COMPLETED | PaymentStatus.REJECTED, userId: number): void => {
+  submitPayment = (
+    outcome: PaymentStatus.COMPLETED | PaymentStatus.REJECTED,
+    userId: number,
+  ): void => {
     const plan = this.selectedPlanSignal();
     if (!plan || this.iam.activeUser()?.id !== userId || this.processingSignal()) return;
 

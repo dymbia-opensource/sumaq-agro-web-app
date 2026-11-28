@@ -3,15 +3,21 @@
     <mat-progress-bar mode="indeterminate" [attr.aria-label]="'common.loading' | translate" />
   }
   @if (responsibility(); as current) {
-    <p>{{ 'profiles.cooperative.supervision.in-charge' | translate }} <strong>{{ advisorName() ?? '#' + current.advisorUserId }}</strong></p>
+    <p>
+      {{ 'profiles.cooperative.supervision.in-charge' | translate }}
+      <strong>{{ advisorName() ?? '#' + current.advisorUserId }}</strong>
+    </p>
   } @else if (!loading() && !error()) {
     <p>{{ 'profiles.cooperative.supervision.none' | translate }}</p>
   }
   <div class="controls">
     <mat-form-field appearance="outline">
       <mat-label>{{ 'profiles.cooperative.supervision.agronomist' | translate }}</mat-label>
-      <mat-select [ngModel]="selected()" (ngModelChange)="selected.set($event)"
-        [disabled]="loading() || saving() || team().length === 0">
+      <mat-select
+        [ngModel]="selected()"
+        (ngModelChange)="selected.set($event)"
+        [disabled]="loading() || saving() || team().length === 0"
+      >
         @for (advisor of team(); track advisor.userId) {
           <mat-option [value]="advisor.userId">{{ advisor.name }}</mat-option>
         }
@@ -20,7 +26,14 @@
         <mat-hint>{{ 'profiles.cooperative.supervision.no-team' | translate }}</mat-hint>
       }
     </mat-form-field>
-    <button mat-flat-button type="button" [disabled]="!validId() || loading() || saving() || selected() === responsibility()?.advisorUserId" (click)="assign()">
+    <button
+      mat-flat-button
+      type="button"
+      [disabled]="
+        !validId() || loading() || saving() || selected() === responsibility()?.advisorUserId
+      "
+      (click)="assign()"
+    >
       {{ 'profiles.cooperative.supervision.assign' | translate }}
     </button>
   </div>

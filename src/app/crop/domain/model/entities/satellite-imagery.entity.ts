@@ -1,5 +1,5 @@
-import { SatelliteIndex } from "../valueobjects/satellite-index";
-import { requireDate, requireId } from "../validation";
+import { SatelliteIndex } from '../valueobjects/satellite-index';
+import { requireDate, requireId } from '../validation';
 
 /** Available raster layers belonging to exactly one persisted observation. */
 export class SatelliteImagery {
@@ -22,9 +22,9 @@ export class SatelliteImagery {
     if (
       !props.source?.trim() ||
       !Array.isArray(props.availableIndices) ||
-      props.availableIndices.some((index) => !["NDVI", "NDWI"].includes(index))
+      props.availableIndices.some((index) => !['NDVI', 'NDWI'].includes(index))
     )
-      throw new Error("crop.errors.invalid-data");
+      throw new Error('crop.errors.invalid-data');
     this.observationId = props.observationId;
     this.plotId = props.plotId;
     this.capturedAt = props.capturedAt;

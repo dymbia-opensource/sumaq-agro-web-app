@@ -16,7 +16,8 @@ export const iamGuard: CanActivateFn & CanActivateChildFn = (route, state) => {
   const router = inject(Router);
   store.checkSessionExpiration();
   const user = store.activeUser();
-  if (!user) return router.createUrlTree(['/iam/sign-in'], { queryParams: { returnUrl: state.url } });
+  if (!user)
+    return router.createUrlTree(['/iam/sign-in'], { queryParams: { returnUrl: state.url } });
   const allowedRoles = route.data['roles'] as readonly UserRole[] | undefined;
   if (allowedRoles && !allowedRoles.includes(user.experience)) {
     return router.parseUrl(user.initialRoute);

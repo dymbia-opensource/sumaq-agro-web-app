@@ -26,7 +26,10 @@ mat-card.plot-card {
   border-radius: 16px !important;
   box-shadow: 0 2px 6px rgba(24, 34, 30, 0.05) !important;
   overflow: hidden;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 mat-card.plot-card:hover {

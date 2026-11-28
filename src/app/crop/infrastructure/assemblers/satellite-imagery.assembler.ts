@@ -1,5 +1,5 @@
-import { SatelliteImagery } from "../../domain/model/entities/satellite-imagery.entity";
-import { SatelliteImageryResource } from "../responses/satellite-imagery.response";
+import { SatelliteImagery } from '../../domain/model/entities/satellite-imagery.entity';
+import { SatelliteImageryResource } from '../responses/satellite-imagery.response';
 
 export class SatelliteImageryAssembler {
   toEntityFromResource(resource: SatelliteImageryResource): SatelliteImagery {

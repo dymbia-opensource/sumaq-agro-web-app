@@ -60,7 +60,7 @@ label {
   text-align: start;
 }
 
-.batch[aria-pressed="true"] {
+.batch[aria-pressed='true'] {
   background: #e3f0e4;
   border-color: #1a7f37;
 }
@@ -69,7 +69,7 @@ label {
   font-weight: 600;
 }
 
-input:not([type="checkbox"]),
+input:not([type='checkbox']),
 select {
   box-sizing: border-box;
   min-height: 2.5rem;
@@ -96,11 +96,11 @@ dd {
   margin: 0;
 }
 
-[role="alert"] {
+[role='alert'] {
   color: #a1231f;
 }
 
-[role="status"] {
+[role='status'] {
   color: #176834;
 }
 

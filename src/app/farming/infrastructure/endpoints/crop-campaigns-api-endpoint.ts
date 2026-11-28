@@ -37,7 +37,9 @@ export class CropCampaignsApiEndpoint extends BaseApiEndpoint<
   }
 
   override create(campaign: CropCampaign): Observable<CropCampaign> {
+    /* eslint-disable @typescript-eslint/no-unused-vars -- id and status are set by the API */
     const { id, status, ...body } = this.assembler.toResourceFromEntity(campaign);
+    /* eslint-enable @typescript-eslint/no-unused-vars */
     return this.http
       .post<CropCampaignResource>(this.endpointUrl, body)
       .pipe(map(this.assembler.toEntityFromResource));

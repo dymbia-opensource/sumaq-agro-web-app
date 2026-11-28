@@ -42,11 +42,13 @@ export class CooperativesApiEndpoint extends BaseApiEndpoint<
   }
 
   override update(cooperative: Cooperative, id: number | string): Observable<Cooperative> {
+    /* eslint-disable @typescript-eslint/no-unused-vars -- the id and the manager cannot be changed */
     const {
       id: _id,
       managerUserId: _manager,
       ...body
     } = this.assembler.toResourceFromEntity(cooperative);
+    /* eslint-enable @typescript-eslint/no-unused-vars */
     return this.http
       .put<CooperativeResource>(this.endpointUrl + '/' + id, body)
       .pipe(map((resource) => this.assembler.toEntityFromResource(resource)));

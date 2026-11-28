@@ -1,4 +1,4 @@
-import { SatelliteIndex } from "../../domain/model/valueobjects/satellite-index";
+import { SatelliteIndex } from '../../domain/model/valueobjects/satellite-index';
 
 export interface SatelliteImageryResource {
   observationId: number;

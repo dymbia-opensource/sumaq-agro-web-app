@@ -62,9 +62,7 @@ export class CampaignFinances {
   readonly syncing = this.store.syncing;
 
   // UI state
-  protected readonly breadcrumbs: Breadcrumb[] = [
-    { label: 'option.expenses' },
-  ];
+  protected readonly breadcrumbs: Breadcrumb[] = [{ label: 'option.expenses' }];
 
   /** One link per expense type; each one opens its own route. */
   protected readonly expenseLinks = [

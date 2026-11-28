@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { catchError, map, Observable, of, throwError } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { BaseApiEndpoint } from '../../../shared/infrastructure/base-api-endpoint';
 import { RecordDailyLaborExpenseCommand } from '../../domain/model/commands/record-daily-labor-expense.command';
@@ -100,7 +100,10 @@ export class CampaignLedgersApiEndpoint extends BaseApiEndpoint<
    * @param request - Both yields.
    * @returns The recalculated ledger.
    */
-  estimateYield(ledgerId: number, request: EstimateCampaignYieldRequest): Observable<CampaignLedger> {
+  estimateYield(
+    ledgerId: number,
+    request: EstimateCampaignYieldRequest,
+  ): Observable<CampaignLedger> {
     return this.http
       .put<CampaignLedgerResource>(`${this.endpointUrl}/${ledgerId}/yield-estimate`, request)
       .pipe(map((resource) => this.assembler.toEntityFromResource(resource)));

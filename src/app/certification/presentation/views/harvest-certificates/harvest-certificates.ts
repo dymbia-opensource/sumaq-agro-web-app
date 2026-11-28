@@ -23,7 +23,16 @@ import { QualityCertificate } from '../../../domain/model/entities/quality-certi
  */
 @Component({
   selector: 'app-harvest-certificates',
-  imports: [FormsModule, DatePipe, DecimalPipe, RouterLink, TranslatePipe, MatButtonModule, MatProgressBarModule, PageHeader],
+  imports: [
+    FormsModule,
+    DatePipe,
+    DecimalPipe,
+    RouterLink,
+    TranslatePipe,
+    MatButtonModule,
+    MatProgressBarModule,
+    PageHeader,
+  ],
   providers: [CertificationStore],
   templateUrl: './harvest-certificates.html',
   styleUrl: './harvest-certificates.css',
@@ -107,7 +116,11 @@ export class HarvestCertificates {
 
   protected register(): void {
     const { memberId, plotId, batchCode, cropType, harvestedOn } = this.form;
-    if (memberId === null || plotId === null || !this.plots().items.some((plot) => plot.id === plotId))
+    if (
+      memberId === null ||
+      plotId === null ||
+      !this.plots().items.some((plot) => plot.id === plotId)
+    )
       return;
     this.store.registerBatch({ batchCode, memberId, plotId, cropType, harvestedOn }, (batch) =>
       this.selectBatch(batch.batchId),
