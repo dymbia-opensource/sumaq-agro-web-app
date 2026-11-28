@@ -28,11 +28,7 @@ export type IamError =
 
 /** Reasons a password recovery step can fail; each one has its own translation. */
 export type PasswordRecoveryError =
-  | 'INVALID_LINK'
-  | 'RATE_LIMITED'
-  | 'CONNECTION_ERROR'
-  | 'REQUEST_REJECTED'
-  | 'UNEXPECTED_ERROR';
+  'INVALID_LINK' | 'RATE_LIMITED' | 'CONNECTION_ERROR' | 'REQUEST_REJECTED' | 'UNEXPECTED_ERROR';
 
 /** Keys of the session kept in `localStorage`, so a reload does not sign the user out. */
 const TOKEN_KEY = 'token';
@@ -160,7 +156,8 @@ export class IamStore {
       next: (signInResource) => {
         this.saveSession(signInResource);
         this.loadingSignal.set(false);
-        const isSafeReturnUrl = !!returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//');
+        const isSafeReturnUrl =
+          !!returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//');
         const destination = isSafeReturnUrl
           ? returnUrl
           : (this.activeUser()?.initialRoute ?? '/iam/sign-in');

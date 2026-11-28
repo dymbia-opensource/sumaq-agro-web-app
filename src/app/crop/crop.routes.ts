@@ -10,9 +10,7 @@ export const agriculturalAlerts = () =>
   );
 
 export const diagnosisInbox = () =>
-  import('./presentation/views/diagnosis-inbox/diagnosis-inbox').then(
-    (m) => m.DiagnosisInbox,
-  );
+  import('./presentation/views/diagnosis-inbox/diagnosis-inbox').then((m) => m.DiagnosisInbox);
 
 const fieldInspections = () =>
   import('./presentation/views/field-inspections/field-inspections').then(
@@ -20,9 +18,7 @@ const fieldInspections = () =>
   );
 
 const prescriptions = () =>
-  import('./presentation/views/prescriptions/prescriptions').then(
-    (m) => m.Prescriptions,
-  );
+  import('./presentation/views/prescriptions/prescriptions').then((m) => m.Prescriptions);
 
 const pestReportForm = () =>
   import('./presentation/views/pest-report-form/pest-report-form').then((m) => m.PestReportForm);
@@ -45,9 +41,7 @@ export const cropRoutes: Routes = [
         path: 'assigned-plots',
         data: { roles: ['AGRONOMIST'] },
         loadComponent: () =>
-          import('./presentation/views/advisor-plots/advisor-plots').then(
-            (m) => m.AdvisorPlots,
-          ),
+          import('./presentation/views/advisor-plots/advisor-plots').then((m) => m.AdvisorPlots),
         title: 'option.assigned-plots',
       },
       {
@@ -81,9 +75,7 @@ export const cropRoutes: Routes = [
       {
         path: 'pest-reports/:id',
         loadComponent: () =>
-          import('./presentation/views/farmer-case/farmer-case').then(
-            (m) => m.FarmerCase,
-          ),
+          import('./presentation/views/farmer-case/farmer-case').then((m) => m.FarmerCase),
         title: 'crop.case.title',
       },
       {

@@ -43,14 +43,18 @@ export class Toolbar {
   protected readonly query = signal('');
   protected readonly searchLoading = this.crop.scopeLoading;
   protected readonly plotMatches = computed(() => {
-    const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const normalize = (value: string) =>
+      value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
     const query = normalize(this.query().trim());
     if (!query) return [];
     const matches = this.crop.plots().filter((plot) => normalize(plot.name).includes(query));
-    return matches.sort((a, b) =>
-      Number(normalize(b.name) === query) - Number(normalize(a.name) === query) ||
-      a.name.localeCompare(b.name),
-    ).slice(0, 8);
+    return matches
+      .sort(
+        (a, b) =>
+          Number(normalize(b.name) === query) - Number(normalize(a.name) === query) ||
+          a.name.localeCompare(b.name),
+      )
+      .slice(0, 8);
   });
 
   protected openPlot(plotId: number, input: HTMLInputElement): void {

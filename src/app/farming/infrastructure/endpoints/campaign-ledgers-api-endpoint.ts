@@ -100,7 +100,10 @@ export class CampaignLedgersApiEndpoint extends BaseApiEndpoint<
    * @param request - Both yields.
    * @returns The recalculated ledger.
    */
-  estimateYield(ledgerId: number, request: EstimateCampaignYieldRequest): Observable<CampaignLedger> {
+  estimateYield(
+    ledgerId: number,
+    request: EstimateCampaignYieldRequest,
+  ): Observable<CampaignLedger> {
     return this.http
       .put<CampaignLedgerResource>(`${this.endpointUrl}/${ledgerId}/yield-estimate`, request)
       .pipe(map((resource) => this.assembler.toEntityFromResource(resource)));

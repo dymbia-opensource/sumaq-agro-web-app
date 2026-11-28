@@ -1,8 +1,5 @@
 @if (store.observationsLoading() || store.importingObservation()) {
-<mat-progress-bar
-  mode="indeterminate"
-  [attr.aria-label]="'common.loading' | translate"
-/>
+  <mat-progress-bar mode="indeterminate" [attr.aria-label]="'common.loading' | translate" />
 }
 <header class="view-header">
   <div>
@@ -18,29 +15,40 @@
   />
 </header>
 @if (store.observationsError(); as error) {
-<mat-card appearance="outlined" role="alert"
-  ><mat-card-content><p>{{ error | translate }}</p></mat-card-content></mat-card
->
-} @else if (!store.observationsLoading()) { @if (!store.selectedPlot()) {
-<p role="status">{{ 'crop.no-plots' | translate }}</p>
-} @else if (!store.selectedPlot()!.hasPolygon) {
-<p role="status">{{ 'crop.no-polygon' | translate }}</p>
-} @else if (!store.latestObservation() && !store.importingObservation()) {
-<p role="status">{{ 'crop.no-observations' | translate }}</p>
-} } @if (store.importingObservation()) {
-<p role="status">{{ 'crop.searching-observation-detail' | translate }}</p>
-} @if (store.canImportObservation()) {
-<button
-  mat-stroked-button
-  type="button"
-  [disabled]="store.importingObservation() || store.observationsLoading()"
-  (click)="store.importLatestObservation()"
->
-  {{ (store.importingObservation() ? 'crop.searching-observation' :
-  'crop.import-latest-observation') | translate }}
-</button>
-} @if (store.importError(); as error) {
-<p role="status">{{ error | translate }}</p>
+  <mat-card appearance="outlined" role="alert"
+    ><mat-card-content
+      ><p>{{ error | translate }}</p></mat-card-content
+    ></mat-card
+  >
+} @else if (!store.observationsLoading()) {
+  @if (!store.selectedPlot()) {
+    <p role="status">{{ 'crop.no-plots' | translate }}</p>
+  } @else if (!store.selectedPlot()!.hasPolygon) {
+    <p role="status">{{ 'crop.no-polygon' | translate }}</p>
+  } @else if (!store.latestObservation() && !store.importingObservation()) {
+    <p role="status">{{ 'crop.no-observations' | translate }}</p>
+  }
+}
+@if (store.importingObservation()) {
+  <p role="status">{{ 'crop.searching-observation-detail' | translate }}</p>
+}
+@if (store.canImportObservation()) {
+  <button
+    mat-stroked-button
+    type="button"
+    [disabled]="store.importingObservation() || store.observationsLoading()"
+    (click)="store.importLatestObservation()"
+  >
+    {{
+      (store.importingObservation()
+        ? 'crop.searching-observation'
+        : 'crop.import-latest-observation'
+      ) | translate
+    }}
+  </button>
+}
+@if (store.importError(); as error) {
+  <p role="status">{{ error | translate }}</p>
 }
 <section class="imagery-controls" aria-label="Satellite imagery">
   <div class="layers-bar">
@@ -63,18 +71,24 @@
       />
     </label>
   </div>
-
 </section>
 <div class="content-grid">
   <div class="map-card">
     <div class="map-viewport">
-      <div #mapContainer class="mock-map crop-health-map"
-        [attr.aria-busy]="imagery.loading() || rasterLoading()"></div>
+      <div
+        #mapContainer
+        class="mock-map crop-health-map"
+        [attr.aria-busy]="imagery.loading() || rasterLoading()"
+      ></div>
     </div>
     <div class="map-status" role="status" aria-live="polite">
       @if (imagery.error() || rasterError()) {
-        <span>{{ (imagery.error() ? 'crop.raster.layer-error' : 'crop.raster.partial') | translate }}</span>
-        <button mat-button type="button" (click)="imagery.retry()">{{ 'crop.raster.retry' | translate }}</button>
+        <span>{{
+          (imagery.error() ? 'crop.raster.layer-error' : 'crop.raster.partial') | translate
+        }}</span>
+        <button mat-button type="button" (click)="imagery.retry()">
+          {{ 'crop.raster.retry' | translate }}
+        </button>
       } @else if (imagery.loading() || rasterLoading()) {
         <span>{{ 'crop.raster.loading-short' | translate }}</span>
       } @else if (imagery.metadata() && !imagery.available()) {
@@ -82,104 +96,107 @@
       }
     </div>
     @if (imagery.available()) {
-    <section
-      class="raster-legend"
-      [attr.aria-label]="'crop.raster.legend' | translate"
-    >
-      <div class="legend-heading">
-        <strong
-          >{{ imagery.index() }}</strong
-        >
-        <span
-          >{{ 'crop.raster.mean' | translate }}: {{ selectedMean === null ?
-          ('crop.no-data' | translate) : (selectedMean | number: '1.2-2')
-          }}</span
-        >
-      </div>
-      @if (imagery.index() === 'NDVI') {
-      <div
-        class="ndvi-ramp"
-        role="img"
-        [attr.aria-label]="'crop.raster.ndvi-scale' | translate"
-      ></div>
-      <div class="legend-labels">
-        <span>{{ 'crop.raster.low-vigor' | translate }}</span
-        ><span>{{ 'crop.raster.high-vigor' | translate }}</span>
-      </div>
-      }
-    </section>
+      <section class="raster-legend" [attr.aria-label]="'crop.raster.legend' | translate">
+        <div class="legend-heading">
+          <strong>{{ imagery.index() }}</strong>
+          <span
+            >{{ 'crop.raster.mean' | translate }}:
+            {{
+              selectedMean === null
+                ? ('crop.no-data' | translate)
+                : (selectedMean | number: '1.2-2')
+            }}</span
+          >
+        </div>
+        @if (imagery.index() === 'NDVI') {
+          <div
+            class="ndvi-ramp"
+            role="img"
+            [attr.aria-label]="'crop.raster.ndvi-scale' | translate"
+          ></div>
+          <div class="legend-labels">
+            <span>{{ 'crop.raster.low-vigor' | translate }}</span
+            ><span>{{ 'crop.raster.high-vigor' | translate }}</span>
+          </div>
+        }
+      </section>
     }
     <div class="map-toolbar">
       <span class="boundary-legend"
-        ><mat-icon>crop_free</mat-icon>{{ 'crop.plot-boundary' | translate
-        }}</span
+        ><mat-icon>crop_free</mat-icon>{{ 'crop.plot-boundary' | translate }}</span
       >
       <mat-button-toggle-group
         [(ngModel)]="selectedBase"
         (change)="onBaseLayerChange()"
         [attr.aria-label]="'crop.map-background' | translate"
       >
-        <mat-button-toggle value="satellite"
-          >{{ 'crop.hybrid-satellite' | translate }}</mat-button-toggle
-        >
-        <mat-button-toggle value="streets"
-          >{{ 'crop.street-map' | translate }}</mat-button-toggle
-        >
+        <mat-button-toggle value="satellite">{{
+          'crop.hybrid-satellite' | translate
+        }}</mat-button-toggle>
+        <mat-button-toggle value="streets">{{ 'crop.street-map' | translate }}</mat-button-toggle>
       </mat-button-toggle-group>
     </div>
   </div>
   <aside class="diagnosis-aside">
     <mat-card appearance="outlined" class="diagnosis-card">
       <mat-card-header>
-        <mat-card-title
-          >{{ 'crop.observation-values' | translate }}</mat-card-title
-        >
-        @if (!store.observationsLoading() && !store.observationsError()) { @if
-        (store.latestObservation(); as observation) {
-        <mat-card-subtitle
-          >{{ 'crop.capture-date' | translate }}: {{ observation.date | date:
-          'medium' }}</mat-card-subtitle
-        >
-        } }
+        <mat-card-title>{{ 'crop.observation-values' | translate }}</mat-card-title>
+        @if (!store.observationsLoading() && !store.observationsError()) {
+          @if (store.latestObservation(); as observation) {
+            <mat-card-subtitle
+              >{{ 'crop.capture-date' | translate }}:
+              {{ observation.date | date: 'medium' }}</mat-card-subtitle
+            >
+          }
+        }
       </mat-card-header>
       <mat-card-content>
-        @if ( !store.observationsLoading() && !store.observationsError() &&
-        store.latestObservation(); as observation ) { @if
-        (observation.cloudCoveragePercent !== null &&
-        observation.cloudCoveragePercent >= 50) {
-        <p class="cloud-note">
-          <mat-icon>cloud</mat-icon>{{ 'crop.raster.cloud-warning' | translate
-          }}
-        </p>
-        }
-        <dl class="metrics">
-          <dt>NDVI</dt>
-          <dd>
-            {{ observation.ndviMean === null ? ('crop.no-data' | translate) :
-            (observation.ndviMean | number: '1.2-2') }}
-          </dd>
-          <dt>NDWI</dt>
-          <dd>
-            {{ observation.ndwiMean === null ? ('crop.no-data' | translate) :
-            (observation.ndwiMean | number: '1.2-2') }}
-          </dd>
-          <dt>{{ 'crop.observation-source' | translate }}</dt>
-          <dd>{{ observation.source }}</dd>
-          @if (observation.cloudCoveragePercent !== null) {
-          <dt>{{ 'crop.cloud-coverage' | translate }}</dt>
-          <dd>{{ observation.cloudCoveragePercent | number: '1.0-1' }}%</dd>
+        @if (
+          !store.observationsLoading() && !store.observationsError() && store.latestObservation();
+          as observation
+        ) {
+          @if (
+            observation.cloudCoveragePercent !== null && observation.cloudCoveragePercent >= 50
+          ) {
+            <p class="cloud-note">
+              <mat-icon>cloud</mat-icon>{{ 'crop.raster.cloud-warning' | translate }}
+            </p>
           }
-        </dl>
+          <dl class="metrics">
+            <dt>NDVI</dt>
+            <dd>
+              {{
+                observation.ndviMean === null
+                  ? ('crop.no-data' | translate)
+                  : (observation.ndviMean | number: '1.2-2')
+              }}
+            </dd>
+            <dt>NDWI</dt>
+            <dd>
+              {{
+                observation.ndwiMean === null
+                  ? ('crop.no-data' | translate)
+                  : (observation.ndwiMean | number: '1.2-2')
+              }}
+            </dd>
+            <dt>{{ 'crop.observation-source' | translate }}</dt>
+            <dd>{{ observation.source }}</dd>
+            @if (observation.cloudCoveragePercent !== null) {
+              <dt>{{ 'crop.cloud-coverage' | translate }}</dt>
+              <dd>{{ observation.cloudCoveragePercent | number: '1.0-1' }}%</dd>
+            }
+          </dl>
         } @else {
-        <dl class="metrics">
-          <dt>NDVI</dt>
-          <dd>{{ 'crop.no-data' | translate }}</dd>
-          <dt>NDWI</dt>
-          <dd>{{ 'crop.no-data' | translate }}</dd>
-        </dl>
-        @if (!store.observationsError()) {
-        <p>{{ 'crop.observation-pending' | translate }}</p>
-        } }
+          <dl class="metrics">
+            <dt>NDVI</dt>
+            <dd>{{ 'crop.no-data' | translate }}</dd>
+            <dt>NDWI</dt>
+            <dd>{{ 'crop.no-data' | translate }}</dd>
+          </dl>
+          @if (!store.observationsError()) {
+            <p>{{ 'crop.observation-pending' | translate }}</p>
+          }
+        }
       </mat-card-content>
       <mat-card-actions>
         <button mat-flat-button (click)="consultAgronomist()">
@@ -195,8 +212,8 @@
             exportingImage()
           "
         >
-          <mat-icon>image</mat-icon>{{ (exportingImage() ? 'common.loading' :
-          'crop.download-image') | translate }}
+          <mat-icon>image</mat-icon
+          >{{ (exportingImage() ? 'common.loading' : 'crop.download-image') | translate }}
         </button>
       </mat-card-actions>
     </mat-card>

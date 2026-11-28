@@ -9,10 +9,7 @@ import { filter, map } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { LayoutStore } from '../layout/layout.store';
-import {
-  activeNavigationLink,
-  navigationFor,
-} from '../../../infrastructure/navigation-config';
+import { activeNavigationLink, navigationFor } from '../../../infrastructure/navigation-config';
 import { IamStore } from '../../../../iam/application/iam.store';
 
 /**

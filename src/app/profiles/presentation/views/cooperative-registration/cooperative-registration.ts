@@ -8,7 +8,10 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { EMPTY, finalize, switchMap } from 'rxjs';
 import { IamStore } from '../../../../iam/application/iam.store';
-import { Breadcrumb, PageHeader } from '../../../../shared/presentation/components/page-header/page-header';
+import {
+  Breadcrumb,
+  PageHeader,
+} from '../../../../shared/presentation/components/page-header/page-header';
 import { ProfilesApi } from '../../../infrastructure/profiles-api';
 
 @Component({

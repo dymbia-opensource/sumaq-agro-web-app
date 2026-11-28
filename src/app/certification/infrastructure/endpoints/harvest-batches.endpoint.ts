@@ -48,7 +48,11 @@ export class HarvestBatchesApiEndpoint {
   }
 
   extractSample(command: ExtractRepresentativeSampleCommand): Observable<HarvestBatch> {
-    return this.post(command.batchId, '/sample', this.assembler.toSampleRequestFromCommand(command));
+    return this.post(
+      command.batchId,
+      '/sample',
+      this.assembler.toSampleRequestFromCommand(command),
+    );
   }
 
   gradePotato(command: GradePotatoCalibersCommand): Observable<HarvestBatch> {

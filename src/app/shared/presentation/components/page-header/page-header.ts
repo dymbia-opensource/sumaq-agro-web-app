@@ -59,7 +59,9 @@ export class PageHeader {
     const menu = navigationFor(experience).flatMap((section) => section.options);
     if (menu.some((option) => option.link === this.path)) return [];
     return steps.map((step) =>
-      step.link ? { ...step, label: navigationLabelFor(experience, step.link) ?? step.label } : step,
+      step.link
+        ? { ...step, label: navigationLabelFor(experience, step.link) ?? step.label }
+        : step,
     );
   });
 }

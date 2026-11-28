@@ -569,16 +569,14 @@ export class FarmingStore {
   ): void => {
     if (!this.findPlot(command.plotId) || this.loading()) return;
     this.startLoading();
-    this.farmingApi
-      .savePolygon(command.plotId, command.coordinates)
-      .subscribe({
-        next: (updated) => {
-          this.replacePlot(updated);
-          this.loadingSignal.set(false);
-          onDelineated?.(updated);
-        },
-        error: (error) => this.fail(error, 'farming.errors.save-polygon'),
-      });
+    this.farmingApi.savePolygon(command.plotId, command.coordinates).subscribe({
+      next: (updated) => {
+        this.replacePlot(updated);
+        this.loadingSignal.set(false);
+        onDelineated?.(updated);
+      },
+      error: (error) => this.fail(error, 'farming.errors.save-polygon'),
+    });
   };
 
   /**
@@ -722,7 +720,12 @@ export class FarmingStore {
   setExpectedYield = (command: SetExpectedYieldCommand): void => {
     const ledger = this.findLedger(command.ledgerId);
     if (!ledger) return;
-    this.estimateYield(ledger, command.expectedYield, ledger.actualYield, 'farming.errors.save-yield');
+    this.estimateYield(
+      ledger,
+      command.expectedYield,
+      ledger.actualYield,
+      'farming.errors.save-yield',
+    );
   };
 
   /**
@@ -753,7 +756,12 @@ export class FarmingStore {
     const plot = this.findPlot(campaign.plotId);
     this.fileDownloader.save({
       fileName: `cost-report-${campaign.season}.pdf`,
-      content: this.costReportPdf.build(ledger, campaign.season, plot?.name ?? '', plot?.areaHectares ?? 0),
+      content: this.costReportPdf.build(
+        ledger,
+        campaign.season,
+        plot?.name ?? '',
+        plot?.areaHectares ?? 0,
+      ),
     });
   };
 

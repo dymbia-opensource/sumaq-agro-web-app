@@ -1,5 +1,5 @@
-import * as L from "leaflet";
-import { Observable, Subscription } from "rxjs";
+import * as L from 'leaflet';
+import { Observable, Subscription } from 'rxjs';
 
 interface TileState {
   subscription?: Subscription;
@@ -11,46 +11,39 @@ interface TileState {
 export class SatelliteIndexTileLayer extends L.GridLayer {
   private readonly pending = new Map<HTMLElement, TileState>();
   constructor(
-    private readonly readTile: (
-      zoom: number,
-      x: number,
-      y: number,
-    ) => Observable<Blob>,
+    private readonly readTile: (zoom: number, x: number, y: number) => Observable<Blob>,
     private readonly boundary: readonly L.LatLngTuple[],
     options: L.GridLayerOptions,
   ) {
     super(options);
-    this.on("tileunload", (event: L.TileEvent) => this.release(event.tile));
+    this.on('tileunload', (event: L.TileEvent) => this.release(event.tile));
   }
   override createTile(coords: L.Coords, done: L.DoneCallback): HTMLElement {
-    const image = document.createElement("img");
-    image.alt = "";
-    image.setAttribute("role", "presentation");
+    const image = document.createElement('img');
+    image.alt = '';
+    image.setAttribute('role', 'presentation');
     // Provider tiles can have an opaque background. Clip using the same Web Mercator grid.
     image.style.clipPath =
-      "polygon(" +
+      'polygon(' +
       this.boundary
         .map((vertex) => {
-          const point = L.CRS.EPSG3857.latLngToPoint(
-            L.latLng(vertex),
-            coords.z,
-          );
+          const point = L.CRS.EPSG3857.latLngToPoint(L.latLng(vertex), coords.z);
           return `${point.x - coords.x * 256}px ${point.y - coords.y * 256}px`;
         })
-        .join(",") +
-      ")";
+        .join(',') +
+      ')';
 
     const state: TileState = { removed: false };
     this.pending.set(image, state);
     const fail = () => {
       if (state.removed) return;
-      image.style.visibility = "hidden";
-      done(new Error("Satellite tile unavailable"), image);
+      image.style.visibility = 'hidden';
+      done(new Error('Satellite tile unavailable'), image);
     };
     state.subscription = this.readTile(coords.z, coords.x, coords.y).subscribe({
       next: (blob) => {
         if (state.removed) return;
-        if (blob.type !== "image/png") {
+        if (blob.type !== 'image/png') {
           fail();
           return;
         }

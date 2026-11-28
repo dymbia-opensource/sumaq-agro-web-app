@@ -228,14 +228,7 @@ mat-card-actions {
 .ndvi-ramp {
   height: 14px;
   border-radius: 7px;
-  background: linear-gradient(
-    90deg,
-    #fffbd5,
-    #d9ef8b,
-    #91cf60,
-    #1a9850,
-    #006837
-  );
+  background: linear-gradient(90deg, #fffbd5, #d9ef8b, #91cf60, #1a9850, #006837);
 }
 .legend-labels {
   font: var(--mat-sys-body-small);
@@ -280,4 +273,6 @@ mat-card-actions {
   font: var(--mat-sys-body-small);
   color: var(--mat-sys-on-surface-variant);
 }
-.map-status button { flex-shrink: 0; }
+.map-status button {
+  flex-shrink: 0;
+}

@@ -192,10 +192,12 @@ export class CertificationStore {
     );
   }
 
-  extractSample(batchId: number, values: { sampleIdentifier: string; sampleWeightKg: number }): void {
+  extractSample(
+    batchId: number,
+    values: { sampleIdentifier: string; sampleWeightKg: number },
+  ): void {
     this.manage(
-      () =>
-        this.api.extractSample(new ExtractRepresentativeSampleCommand({ batchId, ...values })),
+      () => this.api.extractSample(new ExtractRepresentativeSampleCommand({ batchId, ...values })),
       (batch) => this.setBatch(batch),
     );
   }
@@ -338,7 +340,11 @@ export class CertificationStore {
    * Runs one operation: builds its command (whose validation may fail), sends
    * it and shows the result. A response that arrives after the user changed is ignored.
    */
-  private run<T>(request: () => Observable<T>, onSuccess: (value: T) => void, mutation = false): void {
+  private run<T>(
+    request: () => Observable<T>,
+    onSuccess: (value: T) => void,
+    mutation = false,
+  ): void {
     const user = this.user();
     if (!user || this.busySignal()) return;
     this.clearFeedback();

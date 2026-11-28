@@ -19,4 +19,7 @@
   justify-content: flex-end;
 }
 
-.form-actions { flex-wrap: wrap; gap: 12px; }
+.form-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}

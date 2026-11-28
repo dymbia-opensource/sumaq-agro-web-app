@@ -4,7 +4,11 @@ export class IssueQualityCertificateCommand {
   readonly harvestBatchId: number;
   readonly issuedByUserId: number;
 
-  constructor(props: { certificateNumber: string; harvestBatchId: number; issuedByUserId: number }) {
+  constructor(props: {
+    certificateNumber: string;
+    harvestBatchId: number;
+    issuedByUserId: number;
+  }) {
     const certificateNumber = props.certificateNumber.trim();
     if (!certificateNumber) throw new Error('certification.workspace.invalid');
     this.certificateNumber = certificateNumber;

@@ -65,7 +65,9 @@
             <p class="lookup-hint">{{ 'profiles.cooperative.members.lookup-hint' | translate }}</p>
             <div class="lookup-row">
               <mat-form-field appearance="outline">
-                <mat-label>{{ 'profiles.cooperative.members.account-email' | translate }}</mat-label>
+                <mat-label>{{
+                  'profiles.cooperative.members.account-email' | translate
+                }}</mat-label>
                 <mat-icon matPrefix aria-hidden="true">alternate_email</mat-icon>
                 <input
                   matInput
@@ -80,7 +82,9 @@
                 mat-stroked-button
                 type="button"
                 (click)="lookUp()"
-                [disabled]="!form.controls.email.value || form.controls.email.invalid || lookingUp()"
+                [disabled]="
+                  !form.controls.email.value || form.controls.email.invalid || lookingUp()
+                "
               >
                 <mat-icon>search</mat-icon>
                 {{ 'profiles.cooperative.members.look-up' | translate }}
@@ -198,8 +202,8 @@
                 >
                   {{
                     (member.active
-                        ? 'profiles.cooperative.members.active'
-                        : 'profiles.cooperative.members.inactive'
+                      ? 'profiles.cooperative.members.active'
+                      : 'profiles.cooperative.members.inactive'
                     ) | translate
                   }}
                 </mat-chip>
@@ -234,14 +238,21 @@
           <section>
             <h3>{{ 'profiles.cooperative.members.plots' | translate }}</h3>
             @if (!member.userId) {
-              <form class="link-account" (submit)="$event.preventDefault(); linkAccount(+member.id, member.cooperativeId)">
+              <form
+                class="link-account"
+                (submit)="$event.preventDefault(); linkAccount(+member.id, member.cooperativeId)"
+              >
                 <p>{{ 'profiles.cooperative.members.link-hint' | translate }}</p>
                 <div class="lookup-row">
                   <mat-form-field appearance="outline">
-                    <mat-label>{{ 'profiles.cooperative.members.account-email' | translate }}</mat-label>
+                    <mat-label>{{
+                      'profiles.cooperative.members.account-email' | translate
+                    }}</mat-label>
                     <mat-icon matPrefix aria-hidden="true">alternate_email</mat-icon>
                     <input matInput type="email" [formControl]="linkEmail" autocomplete="off" />
-                    <mat-error>{{ 'profiles.cooperative.members.email-error' | translate }}</mat-error>
+                    <mat-error>{{
+                      'profiles.cooperative.members.email-error' | translate
+                    }}</mat-error>
                   </mat-form-field>
                   <button mat-flat-button type="submit" [disabled]="linking()">
                     <mat-icon>link</mat-icon>
@@ -294,7 +305,11 @@
         <mat-card-content class="state-content">
           <span class="state-icon"><mat-icon aria-hidden="true">person_off</mat-icon></span>
           <p>{{ 'profiles.cooperative.members.not-found' | translate }}</p>
-          <a mat-stroked-button routerLink="/cooperative/members" [state]="{ memberSearch: query() }">
+          <a
+            mat-stroked-button
+            routerLink="/cooperative/members"
+            [state]="{ memberSearch: query() }"
+          >
             {{ 'profiles.cooperative.members.back' | translate }}
           </a>
         </mat-card-content>
@@ -364,7 +379,9 @@
                   [attr.aria-label]="'profiles.cooperative.members.filter-status' | translate"
                 >
                   @for (f of filters; track f.value) {
-                    <mat-button-toggle [value]="f.value">{{ f.label | translate }}</mat-button-toggle>
+                    <mat-button-toggle [value]="f.value">{{
+                      f.label | translate
+                    }}</mat-button-toggle>
                   }
                 </mat-button-toggle-group>
 
@@ -392,7 +409,9 @@
                     </th>
                     <td mat-cell *matCellDef="let member">
                       <div class="member-cell">
-                        <span class="avatar" aria-hidden="true">{{ initials(member.fullName) }}</span>
+                        <span class="avatar" aria-hidden="true">{{
+                          initials(member.fullName)
+                        }}</span>
                         <div class="member-text">
                           <a
                             class="member-link"
@@ -414,7 +433,6 @@
                     <td mat-cell *matCellDef="let member">{{ member.dni || '—' }}</td>
                   </ng-container>
 
-
                   <ng-container matColumnDef="status">
                     <th mat-header-cell scope="col" *matHeaderCellDef>
                       {{ 'profiles.cooperative.members.status' | translate }}
@@ -428,15 +446,14 @@
                         >
                           {{
                             (member.active
-                                ? 'profiles.cooperative.members.active'
-                                : 'profiles.cooperative.members.inactive'
+                              ? 'profiles.cooperative.members.active'
+                              : 'profiles.cooperative.members.inactive'
                             ) | translate
                           }}
                         </mat-chip>
                       </mat-chip-set>
                     </td>
                   </ng-container>
-
 
                   <ng-container matColumnDef="actions">
                     <th mat-header-cell scope="col" *matHeaderCellDef>
@@ -454,13 +471,15 @@
             } @else {
               <div class="empty" role="status">
                 <span class="empty-icon">
-                  <mat-icon aria-hidden="true">{{ current?.members?.length ? 'search_off' : 'group_add' }}</mat-icon>
+                  <mat-icon aria-hidden="true">{{
+                    current?.members?.length ? 'search_off' : 'group_add'
+                  }}</mat-icon>
                 </span>
                 <p>
                   {{
                     (current?.members?.length
-                        ? 'profiles.cooperative.members.no-results'
-                        : 'profiles.cooperative.members.empty'
+                      ? 'profiles.cooperative.members.no-results'
+                      : 'profiles.cooperative.members.empty'
                     ) | translate
                   }}
                 </p>

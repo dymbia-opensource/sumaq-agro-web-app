@@ -1,2 +1,2 @@
 /** Indices supported by the real satellite raster viewer. */
-export type SatelliteIndex = "NDVI" | "NDWI";
+export type SatelliteIndex = 'NDVI' | 'NDWI';

@@ -1,5 +1,14 @@
 import { UpdateFarmerAccountCommand } from '../domain/model/commands/update-farmer-account.command';
-import { computed, DestroyRef, effect, inject, Injectable, Injector, signal, untracked } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  Injectable,
+  Injector,
+  signal,
+  untracked,
+} from '@angular/core';
 import {
   catchError,
   finalize,
@@ -160,47 +169,60 @@ export class ProfilesStore {
     this.membersSignal.set([]);
     this.technicalAdvisorsSignal.set([]);
     this.invitationsSignal.set([]);
-    this.profilesApi.getCooperativeByDirector(directorUserId).pipe(
-      switchMap((cooperative) => {
-        this.cooperativeSignal.set(cooperative);
-        if (!cooperative) return of({ members: [], advisors: [], invitations: [] });
-        const id = Number(cooperative.id);
-        return forkJoin({
-          members: this.profilesApi.getCooperativeMembers(id),
-          advisors: this.profilesApi.getAssignmentsByCooperative(id).pipe(
-            switchMap((assignments) => this.assignedAdvisors(assignments, id)),
-          ),
-          invitations: this.profilesApi.getInvitations(id),
-        });
-      }),
-      finalize(() => this.loadingSignal.set(false)),
-    ).subscribe({
-      next: ({ members, advisors, invitations }) => {
-        this.membersSignal.set(members);
-        this.technicalAdvisorsSignal.set(advisors);
-        this.showInvitations(invitations);
-      },
-      error: () => this.errorSignal.set('profiles.errors.load'),
-    });
+    this.profilesApi
+      .getCooperativeByDirector(directorUserId)
+      .pipe(
+        switchMap((cooperative) => {
+          this.cooperativeSignal.set(cooperative);
+          if (!cooperative) return of({ members: [], advisors: [], invitations: [] });
+          const id = Number(cooperative.id);
+          return forkJoin({
+            members: this.profilesApi.getCooperativeMembers(id),
+            advisors: this.profilesApi
+              .getAssignmentsByCooperative(id)
+              .pipe(switchMap((assignments) => this.assignedAdvisors(assignments, id))),
+            invitations: this.profilesApi.getInvitations(id),
+          });
+        }),
+        finalize(() => this.loadingSignal.set(false)),
+      )
+      .subscribe({
+        next: ({ members, advisors, invitations }) => {
+          this.membersSignal.set(members);
+          this.technicalAdvisorsSignal.set(advisors);
+          this.showInvitations(invitations);
+        },
+        error: () => this.errorSignal.set('profiles.errors.load'),
+      });
   }
 
-  private assignedAdvisors(assignments: PlotAdvisorAssignment[], cooperativeId = 0): Observable<TechnicalAdvisor[]> {
+  private assignedAdvisors(
+    assignments: PlotAdvisorAssignment[],
+    cooperativeId = 0,
+  ): Observable<TechnicalAdvisor[]> {
     const active = assignments.filter((assignment) => assignment.status === 'ACTIVE');
     const ids = [...new Set(active.map((assignment) => assignment.advisorUserId))];
     if (!ids.length) return of([]);
-    return forkJoin(ids.map((userId) =>
-      this.advisorByUser(userId).pipe(
-        map((advisor) => new TechnicalAdvisor({
-          id: userId,
-          userId,
-          cooperativeId,
-          name: advisor?.name || '#' + userId,
-          cipCode: '',
-          phone: '',
-          assignedPlotsCount: active.filter((assignment) => assignment.advisorUserId === userId).length,
-        })),
+    return forkJoin(
+      ids.map((userId) =>
+        this.advisorByUser(userId).pipe(
+          map(
+            (advisor) =>
+              new TechnicalAdvisor({
+                id: userId,
+                userId,
+                cooperativeId,
+                name: advisor?.name || '#' + userId,
+                cipCode: '',
+                phone: '',
+                assignedPlotsCount: active.filter(
+                  (assignment) => assignment.advisorUserId === userId,
+                ).length,
+              }),
+          ),
+        ),
       ),
-    ));
+    );
   }
 
   /**
@@ -254,7 +276,8 @@ export class ProfilesStore {
    * @returns The producer, or null when no producer account uses the email.
    */
   findMemberCandidate(cooperativeId: number, email: string): Observable<MemberCandidate | null> {
-    if (!this.directorScoped()) return throwError(() => new Error('profiles.advisory.errors.denied'));
+    if (!this.directorScoped())
+      return throwError(() => new Error('profiles.advisory.errors.denied'));
     return this.profilesApi.findMemberCandidate(cooperativeId, email.trim());
   }
 
@@ -262,8 +285,12 @@ export class ProfilesStore {
    * Adds a member; with an email, he is linked to the producer account that uses it.
    * @param details - Data of the member.
    */
-  addMember(cooperativeId: number, details: CooperativeMemberDetails): Observable<CooperativeMember> {
-    if (!this.directorScoped()) return throwError(() => new Error('profiles.advisory.errors.denied'));
+  addMember(
+    cooperativeId: number,
+    details: CooperativeMemberDetails,
+  ): Observable<CooperativeMember> {
+    if (!this.directorScoped())
+      return throwError(() => new Error('profiles.advisory.errors.denied'));
     return this.profilesApi.addCooperativeMember(cooperativeId, details);
   }
 
@@ -276,7 +303,8 @@ export class ProfilesStore {
     memberId: number,
     email: string,
   ): Observable<CooperativeMember> {
-    if (!this.directorScoped()) return throwError(() => new Error('profiles.advisory.errors.denied'));
+    if (!this.directorScoped())
+      return throwError(() => new Error('profiles.advisory.errors.denied'));
     return this.profilesApi.linkMemberAccount(cooperativeId, memberId, email.trim());
   }
 
@@ -299,10 +327,15 @@ export class ProfilesStore {
     const current = this.cooperativeSignal();
     if (!current || this.saving()) return;
     const cooperative = new Cooperative({
-      id: Number(current.id), directorUserId: current.directorUserId,
-      legalName: current.legalName, ruc: current.ruc, region: current.region,
-      institutionalEmail: current.institutionalEmail, legalRepresentative: current.legalRepresentative,
-      headquartersAddress: current.headquartersAddress, switchboardPhone: current.switchboardPhone,
+      id: Number(current.id),
+      directorUserId: current.directorUserId,
+      legalName: current.legalName,
+      ruc: current.ruc,
+      region: current.region,
+      institutionalEmail: current.institutionalEmail,
+      legalRepresentative: current.legalRepresentative,
+      headquartersAddress: current.headquartersAddress,
+      switchboardPhone: current.switchboardPhone,
     });
 
     try {
@@ -380,11 +413,17 @@ export class ProfilesStore {
       assignments: this.profilesApi.getAssignmentsByCooperative(cooperativeId),
     }).pipe(
       switchMap(({ members, assignments }) => {
-        const userIds = [...new Set(members.flatMap((member) =>
-          member.active && member.userId !== null ? [member.userId] : [],
-        ))];
+        const userIds = [
+          ...new Set(
+            members.flatMap((member) =>
+              member.active && member.userId !== null ? [member.userId] : [],
+            ),
+          ),
+        ];
         return forkJoin({
-          plots: userIds.length ? forkJoin(userIds.map(this.injector.get(FarmingStore).plotSummariesByOwner)) : of([]),
+          plots: userIds.length
+            ? forkJoin(userIds.map(this.injector.get(FarmingStore).plotSummariesByOwner))
+            : of([]),
           advisors: this.assignedAdvisors(assignments, cooperativeId),
         });
       }),
@@ -437,18 +476,28 @@ export class ProfilesStore {
     advisorUserId: number,
   ): Observable<PlotResponsibility> {
     const director = this.session.activeUser();
-    if (!this.directorScoped() ||
-      ![cooperativeId, plotId, producerUserId, advisorUserId].every((id) => Number.isSafeInteger(id) && id > 0)) {
+    if (
+      !this.directorScoped() ||
+      ![cooperativeId, plotId, producerUserId, advisorUserId].every(
+        (id) => Number.isSafeInteger(id) && id > 0,
+      )
+    ) {
       return throwError(() => new Error('profiles.advisory.errors.denied'));
     }
     return this.profilesApi.getAssignmentByPlot(plotId).pipe(
       switchMap((previous) => {
-        if (!this.directorScoped() || this.session.activeUser()?.id !== director?.id ||
-          (previous && (previous.producerUserId !== producerUserId || previous.cooperativeId !== cooperativeId))) {
+        if (
+          !this.directorScoped() ||
+          this.session.activeUser()?.id !== director?.id ||
+          (previous &&
+            (previous.producerUserId !== producerUserId ||
+              previous.cooperativeId !== cooperativeId))
+        ) {
           return throwError(() => new Error('profiles.advisory.errors.denied'));
         }
         if (!previous) return this.profilesApi.assign(cooperativeId, plotId, advisorUserId);
-        if (previous.status === 'ACTIVE' && previous.advisorUserId === advisorUserId) return of(previous);
+        if (previous.status === 'ACTIVE' && previous.advisorUserId === advisorUserId)
+          return of(previous);
         return this.profilesApi.reassign(previous.id, advisorUserId);
       }),
       map(ProfilesStore.toResponsibility),
@@ -507,23 +556,29 @@ export class ProfilesStore {
       forkJoin({
         assignments: this.profilesApi.getAssignmentsByProducer(user.id),
         memberships: this.profilesApi.getMembershipsByUser(user.id),
-      }).pipe(switchMap(({ assignments, memberships }) =>
-        this.assignedAdvisors(assignments).pipe(map((advisors) => ({ advisors, assignments, memberships }))),
-      )).subscribe({
-        next: ({ advisors, assignments, memberships }) => {
-          if (!this.isCurrentAdvisory(revision)) return;
-          this.advisorCatalogue.set(advisors);
-          this.advisoryAssignments.set(assignments);
-          this.advisoryMemberOfCooperative.set(memberships.some((member) => member.active));
-          this.advisoryLoadingSignal.set(false);
-        },
-        error: () => {
-          if (this.isCurrentAdvisory(revision)) {
+      })
+        .pipe(
+          switchMap(({ assignments, memberships }) =>
+            this.assignedAdvisors(assignments).pipe(
+              map((advisors) => ({ advisors, assignments, memberships })),
+            ),
+          ),
+        )
+        .subscribe({
+          next: ({ advisors, assignments, memberships }) => {
+            if (!this.isCurrentAdvisory(revision)) return;
+            this.advisorCatalogue.set(advisors);
+            this.advisoryAssignments.set(assignments);
+            this.advisoryMemberOfCooperative.set(memberships.some((member) => member.active));
             this.advisoryLoadingSignal.set(false);
-            this.advisoryErrorSignal.set('profiles.advisory.errors.load');
-          }
-        },
-      }),
+          },
+          error: () => {
+            if (this.isCurrentAdvisory(revision)) {
+              this.advisoryLoadingSignal.set(false);
+              this.advisoryErrorSignal.set('profiles.advisory.errors.load');
+            }
+          },
+        }),
     );
   }
 

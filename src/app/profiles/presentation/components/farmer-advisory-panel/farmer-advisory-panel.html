@@ -18,7 +18,11 @@
           <strong>{{ advisor.name }}</strong>
         </p>
       } @else if (assignment()) {
-        <p>{{ 'profiles.cooperative.supervision.in-charge' | translate }} #{{ assignment()?.advisorUserId }}</p>
+        <p>
+          {{ 'profiles.cooperative.supervision.in-charge' | translate }} #{{
+            assignment()?.advisorUserId
+          }}
+        </p>
       } @else {
         <p>{{ 'profiles.advisory.unassigned' | translate }}</p>
       }

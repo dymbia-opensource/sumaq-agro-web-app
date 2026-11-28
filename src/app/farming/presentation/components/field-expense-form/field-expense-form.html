@@ -1,7 +1,12 @@
 @switch (category()) {
   <!-- Inputs: product, quantity and unit price (US-37) -->
   @case (categories.INPUTS) {
-    <form [formGroup]="inputForm" (ngSubmit)="onSubmit()" class="form-grid form-panel" id="expense-form">
+    <form
+      [formGroup]="inputForm"
+      (ngSubmit)="onSubmit()"
+      class="form-grid form-panel"
+      id="expense-form"
+    >
       <mat-form-field class="full">
         <mat-label>{{ 'farming.expense-form.input-name' | translate }}</mat-label>
         <input
@@ -32,7 +37,12 @@
 
   <!-- Labor: task, workers, days and daily wage (US-38) -->
   @case (categories.LABOR) {
-    <form [formGroup]="laborForm" (ngSubmit)="onSubmit()" class="form-grid form-panel" id="expense-form">
+    <form
+      [formGroup]="laborForm"
+      (ngSubmit)="onSubmit()"
+      class="form-grid form-panel"
+      id="expense-form"
+    >
       <mat-form-field class="full">
         <mat-label>{{ 'farming.expense-form.activity' | translate }}</mat-label>
         <mat-select formControlName="activity">
@@ -70,7 +80,12 @@
 
   <!-- Freight: route and cost (US-39) -->
   @default {
-    <form [formGroup]="freightForm" (ngSubmit)="onSubmit()" class="form-grid form-panel" id="expense-form">
+    <form
+      [formGroup]="freightForm"
+      (ngSubmit)="onSubmit()"
+      class="form-grid form-panel"
+      id="expense-form"
+    >
       <mat-form-field class="full">
         <mat-label>{{ 'farming.expense-form.route' | translate }}</mat-label>
         <input

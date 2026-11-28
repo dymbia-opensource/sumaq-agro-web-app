@@ -24,7 +24,9 @@ export class PaymentCheckoutAssembler {
    * Converts the command that starts a checkout into its request.
    * @param command - Plan and billing cycle to pay.
    */
-  toStartRequestFromCommand = (command: StartPaymentCheckoutCommand): StartPaymentCheckoutRequest => ({
+  toStartRequestFromCommand = (
+    command: StartPaymentCheckoutCommand,
+  ): StartPaymentCheckoutRequest => ({
     planCode: command.planCode,
     billingCycle: command.billingCycle,
   });

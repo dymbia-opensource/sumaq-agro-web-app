@@ -38,8 +38,8 @@ mat-progress-bar {
 }
 
 /* Mensajes de estado y alertas globales */
-p[role="alert"],
-p[role="status"] {
+p[role='alert'],
+p[role='status'] {
   width: 100%;
   box-sizing: border-box;
   margin: 1rem 0;
@@ -49,13 +49,13 @@ p[role="status"] {
   font-weight: 600;
 }
 
-p[role="alert"] {
+p[role='alert'] {
   background: var(--danger-bg);
   border: 1.5px solid var(--danger-border);
   color: var(--danger-text);
 }
 
-p[role="status"] {
+p[role='status'] {
   background: var(--brand-tint);
   border: 1.5px solid var(--brand-tint-border);
   color: var(--brand-dark);
@@ -143,22 +143,22 @@ mat-card.case-summary {
   color: var(--text-muted);
 }
 
-.case-status[data-status="PENDING"] {
+.case-status[data-status='PENDING'] {
   background: var(--warn-bg);
   border-color: var(--warn-border);
   color: var(--warn-text);
 }
 
-.case-status[data-status="INSPECTED"],
-.case-status[data-status="IN_PROGRESS"] {
+.case-status[data-status='INSPECTED'],
+.case-status[data-status='IN_PROGRESS'] {
   background: var(--info-bg);
   border-color: var(--info-border);
   color: var(--info-text);
 }
 
-.case-status[data-status="RESOLVED"],
-.case-status[data-status="CLOSED"],
-.case-status[data-status="RECOVERED"] {
+.case-status[data-status='RESOLVED'],
+.case-status[data-status='CLOSED'],
+.case-status[data-status='RECOVERED'] {
   background: var(--brand-tint);
   border-color: var(--brand-tint-border);
   color: var(--brand-green);
@@ -225,7 +225,7 @@ mat-card.case-summary nav a[mat-stroked-button]:hover {
 }
 
 .empty-state,
-#assessment > p:not([role="status"]) {
+#assessment > p:not([role='status']) {
   width: 100%;
   box-sizing: border-box;
   margin: 0 0 1rem;
@@ -236,7 +236,6 @@ mat-card.case-summary nav a[mat-stroked-button]:hover {
   color: var(--text-muted);
   font-size: 0.9rem;
 }
-
 
 /* =========================================================
    FORMULARIOS DE SEGUIMIENTO Y EVALUACIÓN AGRONÓMICA
@@ -268,7 +267,7 @@ form mat-form-field {
   width: 100%;
 }
 
-form button[type="submit"] {
+form button[type='submit'] {
   align-self: flex-end;
   background-color: var(--brand-dark) !important;
   color: #ffffff !important;
@@ -278,11 +277,11 @@ form button[type="submit"] {
   font-weight: 600;
 }
 
-form button[type="submit"]:hover:not(:disabled) {
+form button[type='submit']:hover:not(:disabled) {
   background-color: #00574e !important;
 }
 
-form button[type="submit"]:disabled {
+form button[type='submit']:disabled {
   opacity: 0.55;
 }
 
@@ -303,7 +302,7 @@ form button[type="submit"]:disabled {
     padding: 1.1rem !important;
   }
 
-  form button[type="submit"] {
+  form button[type='submit'] {
     width: 100%;
   }
 }
