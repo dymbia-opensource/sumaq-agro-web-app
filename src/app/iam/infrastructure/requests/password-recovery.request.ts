@@ -1,6 +1,6 @@
 /**
  * Resource payload sent to request a recovery email
- * (`POST /authentication/password-recovery/request`).
+ * (`POST /authentication/password-recovery/requests`).
  */
 export interface PasswordRecoveryRequest {
   /** Email of the account to recover. */
@@ -9,7 +9,7 @@ export interface PasswordRecoveryRequest {
 
 /**
  * Resource payload sent to choose a new password
- * (`POST /authentication/password-recovery/reset`).
+ * (`POST /authentication/password-recovery/resets`).
  */
 export interface PasswordResetRequest {
   /** Token received in the recovery email. */
