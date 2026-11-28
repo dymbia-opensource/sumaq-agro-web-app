@@ -14,7 +14,6 @@ import { RegisterFieldPlotCommand } from '../../../domain/model/commands/registe
 import { SelectCropTypeCommand } from '../../../domain/model/commands/select-crop-type.command';
 import { SpecifySeedVarietyCommand } from '../../../domain/model/commands/specify-seed-variety.command';
 import { StartCropCampaignCommand } from '../../../domain/model/commands/start-crop-campaign.command';
-import { CropCampaign } from '../../../domain/model/entities/crop-campaign.entity';
 import {
   PlotRegistrationData,
   PlotRegistrationForm,
