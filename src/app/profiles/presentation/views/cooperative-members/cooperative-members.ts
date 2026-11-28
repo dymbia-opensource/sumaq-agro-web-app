@@ -1,4 +1,3 @@
-import { CooperativeMember } from '../../../domain/model/entities/cooperative-member.entity';
 import { FarmingStore } from '../../../../farming/application/farming.store';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';

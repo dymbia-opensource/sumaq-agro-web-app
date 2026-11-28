@@ -1,7 +1,7 @@
 import { CooperativeMemberDetails } from './responses/cooperative-member.response';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, map, Observable, shareReplay, tap, throwError } from 'rxjs';
+import { catchError, Observable, shareReplay, tap, throwError } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
 import { AgronomistInvitation } from '../domain/model/entities/agronomist-invitation.entity';
 import { CooperativeMember } from '../domain/model/entities/cooperative-member.entity';
