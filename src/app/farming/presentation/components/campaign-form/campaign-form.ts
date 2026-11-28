@@ -78,7 +78,7 @@ export class CampaignForm implements OnInit {
   readonly submitted = output<CampaignFormData>();
 
   /** The producer leaves without saving. */
-  readonly cancel = output<void>();
+  readonly cancelled = output<void>();
 
   protected readonly form = this.fb.group({
     cropType: [CropType.ANDEAN_POTATO],

@@ -60,7 +60,7 @@ export class FieldExpenseForm {
   readonly saving = input(false);
 
   readonly submitted = output<FieldExpenseData>();
-  readonly cancel = output<void>();
+  readonly cancelled = output<void>();
 
   protected readonly categories = ExpenseCategory;
   protected readonly activities = LABOR_ACTIVITIES;
