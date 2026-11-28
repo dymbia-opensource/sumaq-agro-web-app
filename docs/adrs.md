@@ -241,3 +241,22 @@ The reference application of the course (`learning-center`) loads `zone.js` and 
 ### Consequences
 - **Positive**: Change detection only runs when a signal changes, so dragging or zooming a map and animating a chart do not re-check the whole application; the initial bundle does not include `zone.js`.
 - **Negative**: This is a deliberate difference from the reference application. State changed outside a signal (for example, a plain field updated in a Leaflet callback) does not refresh the view, so new code must keep using signals.
+
+---
+
+## ADR 013: Code Quality Tooling Aligned with the Reference Application
+
+### Status
+Accepted
+
+### Context
+The course asks teams to adopt standard coding conventions (Angular coding style guide, Google TypeScript Style Guide) and to use the same libraries as the reference application. The project used Vitest for unit tests, kept specs in a `tests/` folder and had no linter. Six team members write code, so the conventions must be checked automatically.
+
+### Decision
+- Use ESLint with `angular-eslint` 22.5.0 and the same `eslint.config.js` rules as the reference application, including `templateAccessibility` for the HTML templates (`npm run lint`).
+- Keep Prettier for code formatting and add `eslint-config-prettier` as the last configuration, so ESLint only reports quality issues (`npm run format`, `npm run format:check`).
+- Run unit tests with Karma and Jasmine, as the reference application does, and place each `<name>.spec.ts` next to the file it tests. `npm run check:architecture` enforces this location.
+
+### Consequences
+- **Positive**: Every member is checked by the same rules; accessibility problems in templates fail the lint; tests follow the conventions taught in the course.
+- **Negative**: Prettier is an extra dependency that the reference application does not use; formatting the whole code base at once must be coordinated with the team to avoid merge conflicts.
