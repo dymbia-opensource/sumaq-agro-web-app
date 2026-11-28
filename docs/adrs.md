@@ -222,3 +222,22 @@ Producers draw plot boundaries and see NDVI/NDWI imagery on a map, dashboards sh
 ### Consequences
 - **Positive**: Open-source, lightweight libraries without paid map or chart services.
 - **Negative**: Leaflet and Chart.js are imperative libraries that must be wrapped carefully in components.
+
+---
+
+## ADR 012: Zoneless Change Detection Instead of zone.js
+
+### Status
+Accepted
+
+### Context
+The reference application of the course (`learning-center`) loads `zone.js` and uses `provideZoneChangeDetection`, so Angular checks the whole component tree after every asynchronous browser task. SumaqAgro keeps all UI state in signals (see ADR 002) and also renders Leaflet maps and Chart.js charts (see ADR 011). These libraries emit high-frequency events (`mousemove`, `tileload`, animation frames) that, with `zone.js`, would trigger a full change detection pass over the 77 components of the application for each event.
+
+### Decision
+- Keep the application zoneless, which is the default change detection mode of Angular since version 21: `zone.js` is not installed and `provideZoneChangeDetection` is not registered.
+- Update the view only through signals, `computed`, `effect`, `afterRenderEffect` and template events.
+- Karma runs the unit tests without `zone.js/testing`.
+
+### Consequences
+- **Positive**: Change detection only runs when a signal changes, so dragging or zooming a map and animating a chart do not re-check the whole application; the initial bundle does not include `zone.js`.
+- **Negative**: This is a deliberate difference from the reference application. State changed outside a signal (for example, a plain field updated in a Leaflet callback) does not refresh the view, so new code must keep using signals.
