@@ -93,6 +93,7 @@ import { CertificationStore } from '../../../application/certification.store';
 
       h1 {
         font-size: clamp(24px, 4vw, 34px);
+        line-height: 1.2;
       }
 
       .status {
