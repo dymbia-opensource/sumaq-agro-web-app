@@ -76,6 +76,7 @@ export class CampaignLedgerAssembler implements BaseAssembler<
   toInputExpenseRequestFromCommand = (
     command: RecordInputExpenseCommand,
   ): RecordInputExpenseRequest => ({
+    category: 'INPUTS',
     inputName: command.inputName.trim(),
     quantity: command.quantity,
     unitPrice: command.unitPrice,
@@ -90,6 +91,7 @@ export class CampaignLedgerAssembler implements BaseAssembler<
   toDailyLaborExpenseRequestFromCommand = (
     command: RecordDailyLaborExpenseCommand,
   ): RecordDailyLaborExpenseRequest => ({
+    category: 'LABOR',
     activity: command.activity.trim(),
     workers: command.workers,
     days: command.days,
@@ -105,6 +107,7 @@ export class CampaignLedgerAssembler implements BaseAssembler<
   toFieldFreightExpenseRequestFromCommand = (
     command: RecordFieldFreightExpenseCommand,
   ): RecordFieldFreightExpenseRequest => ({
+    category: 'FREIGHT',
     route: command.route.trim(),
     cost: command.cost,
     expenseDate: toApiDate(command.expenseDate),

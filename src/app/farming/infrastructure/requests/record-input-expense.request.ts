@@ -1,9 +1,10 @@
 /**
  * Payload sent to record an input expense
- * (`POST /campaign-ledgers/{id}/expenses/inputs`, US-37).
+ * (`POST /campaign-ledgers/{id}/expenses`, US-37).
  */
 export interface RecordInputExpenseRequest {
   /** Seed, fertilizer or pesticide bought. */
+  category: 'INPUTS';
   inputName: string;
   /** Quantity bought. */
   quantity: number;

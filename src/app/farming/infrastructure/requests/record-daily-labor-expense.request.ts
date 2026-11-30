@@ -1,9 +1,10 @@
 /**
  * Payload sent to record a daily labor expense
- * (`POST /campaign-ledgers/{id}/expenses/labor`, US-38).
+ * (`POST /campaign-ledgers/{id}/expenses`, US-38).
  */
 export interface RecordDailyLaborExpenseRequest {
   /** Field activity, for example weeding or harvest. */
+  category: 'LABOR';
   activity: string;
   /** Number of workers. */
   workers: number;
