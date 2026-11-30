@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -57,6 +57,13 @@ export class CampaignFinances {
   readonly plot = this.store.selectedPlot;
   readonly campaign = this.store.activeCampaign;
   readonly ledger = this.store.ledger;
+  readonly ledgerLoading = this.store.ledgerLoading;
+
+  constructor() {
+    effect(() => {
+      if (this.campaign()) untracked(() => this.store.reloadCurrentLedger());
+    });
+  }
   readonly online = this.store.online;
   readonly pendingExpenseCount = this.store.pendingExpenseCount;
   readonly syncing = this.store.syncing;
@@ -98,6 +105,10 @@ export class CampaignFinances {
   }));
 
   // Actions
+  onRetryLedger() {
+    this.store.reloadCurrentLedger();
+  }
+
   onSync() {
     this.store.syncPendingExpenses();
   }
