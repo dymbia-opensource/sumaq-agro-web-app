@@ -54,6 +54,12 @@ export class SubscriptionsApiEndpoint {
       .pipe(map(this.checkoutAssembler.toEntityFromResource));
   }
 
+  reconcileCheckout(reference: string) {
+    return this.http
+      .post<PaymentResource>(this.url + '/payment-reconciliations', { reference })
+      .pipe(map(this.paymentAssembler.toEntityFromResource));
+  }
+
   /**
    * Confirms the payment that Mercado Pago reports on its return address.
    * @param command - Payment id given by Mercado Pago.

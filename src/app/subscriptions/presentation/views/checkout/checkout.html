@@ -82,7 +82,12 @@
 
       <p class="notice">
         <mat-icon aria-hidden="true">info</mat-icon>
-        {{ 'subscriptions.checkout.mercado-pago-notice' | translate }}
+        {{
+          (waiting()
+            ? 'subscriptions.checkout.waiting-confirmation'
+            : 'subscriptions.checkout.mercado-pago-notice'
+          ) | translate
+        }}
       </p>
 
       <div class="actions">
@@ -90,7 +95,7 @@
           mat-flat-button
           class="cta"
           type="button"
-          [disabled]="processing() || !amount()"
+          [disabled]="processing() || waiting() || !amount()"
           (click)="onPayWithMercadoPago()"
         >
           <mat-icon>lock</mat-icon>
@@ -103,7 +108,18 @@
         </button>
       </div>
 
-      @if (demoPaymentsEnabled) {
+      @if (waiting()) {
+        @if (fallbackCheckoutUrl(); as url) {
+          <a mat-stroked-button [href]="url" target="_blank" rel="noopener noreferrer">
+            {{ 'subscriptions.checkout.open-payment-tab' | translate }}
+          </a>
+        }
+        <button mat-button type="button" [disabled]="processing()" (click)="onRefreshPayment()">
+          {{ 'subscriptions.checkout.refresh-payment' | translate }}
+        </button>
+      }
+
+      @if (demoPaymentsEnabled && !waiting()) {
         <p class="notice">
           <mat-icon aria-hidden="true">science</mat-icon>
           {{ 'subscriptions.checkout.demo-notice' | translate }}

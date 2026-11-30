@@ -113,7 +113,10 @@
       "simulate-rejection": "Simular pago rechazado",
       "no-plan": "Primero elige un plan para continuar.",
       "choose-plan": "Ver planes",
-      "mercado-pago-notice": "Pagarás en Mercado Pago y volverás aquí al terminar.",
+      "mercado-pago-notice": "Mercado Pago se abre en otra pestaña. Deja esta página abierta para ver cuándo se activa tu plan.",
+      "waiting-confirmation": "Esperando la confirmación del pago.",
+      "open-payment-tab": "Abrir Mercado Pago",
+      "refresh-payment": "Actualizar estado del pago",
       "pay-mercado-pago": "Pagar con Mercado Pago",
       "redirecting": "Abriendo Mercado Pago…"
     },
