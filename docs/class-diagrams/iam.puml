@@ -11,8 +11,8 @@ package "app" {
   ' IAM (IDENTITY AND ACCESS MANAGEMENT) BOUNDED CONTEXT
   ' ==========================================
   package "iam" {
-    package "domain.model" {
-      package "commands" {
+    package "domain.model" as pkg_iam_domain_model {
+      package "commands" as pkg_iam_domain_model_commands {
         class RequestPasswordResetCommand {
           +email: string
         }
@@ -36,7 +36,7 @@ package "app" {
         }
       }
 
-      package "entities" {
+      package "entities" as pkg_iam_domain_model_entities {
         enum UserRole {
           FARMER
           COOPERATIVE_DIRECTOR
@@ -55,7 +55,7 @@ package "app" {
       }
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_iam_infrastructure {
       class IamApi {
         -http: HttpClient
         -signUpEndpoint: SignUpApiEndpoint
@@ -75,7 +75,7 @@ package "app" {
         +intercept(): Observable<HttpEvent>
       }
 
-      package "assemblers" {
+      package "assemblers" as pkg_iam_infrastructure_assemblers {
         class PasswordRecoveryAssembler <<Assembler>> {
           +toRecoveryRequestFromCommand(command: RequestPasswordResetCommand): PasswordRecoveryRequest
           +toResetRequestFromCommand(command: ResetPasswordCommand): PasswordResetRequest
@@ -98,7 +98,7 @@ package "app" {
         }
       }
 
-      package "endpoints" {
+      package "endpoints" as pkg_iam_infrastructure_endpoints {
         class PasswordRecoveryApiEndpoint {
           +requestReset(command: RequestPasswordResetCommand): Observable<void>
           +reset(command: ResetPasswordCommand): Observable<void>
@@ -113,7 +113,7 @@ package "app" {
         }
       }
 
-      package "requests" {
+      package "requests" as pkg_iam_infrastructure_requests {
         class PasswordRecoveryRequest <<Request>> {
           +email: string
         }
@@ -136,7 +136,7 @@ package "app" {
         }
       }
 
-      package "responses" {
+      package "responses" as pkg_iam_infrastructure_responses {
         class SignInResource <<Resource>> {
           +id: number
           +email: string
@@ -159,7 +159,7 @@ package "app" {
       }
     }
 
-    package "application" {
+    package "application" as pkg_iam_application {
       enum IamError {
         INVALID_CREDENTIALS
         REGISTRATION_CONFLICT
@@ -218,8 +218,8 @@ package "app" {
       }
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_iam_presentation {
+      package "components" as pkg_iam_presentation_components {
         class AuthLayout <<Component>> {
           +compact: InputSignal
           +imageSrc: InputSignal
@@ -228,7 +228,7 @@ package "app" {
         }
       }
 
-      package "views" {
+      package "views" as pkg_iam_presentation_views {
         class ForgotPasswordForm <<Component>> {
           #store: IamStore
           #form: FormGroup
@@ -277,12 +277,12 @@ package "app" {
   ' ==========================================
   ' REFERENCED FROM OTHER BOUNDED CONTEXTS
   ' ==========================================
-  package "shared" {
-    package "domain.model" {
+  package "shared" as pkg_ext_shared {
+    package "domain.model" as pkg_ext_shared_domain_model {
       class BaseEntity
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_ext_shared_infrastructure {
       abstract class BaseApi
 
       interface BaseResource
@@ -290,8 +290,8 @@ package "app" {
       interface BaseResponse
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_ext_shared_presentation {
+      package "components" as pkg_ext_shared_presentation_components {
         class LanguageSwitcher <<Component>>
       }
     }

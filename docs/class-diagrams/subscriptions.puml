@@ -11,8 +11,8 @@ package "app" {
   ' SUBSCRIPTIONS AND PAYMENTS BOUNDED CONTEXT
   ' ==========================================
   package "subscriptions" {
-    package "domain.model" {
-      package "commands" {
+    package "domain.model" as pkg_subscriptions_domain_model {
+      package "commands" as pkg_subscriptions_domain_model_commands {
         class CancelSubscriptionCommand {
           +subscriptionId: number
         }
@@ -33,7 +33,7 @@ package "app" {
         }
       }
 
-      package "entities" {
+      package "entities" as pkg_subscriptions_domain_model_entities {
         enum BillingCycle {
           MONTHLY
           ANNUAL
@@ -107,7 +107,7 @@ package "app" {
       }
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_subscriptions_infrastructure {
       class activeSubscriptionGuard <<Guard>> {
         +canActivateChild(): boolean | UrlTree
       }
@@ -127,7 +127,7 @@ package "app" {
         +buildReceipt(payment: Payment): ExportedFile
       }
 
-      package "assemblers" {
+      package "assemblers" as pkg_subscriptions_infrastructure_assemblers {
         class PaymentCheckoutAssembler <<Assembler>> {
           +toEntityFromResource(resource: PaymentCheckoutResource): PaymentCheckout
           +toStartRequestFromCommand(command: StartPaymentCheckoutCommand): StartPaymentCheckoutRequest
@@ -147,7 +147,7 @@ package "app" {
         }
       }
 
-      package "endpoints" {
+      package "endpoints" as pkg_subscriptions_infrastructure_endpoints {
         class PaymentsApiEndpoint {
           -url
           -assembler: PaymentAssembler
@@ -173,7 +173,7 @@ package "app" {
         }
       }
 
-      package "requests" {
+      package "requests" as pkg_subscriptions_infrastructure_requests {
         class ConfirmPaymentRequest <<Request>> {
           +paymentId: string
         }
@@ -184,7 +184,7 @@ package "app" {
         }
       }
 
-      package "responses" {
+      package "responses" as pkg_subscriptions_infrastructure_responses {
         class PaymentCheckoutResource <<Resource>> {
           +reference: string
           +amount: number
@@ -225,7 +225,7 @@ package "app" {
       }
     }
 
-    package "application" {
+    package "application" as pkg_subscriptions_application {
       class SubscriptionsStore <<Store>> {
         -destroyRef: DestroyRef
         -subscriptionsApi: SubscriptionsApi
@@ -270,8 +270,8 @@ package "app" {
       }
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_subscriptions_presentation {
+      package "components" as pkg_subscriptions_presentation_components {
         class PlanCard <<Component>> {
           #billingCycles
           +plan: InputSignal<Plan>
@@ -290,7 +290,7 @@ package "app" {
         }
       }
 
-      package "views" {
+      package "views" as pkg_subscriptions_presentation_views {
         class BillingHistory <<Component>> {
           -store: SubscriptionsStore
           -iamStore: IamStore
@@ -363,27 +363,27 @@ package "app" {
   ' ==========================================
   ' REFERENCED FROM OTHER BOUNDED CONTEXTS
   ' ==========================================
-  package "iam" {
-    package "application" {
+  package "iam" as pkg_ext_iam {
+    package "application" as pkg_ext_iam_application {
       class IamStore <<Store>>
     }
   }
 
-  package "shared" {
-    package "domain.model" {
+  package "shared" as pkg_ext_shared {
+    package "domain.model" as pkg_ext_shared_domain_model {
       class BaseEntity
 
       class Money
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_ext_shared_infrastructure {
       abstract class BaseApi
 
       class FileDownloader
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_ext_shared_presentation {
+      package "components" as pkg_ext_shared_presentation_components {
         class LanguageSwitcher <<Component>>
 
         class MessageCard <<Component>>

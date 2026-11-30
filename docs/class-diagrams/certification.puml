@@ -11,8 +11,8 @@ package "app" {
   ' HARVEST CERTIFICATION BOUNDED CONTEXT
   ' ==========================================
   package "certification" {
-    package "domain.model" {
-      package "commands" {
+    package "domain.model" as pkg_certification_domain_model {
+      package "commands" as pkg_certification_domain_model_commands {
         class ExtractRepresentativeSampleCommand {
           +batchId: number
           +sampleIdentifier: string
@@ -68,7 +68,7 @@ package "app" {
         }
       }
 
-      package "entities" {
+      package "entities" as pkg_certification_domain_model_entities {
         interface BatchEntry {
           +batch: HarvestBatch
           +certificate: QualityCertificate | null
@@ -122,7 +122,7 @@ package "app" {
       }
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_certification_infrastructure {
       class CertificationApi {
         -http: HttpClient
         -batches: HarvestBatchesApiEndpoint
@@ -142,7 +142,7 @@ package "app" {
         +verifyCertificate(command: VerifyCertificateCommand)
       }
 
-      package "assemblers" {
+      package "assemblers" as pkg_certification_infrastructure_assemblers {
         class HarvestBatchAssembler <<Assembler>> {
           -certificates: QualityCertificateAssembler
           +toEntityFromResource(resource: HarvestBatchResource): HarvestBatch
@@ -164,7 +164,7 @@ package "app" {
         }
       }
 
-      package "endpoints" {
+      package "endpoints" as pkg_certification_infrastructure_endpoints {
         class HarvestBatchesApiEndpoint {
           -url: string
           -assembler: HarvestBatchAssembler
@@ -193,7 +193,7 @@ package "app" {
         }
       }
 
-      package "requests" {
+      package "requests" as pkg_certification_infrastructure_requests {
         class CupCoffeeRequest <<Request>> {
           +aroma: number
           +flavor: number
@@ -236,7 +236,7 @@ package "app" {
         }
       }
 
-      package "responses" {
+      package "responses" as pkg_certification_infrastructure_responses {
         class HarvestBatchResource <<Resource>> {
           +id: number
           +batchCode: string
@@ -291,7 +291,7 @@ package "app" {
       }
     }
 
-    package "application" {
+    package "application" as pkg_certification_application {
       interface Verification {
         +loading?: boolean
         +record?: PublicTraceabilityRecord
@@ -349,8 +349,8 @@ package "app" {
       }
     }
 
-    package "presentation" {
-      package "views" {
+    package "presentation" as pkg_certification_presentation {
+      package "views" as pkg_certification_presentation_views {
         class HarvestCertificates <<Component>> {
           #store: CertificationStore
           -farming: FarmingStore
@@ -397,37 +397,37 @@ package "app" {
   ' ==========================================
   ' REFERENCED FROM OTHER BOUNDED CONTEXTS
   ' ==========================================
-  package "farming" {
-    package "application" {
+  package "farming" as pkg_ext_farming {
+    package "application" as pkg_ext_farming_application {
       class FarmingStore <<Store>>
     }
   }
 
-  package "iam" {
-    package "application" {
+  package "iam" as pkg_ext_iam {
+    package "application" as pkg_ext_iam_application {
       class IamStore <<Store>>
     }
   }
 
-  package "profiles" {
-    package "application" {
+  package "profiles" as pkg_ext_profiles {
+    package "application" as pkg_ext_profiles_application {
       class ProfilesStore <<Store>>
     }
   }
 
-  package "shared" {
-    package "domain.model" {
+  package "shared" as pkg_ext_shared {
+    package "domain.model" as pkg_ext_shared_domain_model {
       class BaseEntity
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_ext_shared_infrastructure {
       abstract class BaseApi
 
       class FileDownloader
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_ext_shared_presentation {
+      package "components" as pkg_ext_shared_presentation_components {
         class PageHeader <<Component>>
       }
     }
