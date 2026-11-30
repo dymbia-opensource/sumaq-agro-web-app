@@ -29,7 +29,8 @@ export class SubscriptionsApi extends BaseApi {
   startPaymentCheckout = (command: StartPaymentCheckoutCommand) =>
     this.subscriptionsEndpoint.startCheckoutSession(command);
 
-  reconcileCheckout = (reference: string) => this.subscriptionsEndpoint.reconcileCheckout(reference);
+  reconcileCheckout = (reference: string) =>
+    this.subscriptionsEndpoint.reconcileCheckout(reference);
 
   /** Confirms the payment Mercado Pago reports when the producer comes back. */
   confirmPayment = (command: ConfirmPaymentCommand) =>

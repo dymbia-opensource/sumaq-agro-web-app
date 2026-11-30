@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-11-30
+
+This version targets SumaqAgro Platform v1.2.0.
+
+### Added
+
+- **Crop Health** — Request the latest usable satellite capture and view NDVI and NDWI imagery for a plot.
+- **Cooperatives** — Manage the technical team and agronomist invitations, and link member records to producer accounts by email.
+- **Profiles** — Let producers edit their DNI in account settings.
+- **Navigation** — Show links to terms, privacy, and cookies in the workspace, authentication, checkout, and public certificate pages.
+
+### Changed
+
+- **API compatibility** — Use the platform's updated password recovery, satellite observation, and campaign ledger endpoints.
+- **Quality tooling** — Run Angular ESLint with template accessibility checks, use Prettier for formatting, and run colocated Jasmine specs with Karma.
+- **Type checking** — Enable strict TypeScript and Angular template checks.
+
+### Fixed
+
+- **Subscriptions** — Open Mercado Pago in a separate tab. Reconcile the payment in the original tab and open the role dashboard after the backend confirms an active plan.
+- **Farming** — Load the campaign ledger when opening the finances page.
+- **Certification** — Match dropdown typography to the application, explain pending batches, and keep the public verification title readable.
+- **Cooperatives** — Prevent the technical team hint from overlapping the assignment button.
+
 ## [2.1.0] - 2026-11-23
 
 Adapts the Web Application to the SumaqAgro Platform v1.1.0 and polishes the user experience of the three customer segments.
@@ -115,7 +139,8 @@ First version of the SumaqAgro Web Application, deployed on Firebase Hosting wit
 - Cooperative dashboard and institutional settings loaded for the selected user.
 - Missing list responses of the Field Management infrastructure.
 
-[Unreleased]: https://github.com/dymbia-opensource/sumaq-agro-web-app/compare/v2.1.0...develop
+[Unreleased]: https://github.com/dymbia-opensource/sumaq-agro-web-app/compare/v2.2.0...develop
+[2.2.0]: https://github.com/dymbia-opensource/sumaq-agro-web-app/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/dymbia-opensource/sumaq-agro-web-app/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/dymbia-opensource/sumaq-agro-web-app/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/dymbia-opensource/sumaq-agro-web-app/compare/v1.0.0...v1.0.1

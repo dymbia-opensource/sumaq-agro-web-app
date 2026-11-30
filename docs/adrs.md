@@ -140,7 +140,7 @@ Accepted
 Modern browsers and the Angular build pipeline (esbuild / Vite) support modern JavaScript features natively, reducing polyfill overhead and improving execution performance.
 
 ### Decision
-Configure `tsconfig.json` compiler options targeting `ES2022` with `module: "preserve"`, TypeScript 6, and strict checks (`noImplicitOverride`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`, strict Angular injection and input access modifiers).
+Configure `tsconfig.json` for TypeScript 6 with an `ES2022` target and `module: "preserve"`. Enable TypeScript `strict` and Angular `strictTemplates` alongside the existing override, return, index-signature, injection, and input access checks.
 
 ### Consequences
 - **Positive**: Generates smaller, cleaner JS bundles; unlocks class fields, top-level await, and `Array.prototype.at`.
@@ -188,7 +188,7 @@ Producers record field expenses in rural areas with intermittent connectivity. L
 
 ---
 
-## ADR 010: Mercado Pago Checkout Pro through a Backend-Created Redirect
+## ADR 010: Mercado Pago Checkout Pro with Backend Reconciliation
 
 ### Status
 Accepted
@@ -197,12 +197,13 @@ Accepted
 Subscription plans are charged with Mercado Pago. Payment credentials and the Mercado Pago access token must never reach the browser.
 
 ### Decision
-- The web application never calls Mercado Pago. It asks the backend for a checkout session (`POST /subscriptions/me/checkout-sessions`) and receives a `PaymentCheckout` with its `checkoutUrl`.
-- The `Checkout` view redirects with `document.location.assign(checkoutUrl)`; when Mercado Pago returns, the payment result view asks the backend to confirm the payment.
+- The web application asks the backend for a checkout session (`POST /subscriptions/me/checkout-sessions`) and receives a `PaymentCheckout` with a `checkoutUrl` and a payment reference.
+- The `Checkout` view opens the hosted checkout in a separate tab. It displays a link to open the checkout if the browser blocks the new tab.
+- The original tab periodically asks the backend to reconcile the payment using the checkout reference (`POST /subscriptions/me/payment-reconciliations`). The user can also refresh the status manually. The tab opens the dashboard for the user's role once the backend confirms the payment and the plan is active.
 
 ### Consequences
-- **Positive**: No payment secrets in the frontend; the backend verifies every payment with Mercado Pago.
-- **Negative**: The user leaves the application during payment and the result depends on the redirect back.
+- **Positive**: The user can keep the application open during payment, and the backend verifies payments with Mercado Pago using server-side credentials.
+- **Negative**: Automatic checks run for a limited period. A payment that remains pending may require a manual status refresh.
 
 ---
 
