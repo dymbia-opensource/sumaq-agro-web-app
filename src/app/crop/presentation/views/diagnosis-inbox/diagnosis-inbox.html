@@ -25,9 +25,7 @@
         <a mat-stroked-button routerLink="/inspections">{{
           'crop.inspections-title' | translate
         }}</a>
-        <a mat-stroked-button routerLink="/prescriptions">{{
-          'crop.history-title' | translate
-        }}</a>
+        <a mat-stroked-button routerLink="/prescriptions">{{ 'crop.history-title' | translate }}</a>
       </div>
     </div>
     @if (store.writeError(); as error) {
@@ -143,11 +141,9 @@
                   }
                 }
                 @if (store.canSchedule() && report.status === 'PENDING') {
-                  <a
-                    mat-flat-button
-                    [routerLink]="['/pest-reports', report.id, 'inspections']"
-                    >{{ 'crop.schedule-inspection' | translate }}</a
-                  >
+                  <a mat-flat-button [routerLink]="['/pest-reports', report.id, 'inspections']">{{
+                    'crop.schedule-inspection' | translate
+                  }}</a>
                 }
                 @if (store.canPrescribe() && store.treatableReports().includes(report)) {
                   <a

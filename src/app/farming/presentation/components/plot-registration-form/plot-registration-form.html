@@ -84,7 +84,7 @@
   </mat-form-field>
 
   <div class="form-actions full">
-    <button mat-stroked-button type="button" (click)="cancel.emit()">
+    <button mat-stroked-button type="button" (click)="cancelled.emit()">
       {{ 'farming.plot-form.cancel' | translate }}
     </button>
     <button mat-flat-button type="submit" [disabled]="saving()">

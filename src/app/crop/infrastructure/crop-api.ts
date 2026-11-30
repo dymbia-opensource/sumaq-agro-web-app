@@ -1,8 +1,10 @@
+import { SatelliteIndex } from '../domain/model/valueobjects/satellite-index';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { IssueTechnicalPrescriptionCommand } from '../domain/model/commands/issue-technical-prescription.command';
 import { RecordPestReportCommand } from '../domain/model/commands/record-pest-report.command';
+import { RequestSatelliteObservationImportCommand } from '../domain/model/commands/request-satellite-observation-import.command';
 import { ScheduleFieldInspectionCommand } from '../domain/model/commands/schedule-field-inspection.command';
 import { PestReport } from '../domain/model/entities/pest-report.entity';
 import { RegionalBulletin } from '../domain/model/entities/regional-bulletin';
@@ -24,7 +26,20 @@ export class CropApi {
   private readonly prescriptions = new TechnicalPrescriptionsApiEndpoint(this.http);
   private readonly bulletinsUrl = environment.platformProviderApiBaseUrl + '/regional-bulletins';
 
+  getSatelliteImagery = (plotId: number, observationId: number) =>
+    this.observations.getImagery(plotId, observationId);
+  getSatelliteTile = (
+    plotId: number,
+    observationId: number,
+    index: SatelliteIndex,
+    zoom: number,
+    x: number,
+    y: number,
+  ) => this.observations.getTile(plotId, observationId, index, zoom, x, y);
+
   getObservationsByPlot = (plotId: number) => this.observations.getByPlot(plotId);
+  requestObservationImport = (command: RequestSatelliteObservationImportCommand) =>
+    this.observations.requestImport(command);
   importObservation = (plotId: number, start: string, end: string) =>
     this.observations.importLatest(plotId, start, end);
 
@@ -47,7 +62,9 @@ export class CropApi {
   getForecastsByRegion = (region: string) => this.forecasts.getByRegion(region);
   importForecasts = (plotId: number) => this.forecasts.importForPlot(plotId);
   getBulletinsByRegion = (region: string) =>
-    this.http.get<RegionalBulletin[]>(this.bulletinsUrl, { params: { region } });
+    this.http.get<RegionalBulletin[]>(this.bulletinsUrl, {
+      params: { region },
+    });
   publishBulletin = (body: Omit<RegionalBulletin, 'id' | 'publishedAt'>) =>
     this.http.post<RegionalBulletin>(this.bulletinsUrl, body);
 }

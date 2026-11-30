@@ -108,10 +108,22 @@ export async function observationImage(
   y += 45;
   text(labels['source'] + ': ' + observation.source, 90, y);
   y += 45;
-  text(labels['clouds'] + ': ' + (observation.cloudCoveragePercent === null ? labels['noData'] : observation.cloudCoveragePercent.toFixed(1) + '%'), 90, y);
+  text(
+    labels['clouds'] +
+      ': ' +
+      (observation.cloudCoveragePercent === null
+        ? labels['noData']
+        : observation.cloudCoveragePercent.toFixed(1) + '%'),
+    90,
+    y,
+  );
   y += 45;
   text(
-    labels['temperature'] + ': ' + (observation.surfaceTempKelvin === null ? labels['noData'] : (observation.surfaceTempKelvin - 273.15).toFixed(1) + ' °C'),
+    labels['temperature'] +
+      ': ' +
+      (observation.surfaceTempKelvin === null
+        ? labels['noData']
+        : (observation.surfaceTempKelvin - 273.15).toFixed(1) + ' °C'),
     90,
     y,
   );

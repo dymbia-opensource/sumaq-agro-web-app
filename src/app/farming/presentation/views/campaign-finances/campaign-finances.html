@@ -1,4 +1,4 @@
-@if (loading()) {
+@if (loading() || ledgerLoading()) {
   <mat-progress-bar mode="indeterminate" [attr.aria-label]="'common.loading' | translate" />
 }
 
@@ -71,6 +71,17 @@
       (expectedYieldChange)="onExpectedYieldChange($event)"
     />
   </div>
+} @else if (!loading() && !ledgerLoading() && campaign()) {
+  <app-message-card
+    icon="receipt_long"
+    [message]="'farming.finances.campaign-ledger-unavailable' | translate"
+  >
+    <mat-card-actions align="end">
+      <button mat-flat-button type="button" (click)="onRetryLedger()">
+        {{ 'farming.finances.retry-ledger' | translate }}
+      </button>
+    </mat-card-actions>
+  </app-message-card>
 } @else if (!loading()) {
   <app-message-card icon="receipt_long" [message]="'farming.finances.no-ledger' | translate">
     <mat-card-actions align="end">

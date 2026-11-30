@@ -44,10 +44,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(
-      withFetch(),
-      withInterceptors([iamInterceptor]),
-    ),
+    provideHttpClient(withFetch(), withInterceptors([iamInterceptor])),
     provideTranslateService({
       loader: provideTranslateMultiHttpLoader({
         resources: TRANSLATION_FILES.map((file) => ({

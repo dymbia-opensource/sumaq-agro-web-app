@@ -219,7 +219,7 @@ npm install
 # Application on http://localhost:4200
 npm start
 
-# Run unit tests (Vitest)
+# Run unit tests (Karma + Jasmine)
 npm test
 
 # Build the production bundle (dist/sumaqAgro-appweb/browser)

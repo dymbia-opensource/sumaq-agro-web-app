@@ -39,11 +39,9 @@
         }
         <nav>
           @if (store.canSchedule() && report.status === 'PENDING') {
-            <a
-              mat-stroked-button
-              [routerLink]="['/pest-reports', report.id, 'inspections']"
-              >{{ 'crop.inspections-title' | translate }}</a
-            >
+            <a mat-stroked-button [routerLink]="['/pest-reports', report.id, 'inspections']">{{
+              'crop.inspections-title' | translate
+            }}</a>
           }
           @if (store.canPrescribe() && store.treatableReports().includes(report)) {
             <a
@@ -89,15 +87,28 @@
           <p>{{ rx.instructions }}</p>
           <p>{{ 'crop.prescription-status.' + rx.status | translate }}</p>
           @if (rx.appliedAt) {
-            <p>{{ 'crop.applied-at' | translate }}: {{ rx.appliedAt | date: 'medium' : '-0500' : locale() }}</p>
+            <p>
+              {{ 'crop.applied-at' | translate }}:
+              {{ rx.appliedAt | date: 'medium' : '-0500' : locale() }}
+            </p>
           }
           @if (store.canApplyPrescription(rx)) {
             @if (confirming() === rx.id) {
               <p>{{ 'crop.confirm-application' | translate }}</p>
-              <button mat-flat-button [disabled]="store.saving()" (click)="apply(+rx.id)">{{ 'crop.apply-prescription' | translate }}</button>
-              <button mat-button [disabled]="store.saving()" (click)="confirming.set(null)">{{ 'common.cancel' | translate }}</button>
+              <button mat-flat-button [disabled]="store.saving()" (click)="apply(+rx.id)">
+                {{ 'crop.apply-prescription' | translate }}
+              </button>
+              <button mat-button [disabled]="store.saving()" (click)="confirming.set(null)">
+                {{ 'common.cancel' | translate }}
+              </button>
             } @else {
-              <button mat-stroked-button [disabled]="store.saving()" (click)="confirming.set(+rx.id)">{{ 'crop.apply-prescription' | translate }}</button>
+              <button
+                mat-stroked-button
+                [disabled]="store.saving()"
+                (click)="confirming.set(+rx.id)"
+              >
+                {{ 'crop.apply-prescription' | translate }}
+              </button>
             }
           }
           <p>

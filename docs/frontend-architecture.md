@@ -17,7 +17,7 @@ aplicando una arquitectura hexagonal estricta con un puerto por cada petición.
   con el mismo nombre base y una referencia local mediante `styleUrl`.
   Los estilos de cada vista se mantienen junto a su componente. Los componentes
   reutilizables, como `auth-layout`, poseen sus propios estilos dentro de su carpeta.
-- `tests/unit/` y `tests/integration/`: pruebas. No son código de producción.
+- `<nombre>.spec.ts`: prueba unitaria con Jasmine y Karma, junto al archivo que prueba. No es código de producción.
 - `<contexto>.routes.ts`: composición de rutas del contexto.
 
 El archivo raíz `app.spec.ts` prueba el arranque de la aplicación. Los `.spec.ts`

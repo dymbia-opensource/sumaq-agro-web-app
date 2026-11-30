@@ -1,6 +1,6 @@
 import { computed, DestroyRef, inject, Injectable, Signal, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { forkJoin } from 'rxjs';
+import { finalize, forkJoin } from 'rxjs';
 import { IamStore } from '../../iam/application/iam.store';
 import { FileDownloader } from '../../shared/infrastructure/file-downloader';
 import { CancelSubscriptionCommand } from '../domain/model/commands/cancel-subscription.command';
@@ -23,7 +23,8 @@ import {
  * Result of the last payment attempt, shown in the last step of the checkout.
  * Mercado Pago can also leave a payment PENDING (for example, cash payments).
  */
-export type PaymentResult = PaymentStatus.COMPLETED | PaymentStatus.REJECTED | PaymentStatus.PENDING;
+export type PaymentResult =
+  PaymentStatus.COMPLETED | PaymentStatus.REJECTED | PaymentStatus.PENDING;
 
 /**
  * Holds the Subscriptions and Payments state and coordinates its behavior.
@@ -39,6 +40,7 @@ export class SubscriptionsStore {
   private readonly iam = inject(IamStore);
   private subscriptionRequest = 0;
   private loadedUserId: number | null = null;
+  private reconcilingCheckout = false;
 
   // Store state
   private readonly plansSignal = signal<Plan[]>([]);
@@ -114,7 +116,7 @@ export class SubscriptionsStore {
    * A user who never paid has no subscription: `subscription()` stays `null`.
    * @param userId - Owner of the subscription.
    */
-  loadMySubscription = (userId: number): void => {
+  loadMySubscription = (userId: number, silent = false): void => {
     if (this.iam.activeUser()?.id !== userId) return;
     const request = ++this.subscriptionRequest;
     if (this.loadedUserId !== userId) {
@@ -122,7 +124,8 @@ export class SubscriptionsStore {
       this.subscriptionSignal.set(null);
       this.paymentsSignal.set([]);
     }
-    this.startLoading();
+    if (silent) this.loadingSignal.set(true);
+    else this.startLoading();
     forkJoin({
       plans: this.subscriptionsApi.getPlans(),
       subscription: this.subscriptionsApi.getMySubscription(),
@@ -141,7 +144,8 @@ export class SubscriptionsStore {
         },
         error: (error) => {
           if (request !== this.subscriptionRequest || this.iam.activeUser()?.id !== userId) return;
-          this.fail(error, 'subscriptions.errors.load-subscription');
+          if (silent) this.loadingSignal.set(false);
+          else this.fail(error, 'subscriptions.errors.load-subscription');
         },
       });
   };
@@ -177,10 +181,16 @@ export class SubscriptionsStore {
    * Starts paying the selected plan with Mercado Pago Checkout Pro.
    * @param onReady - Receives the checkout; the view opens its Mercado Pago page.
    */
-  startPaymentCheckout = (onReady: (checkout: PaymentCheckout) => void): void => {
+  startPaymentCheckout = (
+    onReady: (checkout: PaymentCheckout) => void,
+    onFailure: () => void,
+  ): void => {
     const plan = this.selectedPlanSignal();
     const userId = this.iam.activeUser()?.id;
-    if (!plan || userId === undefined || this.processingSignal()) return;
+    if (!plan || userId === undefined || this.processingSignal()) {
+      onFailure();
+      return;
+    }
 
     this.processingSignal.set(true);
     this.paymentResultSignal.set(null);
@@ -195,11 +205,13 @@ export class SubscriptionsStore {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (checkout) => {
-          // Processing stays on: the browser is leaving for Mercado Pago.
+          this.processingSignal.set(false);
           if (this.iam.activeUser()?.id === userId) onReady(checkout);
+          else onFailure();
         },
         error: (error) => {
           this.processingSignal.set(false);
+          onFailure();
           if (this.iam.activeUser()?.id === userId)
             this.fail(error, 'subscriptions.errors.checkout-session');
         },
@@ -245,8 +257,40 @@ export class SubscriptionsStore {
       });
   };
 
+  /** Verifies an existing checkout on the server without creating a new payment. */
+  reconcileCheckout = (reference: string): void => {
+    const userId = this.iam.activeUser()?.id;
+    if (userId === undefined || this.reconcilingCheckout || this.processingSignal()) return;
+
+    this.reconcilingCheckout = true;
+    this.subscriptionsApi
+      .reconcileCheckout(reference)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.reconcilingCheckout = false;
+        }),
+      )
+      .subscribe({
+        next: (payment) => {
+          if (this.iam.activeUser()?.id !== userId) return;
+          this.errorSignal.set(null);
+          if (payment.status === PaymentStatus.PENDING) return;
+          this.paymentResultSignal.set(payment.status);
+          this.loadMySubscription(userId);
+        },
+        error: (error) => {
+          if (this.iam.activeUser()?.id === userId)
+            this.fail(error, 'subscriptions.errors.confirm-payment');
+        },
+      });
+  };
+
   /** Submits a demo payment (`dev` profile only) and refreshes the data recorded by Spring. */
-  submitPayment = (outcome: PaymentStatus.COMPLETED | PaymentStatus.REJECTED, userId: number): void => {
+  submitPayment = (
+    outcome: PaymentStatus.COMPLETED | PaymentStatus.REJECTED,
+    userId: number,
+  ): void => {
     const plan = this.selectedPlanSignal();
     if (!plan || this.iam.activeUser()?.id !== userId || this.processingSignal()) return;
 

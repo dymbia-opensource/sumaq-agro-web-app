@@ -194,6 +194,7 @@
       "netWeightKg": "Net weight",
       "sample": "Representative sample",
       "quality": "Quality",
+      "awaiting-certificate": "Your cooperative will assess this batch and issue the certificate. It will appear here once issued.",
       "certificate-status": "Certificate status",
       "weigh": "Record weighing",
       "grossWeightKg": "Gross weight (kg)",

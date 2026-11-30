@@ -29,7 +29,7 @@ cd sumaq-agro-web-app
 npm install
 ```
 
-The data comes from the **SumaqAgro Platform** RESTful API ([sumaq-agro-platform](https://github.com/dymbia-opensource/sumaq-agro-platform), v1.1.0). Start it first on `http://localhost:8080` (see its README: MySQL, `JWT_SECRET`, and the other environment variables), then start the application:
+The data comes from the **SumaqAgro Platform** RESTful API ([sumaq-agro-platform](https://github.com/dymbia-opensource/sumaq-agro-platform), v1.2.0). Start it first on `http://localhost:8080` (see its README for MySQL, `JWT_SECRET`, and the other environment variables), then start the application:
 
 ```bash
 # Application at http://localhost:4200
@@ -40,7 +40,7 @@ npm start
 
 Open `http://localhost:4200`, register an account in `/iam/sign-up`, and sign in. A new account has no plan yet, so it opens the plan catalog first:
 
-* With Mercado Pago test credentials in the platform (`MERCADOPAGO_ACCESS_TOKEN`), pay with a Mercado Pago test buyer account. Mercado Pago sends you back to `/subscriptions/payment-result`, which confirms the payment.
+* With Mercado Pago test credentials in the platform (`MERCADOPAGO_ACCESS_TOKEN`), open checkout in a new tab and pay with a Mercado Pago test buyer account. Keep the original SumaqAgro tab open. It checks the payment with the platform and opens the dashboard after the platform confirms the payment and active plan.
 * In the `dev` profile of the platform, the checkout also offers a **simulated payment**, which activates the plan without Mercado Pago.
 
 The emails of the platform link to the application: password recovery opens `/iam/reset-password?token=...`, and an agronomist invitation opens `/iam/sign-up?invitationToken=...`.
@@ -51,7 +51,9 @@ The layer and test organization is documented in [Frontend architecture](docs/fr
 |---|---|
 | `npm start` | Runs the application in development mode (`ng serve`) |
 | `npm run build` | Builds for production in `dist/sumaqAgro-appweb/browser` |
-| `npm test` | Runs unit tests with Vitest |
+| `npm test` | Runs Jasmine unit tests with Karma |
+| `npm run lint` | Checks TypeScript and Angular templates with ESLint |
+| `npm run format:check` | Checks source formatting with Prettier |
 | `npm run check:architecture` | Checks layer boundaries, imports, and file organization |
 
 ## Deployment
@@ -82,7 +84,11 @@ Each folder in `src/app` is a *bounded context* with four layers: `domain`, `app
 
 ```
 sumaq-agro-web-app/
-├── docs/                                  # Frontend architecture and PlantUML diagrams
+├── docs/                                  # Architectural and requirement documentation
+│   ├── adrs.md                            # Architectural Decision Records (ADRs)
+│   ├── class-diagrams/                    # PlantUML class diagram of each bounded context
+│   ├── frontend-architecture.md           # Layer and test organization
+│   └── user-stories.md                    # Functional user stories & Requirements Traceability Matrix (RTM)
 ├── public/                                # Copied unchanged into the build
 │   ├── i18n/
 │   │   ├── es/                            # shared.json + one file per bounded context
@@ -132,6 +138,15 @@ sumaq-agro-web-app/
 ```
 
 A new *bounded context* creates its folder with the same layers, adds its `*.routes.ts` to `app.routes.ts`, and adds its translation file to `public/i18n/{es,en}/` and to `TRANSLATION_FILES` in `app.config.ts`.
+
+## Documentation
+
+- **User Stories & Requirements Traceability**: [`docs/user-stories.md`](docs/user-stories.md) - Functional requirement specifications and RTM mapping.
+- **Class Diagrams**: [`docs/class-diagrams/`](docs/class-diagrams/) - PlantUML model of each bounded context: entities, commands, assemblers, endpoints, stores, and components.
+- **Architectural Decision Records (ADRs)**: [`docs/adrs.md`](docs/adrs.md) - Key architectural and technology choices.
+- **Frontend Architecture**: [`docs/frontend-architecture.md`](docs/frontend-architecture.md) - Layer and test organization.
+- **Contributing Guidelines**: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- **Changelog**: [`CHANGELOG.md`](CHANGELOG.md)
 
 ## How we work
 

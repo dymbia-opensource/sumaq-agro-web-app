@@ -9,15 +9,12 @@ const checkoutPages: Routes = [
   {
     path: 'plans',
     loadComponent: () =>
-      import('./presentation/views/plans-catalog/plans-catalog').then(
-        (m) => m.PlansCatalog,
-      ),
+      import('./presentation/views/plans-catalog/plans-catalog').then((m) => m.PlansCatalog),
     title: 'subscriptions.catalog.title',
   },
   {
     path: 'checkout',
-    loadComponent: () =>
-      import('./presentation/views/checkout/checkout').then((m) => m.Checkout),
+    loadComponent: () => import('./presentation/views/checkout/checkout').then((m) => m.Checkout),
     title: 'subscriptions.checkout.title',
   },
   {

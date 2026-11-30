@@ -60,9 +60,17 @@
 }
 
 @media (max-width: 599px) {
-  .topbar { gap: 6px; padding-inline: 8px; }
-  .search { gap: 0.375rem; padding-inline: 0.625rem; }
-  .search input { font-size: 1rem; }
+  .topbar {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .search {
+    gap: 0.375rem;
+    padding-inline: 0.625rem;
+  }
+  .search input {
+    font-size: 1rem;
+  }
 }
 
 .connection {

@@ -21,12 +21,18 @@
       [placeholder]="'layout.search' | translate"
     />
   </label>
-  <mat-autocomplete #plotOptions="matAutocomplete" autoActiveFirstOption (optionSelected)="openPlot($event.option.value, plotSearch)">
+  <mat-autocomplete
+    #plotOptions="matAutocomplete"
+    autoActiveFirstOption
+    (optionSelected)="openPlot($event.option.value, plotSearch)"
+  >
     @for (plot of plotMatches(); track plot.id) {
       <mat-option [value]="plot.id">{{ plot.name }} · {{ plot.region }}</mat-option>
     } @empty {
       @if (query().trim()) {
-        <mat-option disabled>{{ (searchLoading() ? 'common.loading' : 'layout.no-plot-matches') | translate }}</mat-option>
+        <mat-option disabled>{{
+          (searchLoading() ? 'common.loading' : 'layout.no-plot-matches') | translate
+        }}</mat-option>
       }
     }
   </mat-autocomplete>
@@ -37,7 +43,10 @@
     <mat-chip
       [highlighted]="layout.isOnline()"
       [disableRipple]="true"
-      [matTooltip]="(layout.isOnline() ? 'layout.offline-mode-off-hint' : 'layout.offline-mode-on-hint') | translate"
+      [matTooltip]="
+        (layout.isOnline() ? 'layout.offline-mode-off-hint' : 'layout.offline-mode-on-hint')
+          | translate
+      "
     >
       <mat-icon matChipAvatar>{{ layout.isOnline() ? 'cloud_done' : 'cloud_off' }}</mat-icon>
       {{ (layout.isOnline() ? 'layout.connected' : 'layout.disconnected') | translate }}

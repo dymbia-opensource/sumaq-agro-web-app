@@ -21,7 +21,7 @@
   <app-plot-registration-form
     [saving]="loading() || !canRegisterPlot()"
     (submitted)="onRegister($event)"
-    (cancel)="onCancel()"
+    (cancelled)="onCancel()"
   />
 } @else {
   <button mat-stroked-button (click)="onCancel()">{{ 'common.back' | translate }}</button>

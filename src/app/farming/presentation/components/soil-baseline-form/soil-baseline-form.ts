@@ -40,7 +40,7 @@ export class SoilBaselineForm {
   readonly saving = input(false);
 
   readonly submitted = output<SoilBaselineData>();
-  readonly cancel = output<void>();
+  readonly cancelled = output<void>();
 
   protected readonly textures = Object.values(SoilTexture);
   protected readonly today = toApiDate(new Date());

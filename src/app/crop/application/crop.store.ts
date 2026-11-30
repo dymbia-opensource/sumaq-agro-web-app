@@ -19,6 +19,7 @@ import { PlotSummary } from '../../farming/domain/model/entities/plot-summary';
 import { ProfilesStore } from '../../profiles/application/profiles.store';
 import { AdvisorSummary } from '../../profiles/domain/model/entities/advisor-summary';
 import { CropApi } from '../infrastructure/crop-api';
+import { RequestSatelliteObservationImportCommand } from '../domain/model/commands/request-satellite-observation-import.command';
 import { RecordPestReportCommand } from '../domain/model/commands/record-pest-report.command';
 import { ScheduleFieldInspectionCommand } from '../domain/model/commands/schedule-field-inspection.command';
 import { IssueTechnicalPrescriptionCommand } from '../domain/model/commands/issue-technical-prescription.command';
@@ -70,7 +71,14 @@ export class CropStore {
       ? this.observationsSignal().filter((item) => item.plotId === this.selectedPlot()?.id)
       : [],
   );
-  readonly latestObservation = computed(() => this.observations()[0] ?? null);
+  readonly latestObservation = computed(() => {
+    const observations = this.observations();
+    return (
+      observations.find((item) => item.ndviMean !== null && item.ndwiMean !== null) ??
+      observations[0] ??
+      null
+    );
+  });
   readonly pestReports = computed(() =>
     this.scopeReady()
       ? this.reportsSignal().filter(
@@ -190,8 +198,7 @@ export class CropStore {
       if (typeof id !== 'number' || id <= 0 || this.requestedNames.has(id)) continue;
       this.requestedNames.add(id);
       this.profiles.advisorByUser(id).subscribe((summary) => {
-        if (summary?.name)
-          this.namesSignal.update((names) => new Map(names).set(id, summary.name));
+        if (summary?.name) this.namesSignal.update((names) => new Map(names).set(id, summary.name));
       });
     }
   }
@@ -345,21 +352,27 @@ export class CropStore {
     this.setError('alerts', null);
   }
 
-  loadObservations(plotId: number): void {
-    this.observationsSignal.set([]);
+  /** Reads saved captures; the health view can request the archive when indices are missing. */
+  loadObservations(plotId: number, importIfMissing = false): void {
     if (!this.plots().some((plot) => plot.id === plotId && plot.hasPolygon)) return;
     this.read(
       'observations',
       this.api.getObservationsByPlot(plotId).pipe(retry(2)),
       (data) => {
         const plot = this.plots().find((plot) => plot.id === plotId);
-        if (!plot) return;
+        if (!plot || this.selectedPlot()?.id !== plotId) return;
         if (data.some((observation) => observation.plotId !== plotId)) {
           throw new Error('crop.errors.invalid-data');
         }
         this.observationsSignal.set(
           [...data].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
         );
+        if (
+          importIfMissing &&
+          !data.some((item) => item.ndviMean !== null && item.ndwiMean !== null)
+        ) {
+          this.importLatestObservation();
+        }
       },
       'crop.errors.load-observations',
     );
@@ -384,12 +397,10 @@ export class CropStore {
   importLatestObservation(): void {
     const plot = this.selectedPlot();
     if (!plot || !this.canImportObservation() || this.importingObservation()) return;
-    const now = new Date();
-    const from = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
     this.read(
       'satellite-import',
       this.api
-        .importObservation(plot.id, from.toISOString(), now.toISOString())
+        .requestObservationImport(new RequestSatelliteObservationImportCommand({ plotId: plot.id }))
         .pipe(
           catchError((error: unknown) =>
             throwError(() =>
@@ -401,7 +412,16 @@ export class CropStore {
             ),
           ),
         ),
-      () => this.loadObservations(plot.id),
+      (observation) => {
+        if (this.selectedPlot()?.id !== plot.id) return;
+        if (observation.plotId !== plot.id) throw new Error('crop.errors.invalid-data');
+        // The API has already persisted this capture. Keep its original date and existing history.
+        this.observationsSignal.update((items) =>
+          [...items.filter((item) => item.id !== observation.id), observation].sort(
+            (a, b) => Date.parse(b.date) - Date.parse(a.date),
+          ),
+        );
+      },
       'crop.errors.import-observations',
     );
   }
@@ -421,15 +441,17 @@ export class CropStore {
     if (!plot || !this.canImportForecast() || this.importingForecast()) return;
     this.read(
       'forecast-import',
-      this.api.importForecasts(plot.id).pipe(
-        catchError((error: unknown) =>
-          throwError(() =>
-            error instanceof HttpErrorResponse && error.status === 404
-              ? new Error('crop.errors.no-forecast-available')
-              : error,
+      this.api
+        .importForecasts(plot.id)
+        .pipe(
+          catchError((error: unknown) =>
+            throwError(() =>
+              error instanceof HttpErrorResponse && error.status === 404
+                ? new Error('crop.errors.no-forecast-available')
+                : error,
+            ),
           ),
         ),
-      ),
       (imported) => {
         const others = this.forecastsSignal().filter(
           (item) => !imported.some((forecast) => forecast.forecastDate === item.forecastDate),
@@ -491,7 +513,7 @@ export class CropStore {
         if (this.selectedPlot()?.region === plot?.region) this.loadBulletins(plot!.region);
       },
       onSaved,
-      () => {},
+      () => undefined,
       'crop.errors.save-bulletin',
     );
   }
@@ -694,7 +716,7 @@ export class CropStore {
     );
   }
 
-  applyPrescription(id: number, onSaved: () => void = () => {}): void {
+  applyPrescription(id: number, onSaved: () => void = () => undefined): void {
     this.mutate(
       () => {
         const prescription = this.prescriptions().find((rx) => rx.id === id);
@@ -704,7 +726,7 @@ export class CropStore {
       (saved) =>
         this.prescriptionsSignal.update((items) => items.map((rx) => (rx.id === id ? saved : rx))),
       onSaved,
-      () => {},
+      () => undefined,
       'crop.errors.apply-prescription',
     );
   }

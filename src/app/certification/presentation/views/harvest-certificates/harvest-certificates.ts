@@ -3,6 +3,8 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -23,7 +25,18 @@ import { QualityCertificate } from '../../../domain/model/entities/quality-certi
  */
 @Component({
   selector: 'app-harvest-certificates',
-  imports: [FormsModule, DatePipe, DecimalPipe, RouterLink, TranslatePipe, MatButtonModule, MatProgressBarModule, PageHeader],
+  imports: [
+    FormsModule,
+    DatePipe,
+    DecimalPipe,
+    RouterLink,
+    TranslatePipe,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatProgressBarModule,
+    PageHeader,
+  ],
   providers: [CertificationStore],
   templateUrl: './harvest-certificates.html',
   styleUrl: './harvest-certificates.css',
@@ -107,7 +120,11 @@ export class HarvestCertificates {
 
   protected register(): void {
     const { memberId, plotId, batchCode, cropType, harvestedOn } = this.form;
-    if (memberId === null || plotId === null || !this.plots().items.some((plot) => plot.id === plotId))
+    if (
+      memberId === null ||
+      plotId === null ||
+      !this.plots().items.some((plot) => plot.id === plotId)
+    )
       return;
     this.store.registerBatch({ batchCode, memberId, plotId, cropType, harvestedOn }, (batch) =>
       this.selectBatch(batch.batchId),

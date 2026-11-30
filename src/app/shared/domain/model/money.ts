@@ -14,7 +14,7 @@ export class Money {
    * @param amount - Amount, it cannot be negative.
    * @param currency - ISO 4217 currency code (for example, `PEN`).
    */
-  constructor(amount: number, currency: string = 'PEN') {
+  constructor(amount: number, currency = 'PEN') {
     if (amount < 0) {
       throw new Error('The amount cannot be negative.');
     }
@@ -57,7 +57,7 @@ export class Money {
    * Formats the amount for display (for example, `S/ 14,850.00`).
    * @param locale - Locale used to format the number.
    */
-  format(locale: string = 'es-PE'): string {
+  format(locale = 'es-PE'): string {
     return new Intl.NumberFormat(locale, { style: 'currency', currency: this._currency }).format(
       this._amount,
     );

@@ -14,10 +14,22 @@ form {
   background: #fff;
 }
 
-.full-width { grid-column: 1 / -1; }
-.actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem; }
-[role='alert'] { margin: 0; color: var(--mat-sys-error); }
+.full-width {
+  grid-column: 1 / -1;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+[role='alert'] {
+  margin: 0;
+  color: var(--mat-sys-error);
+}
 
 @media (max-width: 600px) {
-  form { grid-template-columns: minmax(0, 1fr); }
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

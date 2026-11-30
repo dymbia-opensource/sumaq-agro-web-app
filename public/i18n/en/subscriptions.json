@@ -113,7 +113,10 @@
       "simulate-rejection": "Simulate rejected payment",
       "no-plan": "Choose a plan before continuing.",
       "choose-plan": "Browse plans",
-      "mercado-pago-notice": "You will pay on Mercado Pago and come back here when you finish.",
+      "mercado-pago-notice": "Mercado Pago opens in a new tab. Keep this page open to see your plan update.",
+      "waiting-confirmation": "Waiting for payment confirmation.",
+      "open-payment-tab": "Open Mercado Pago",
+      "refresh-payment": "Refresh payment status",
       "pay-mercado-pago": "Pay with Mercado Pago",
       "redirecting": "Opening Mercado Pago…"
     },

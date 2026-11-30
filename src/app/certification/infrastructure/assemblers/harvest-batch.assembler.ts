@@ -75,7 +75,9 @@ export class HarvestBatchAssembler {
     sampleWeightKg: command.sampleWeightKg,
   });
 
-  toPotatoRequestFromCommand = (command: GradePotatoCalibersCommand): GradePotatoCalibersRequest => ({
+  toPotatoRequestFromCommand = (
+    command: GradePotatoCalibersCommand,
+  ): GradePotatoCalibersRequest => ({
     firstPercentage: command.firstPercentage,
     secondPercentage: command.secondPercentage,
     thirdPercentage: command.thirdPercentage,

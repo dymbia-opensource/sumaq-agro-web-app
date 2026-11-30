@@ -21,7 +21,9 @@ export class CostReportPdf {
    * @returns The PDF file.
    */
   build(ledger: CampaignLedger, season: string, plotName: string, area: number): Blob {
-    return buildCostReport(ledger, season, plotName, area, (key, params) => this.translate.instant(key, params));
+    return buildCostReport(ledger, season, plotName, area, (key, params) =>
+      this.translate.instant(key, params),
+    );
   }
 }
 
@@ -36,18 +38,48 @@ function buildCostReport(
   const fill = (color: string, x: number, y: number, width: number, height: number) => {
     operations.push([color, 'rg', x, y, width, height, 're f'].join(' '));
   };
-  const text = (value: string, x: number, y: number, size: number, bold = false, color = '0.10 0.18 0.14') => {
-    const hex = [...value].map((character) => {
-      const code = character.codePointAt(0) ?? 63;
-      return (code >= 32 && code <= 255 ? code : 63).toString(16).padStart(2, '0');
-    }).join('');
-    operations.push(['BT', color, 'rg', bold ? '/F2' : '/F1', size, 'Tf', x, y, 'Td', '<' + hex + '>', 'Tj ET'].join(' '));
+  const text = (
+    value: string,
+    x: number,
+    y: number,
+    size: number,
+    bold = false,
+    color = '0.10 0.18 0.14',
+  ) => {
+    const hex = [...value]
+      .map((character) => {
+        const code = character.codePointAt(0) ?? 63;
+        return (code >= 32 && code <= 255 ? code : 63).toString(16).padStart(2, '0');
+      })
+      .join('');
+    operations.push(
+      [
+        'BT',
+        color,
+        'rg',
+        bold ? '/F2' : '/F1',
+        size,
+        'Tf',
+        x,
+        y,
+        'Td',
+        '<' + hex + '>',
+        'Tj ET',
+      ].join(' '),
+    );
   };
 
   fill('0.07 0.28 0.21', 0, 690, 595, 152);
   text('SUMAQAGRO', 48, 795, 12, true, '1 1 1');
   text(t('farming.reports.pdf.title'), 48, 756, 28, true, '1 1 1');
-  text(t('farming.reports.pdf.campaign', { season: season.slice(0, 55) }), 48, 724, 13, false, '1 1 1');
+  text(
+    t('farming.reports.pdf.campaign', { season: season.slice(0, 55) }),
+    48,
+    724,
+    13,
+    false,
+    '1 1 1',
+  );
   if (plotName) text(plotName.slice(0, 65), 48, 663, 14, true);
 
   fill('0.89 0.95 0.90', 48, 563, 499, 74);
@@ -69,7 +101,10 @@ function buildCostReport(
     const y = 444 - index * 38;
     const amount = ledger.totalByCategory(category).format();
     text(label, 64, y, 12);
-    const width = [...amount].reduce((sum, char) => sum + (/[0-9S]/.test(char) ? (char === 'S' ? 8.004 : 6.672) : 3.336), 0);
+    const width = [...amount].reduce(
+      (sum, char) => sum + (/[0-9S]/.test(char) ? (char === 'S' ? 8.004 : 6.672) : 3.336),
+      0,
+    );
     text(amount, 530 - width, y, 12);
     fill('0.86 0.90 0.86', 48, y - 12, 499, 1);
   });
@@ -77,8 +112,16 @@ function buildCostReport(
   text(t('farming.reports.pdf.indicators'), 48, 314, 17, true);
   const unit = t('farming.yield-unit.' + ledger.yieldUnit);
   const indicators = [
-    [t('farming.reports.pdf.cost-per-hectare'), area > 0 ? ledger.costPerHectare(area).format() : t('farming.reports.pdf.no-area')],
-    [t('farming.reports.pdf.breakeven'), ledger.referenceYield() > 0 ? ledger.breakevenPrice().format() : t('farming.reports.pdf.no-yield')],
+    [
+      t('farming.reports.pdf.cost-per-hectare'),
+      area > 0 ? ledger.costPerHectare(area).format() : t('farming.reports.pdf.no-area'),
+    ],
+    [
+      t('farming.reports.pdf.breakeven'),
+      ledger.referenceYield() > 0
+        ? ledger.breakevenPrice().format()
+        : t('farming.reports.pdf.no-yield'),
+    ],
     [t('farming.reports.pdf.expected-yield'), ledger.expectedYield + ' ' + unit],
   ];
   indicators.forEach(([label, value], index) => {
