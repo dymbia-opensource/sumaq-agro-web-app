@@ -17,9 +17,7 @@ import {
 } from '../responses/campaign-ledgers-response';
 
 type RecordExpenseRequest =
-  | RecordInputExpenseRequest
-  | RecordDailyLaborExpenseRequest
-  | RecordFieldFreightExpenseRequest;
+  RecordInputExpenseRequest | RecordDailyLaborExpenseRequest | RecordFieldFreightExpenseRequest;
 
 /**
  * HTTP endpoint for the cost ledgers resource (`/campaign-ledgers`).
@@ -69,10 +67,7 @@ export class CampaignLedgersApiEndpoint extends BaseApiEndpoint<
    * @returns The recalculated ledger.
    */
   recordInputExpense(command: RecordInputExpenseCommand): Observable<CampaignLedger> {
-    return this.post(
-      command.ledgerId,
-      this.assembler.toInputExpenseRequestFromCommand(command),
-    );
+    return this.post(command.ledgerId, this.assembler.toInputExpenseRequestFromCommand(command));
   }
 
   /**

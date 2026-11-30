@@ -29,7 +29,7 @@ cd sumaq-agro-web-app
 npm install
 ```
 
-The data comes from the **SumaqAgro Platform** RESTful API ([sumaq-agro-platform](https://github.com/dymbia-opensource/sumaq-agro-platform), v1.1.0). Start it first on `http://localhost:8080` (see its README: MySQL, `JWT_SECRET`, and the other environment variables), then start the application:
+The data comes from the **SumaqAgro Platform** RESTful API ([sumaq-agro-platform](https://github.com/dymbia-opensource/sumaq-agro-platform), v1.2.0). Start it first on `http://localhost:8080` (see its README for MySQL, `JWT_SECRET`, and the other environment variables), then start the application:
 
 ```bash
 # Application at http://localhost:4200
@@ -40,7 +40,7 @@ npm start
 
 Open `http://localhost:4200`, register an account in `/iam/sign-up`, and sign in. A new account has no plan yet, so it opens the plan catalog first:
 
-* With Mercado Pago test credentials in the platform (`MERCADOPAGO_ACCESS_TOKEN`), pay with a Mercado Pago test buyer account. Mercado Pago sends you back to `/subscriptions/payment-result`, which confirms the payment.
+* With Mercado Pago test credentials in the platform (`MERCADOPAGO_ACCESS_TOKEN`), open checkout in a new tab and pay with a Mercado Pago test buyer account. Keep the original SumaqAgro tab open. It checks the payment with the platform and opens the dashboard after the platform confirms the payment and active plan.
 * In the `dev` profile of the platform, the checkout also offers a **simulated payment**, which activates the plan without Mercado Pago.
 
 The emails of the platform link to the application: password recovery opens `/iam/reset-password?token=...`, and an agronomist invitation opens `/iam/sign-up?invitationToken=...`.
@@ -51,7 +51,9 @@ The layer and test organization is documented in [Frontend architecture](docs/fr
 |---|---|
 | `npm start` | Runs the application in development mode (`ng serve`) |
 | `npm run build` | Builds for production in `dist/sumaqAgro-appweb/browser` |
-| `npm test` | Runs unit tests with Vitest |
+| `npm test` | Runs Jasmine unit tests with Karma |
+| `npm run lint` | Checks TypeScript and Angular templates with ESLint |
+| `npm run format:check` | Checks source formatting with Prettier |
 | `npm run check:architecture` | Checks layer boundaries, imports, and file organization |
 
 ## Deployment
