@@ -11,7 +11,7 @@ package "app" {
   ' SHARED BOUNDED CONTEXT
   ' ==========================================
   package "shared" {
-    package "domain.model" {
+    package "domain.model" as pkg_shared_domain_model {
       class BaseEntity {
         #_id: number | string
         +id: number | string
@@ -28,7 +28,7 @@ package "app" {
       }
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_shared_infrastructure {
       abstract class BaseApiEndpoint<TEntity, TResource, TResponse, TAssembler> {
         +getAll(): Observable<TEntity[]>
         #getAllBy(filters: Record<string, string | number | boolean>, operation): Observable<TEntity[]>
@@ -93,8 +93,8 @@ package "app" {
       }
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_shared_presentation {
+      package "components" as pkg_shared_presentation_components {
         class LanguageSwitcher <<Component>> {
           -translate: TranslateService
           +languages: string[]
@@ -164,7 +164,7 @@ package "app" {
         }
       }
 
-      package "views" {
+      package "views" as pkg_shared_presentation_views {
         class PageNotFound <<Component>> {
           -router: Router
           +invalidPath
@@ -177,14 +177,14 @@ package "app" {
   ' ==========================================
   ' REFERENCED FROM OTHER BOUNDED CONTEXTS
   ' ==========================================
-  package "crop" {
-    package "application" {
+  package "crop" as pkg_ext_crop {
+    package "application" as pkg_ext_crop_application {
       class CropStore <<Store>>
     }
   }
 
-  package "iam" {
-    package "application" {
+  package "iam" as pkg_ext_iam {
+    package "application" as pkg_ext_iam_application {
       class IamStore <<Store>>
     }
   }

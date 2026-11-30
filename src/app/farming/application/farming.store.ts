@@ -102,6 +102,7 @@ export class FarmingStore {
   private readonly plotsSignal = signal<FieldPlot[]>([]);
   private readonly campaignsByPlotSignal = signal<Map<number, CropCampaign[]>>(new Map());
   private readonly ledgersByCampaignSignal = signal<Map<number, CampaignLedger | null>>(new Map());
+  private readonly ledgerLoads = signal(new Map<number, symbol>());
   private readonly plotsLoadingSignal = signal(false);
   private readonly loadingSignal = signal<boolean>(false);
   private readonly errorSignal = signal<string | null>(null);
@@ -225,6 +226,16 @@ export class FarmingStore {
     const campaign = this.activeCampaign();
     return campaign ? (this.ledgersByCampaignSignal().get(campaign.id as number) ?? null) : null;
   });
+
+  readonly ledgerLoading = computed(() => {
+    const id = this.activeCampaign()?.id;
+    return typeof id === 'number' && this.ledgerLoads().has(id);
+  });
+
+  reloadCurrentLedger = (): void => {
+    const id = this.activeCampaign()?.id;
+    if (typeof id === 'number') this.loadLedgerOf(id);
+  };
 
   /** Cost ledger of each campaign of the producer, by campaign identifier. */
   readonly ledgersByCampaign = this.ledgersByCampaignSignal.asReadonly();
@@ -832,9 +843,28 @@ export class FarmingStore {
    * @param campaignId - Campaign of the ledger.
    */
   private loadLedgerOf(campaignId: number): void {
+    if (this.ledgerLoads().has(campaignId)) return;
+    const request = Symbol();
+    const userId = this.currentUserId();
+    this.ledgerLoads.update((loads) => new Map(loads).set(campaignId, request));
+
+    const finish = (): boolean => {
+      if (this.ledgerLoads().get(campaignId) !== request) return false;
+      this.ledgerLoads.update((loads) => {
+        const next = new Map(loads);
+        next.delete(campaignId);
+        return next;
+      });
+      return this.currentUserId() === userId;
+    };
     this.farmingApi.getLedgerByCampaign(campaignId).subscribe({
-      next: (ledger) => this.setLedger(campaignId, ledger),
-      error: (error) => this.fail(error, 'farming.errors.load-ledger'),
+      next: (ledger) => {
+        if (finish()) this.setLedger(campaignId, ledger);
+      },
+      error: (error) => {
+        if (finish() && this.activeCampaign()?.id === campaignId)
+          this.fail(error, 'farming.errors.load-ledger');
+      },
     });
   }
 
@@ -948,6 +978,7 @@ export class FarmingStore {
     this.plotsSignal.set([]);
     this.campaignsByPlotSignal.set(new Map());
     this.ledgersByCampaignSignal.set(new Map());
+    this.ledgerLoads.set(new Map());
     this.selectedPlotIdSignal.set(null);
     this.errorSignal.set(null);
   }

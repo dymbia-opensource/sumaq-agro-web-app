@@ -177,6 +177,8 @@
     "finances": {
       "subtitle": "{{ plot }} | Campaña {{ season }}",
       "register-expense": "Registrar gasto",
+      "campaign-ledger-unavailable": "La bitácora de costos de esta campaña no está disponible.",
+      "retry-ledger": "Volver a cargar la bitácora",
       "no-ledger": "Selecciona una parcela con una campaña activa para ver sus gastos.",
       "select-plot": "Ver mis parcelas",
       "ledger-closed": "Esta campaña está cerrada, por eso no acepta gastos nuevos.",

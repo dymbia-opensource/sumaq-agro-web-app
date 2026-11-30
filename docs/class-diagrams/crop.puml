@@ -11,8 +11,8 @@ package "app" {
   ' CROP HEALTH BOUNDED CONTEXT
   ' ==========================================
   package "crop" {
-    package "domain.model" {
-      package "commands" {
+    package "domain.model" as pkg_crop_domain_model {
+      package "commands" as pkg_crop_domain_model_commands {
         class IssueAgroclimaticAlertCommand {
           +title: string
           +description: string
@@ -57,13 +57,17 @@ package "app" {
           +cloudCoveragePercent?: number
         }
 
+        class RequestSatelliteObservationImportCommand {
+          +plotId: number
+        }
+
         class ScheduleFieldInspectionCommand {
           +reportId: number
           +scheduledAt: string
         }
       }
 
-      package "entities" {
+      package "entities" as pkg_crop_domain_model_entities {
         interface AgroclimaticAlertProps {
           +id?: number | string
           +title: string
@@ -217,7 +221,7 @@ package "app" {
       }
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_crop_infrastructure {
       class CropApi {
         -http: HttpClient
         -alerts: AgroclimaticAlertsApiEndpoint
@@ -228,6 +232,7 @@ package "app" {
         -prescriptions: TechnicalPrescriptionsApiEndpoint
         -bulletinsUrl
         +getObservationsByPlot(plotId: number)
+        +requestObservationImport(command: RequestSatelliteObservationImportCommand)
         +importObservation(plotId: number, start: string, end: string)
         +getPestReportsByPlot(plotId: number)
         +getPestReport(id: number)
@@ -246,7 +251,7 @@ package "app" {
         +publishBulletin(body: Omit<RegionalBulletin, '' | ''>)
       }
 
-      package "assemblers" {
+      package "assemblers" as pkg_crop_infrastructure_assemblers {
         class AgroclimaticAlertAssembler <<Assembler>> {
           +toEntityFromResource(resource: AgroclimaticAlertResource): AgroclimaticAlert
           +toResourceFromEntity(entity: AgroclimaticAlert): AgroclimaticAlertResource
@@ -270,6 +275,7 @@ package "app" {
         }
 
         class SatelliteObservationAssembler <<Assembler>> {
+          +toRequestFromCommand(command: RequestSatelliteObservationImportCommand): RequestSatelliteObservationImportRequest
           +toEntityFromResource(resource: SatelliteObservationResource): SatelliteObservation
           +toResourceFromEntity(entity: SatelliteObservation): SatelliteObservationResource
           +toEntitiesFromResponse(response: SatelliteObservationsResponse): SatelliteObservation[]
@@ -280,7 +286,7 @@ package "app" {
         }
       }
 
-      package "endpoints" {
+      package "endpoints" as pkg_crop_infrastructure_endpoints {
         class AgroclimaticAlertsApiEndpoint {
           +getByRegion(region: string): Observable<AgroclimaticAlert[]>
         }
@@ -305,6 +311,7 @@ package "app" {
 
         class SatelliteObservationsApiEndpoint {
           +getByPlot(plotId: number): Observable<SatelliteObservation[]>
+          +requestImport(command: RequestSatelliteObservationImportCommand): Observable<SatelliteObservation>
           +importLatest(plotId: number, start: string, end: string): Observable<SatelliteObservation>
         }
 
@@ -317,13 +324,17 @@ package "app" {
         }
       }
 
-      package "requests" {
+      package "requests" as pkg_crop_infrastructure_requests {
         class ImportClimateForecastRequest <<Request>> {
+          +plotId: number
+        }
+
+        class RequestSatelliteObservationImportRequest <<Request>> {
           +plotId: number
         }
       }
 
-      package "responses" {
+      package "responses" as pkg_crop_infrastructure_responses {
         class AgroclimaticAlertResource <<Resource>> {
           +id: number
           +title: string
@@ -395,7 +406,7 @@ package "app" {
       }
     }
 
-    package "application" {
+    package "application" as pkg_crop_application {
       class CropStore <<Store>> {
         -api: CropApi
         -profiles: ProfilesStore
@@ -463,7 +474,7 @@ package "app" {
         +producerName(userId: number): string
         +retryScope(): void
         +selectPlot(plotId: number): void
-        +loadObservations(plotId: number): void
+        +loadObservations(plotId: number, importIfMissing): void
         +loadAlerts(region: string): void
         +canImportObservation(): boolean
         +importLatestObservation(): void
@@ -487,8 +498,8 @@ package "app" {
       }
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_crop_presentation {
+      package "components" as pkg_crop_presentation_components {
         class CropPlotSelector <<Component>> {
           +plots: InputSignal<( id: number | string; name: string )[]>
           +selectedPlotId: InputSignal<number | string | undefined>
@@ -497,7 +508,7 @@ package "app" {
         }
       }
 
-      package "views" {
+      package "views" as pkg_crop_presentation_views {
         class AdvisorPlots <<Component>> {
           +store: CropStore
           +pending(plotId: number): number
@@ -523,8 +534,8 @@ package "app" {
           -map?: L.Map
           -sectorLayer?: L.LayerGroup
           -baseLayers
-          +selectedBase: '' | ''
-          +selectedLayer: '' | ''
+          +selectedBase: "" | ""
+          +selectedLayer: "" | ""
           +ngAfterViewInit(): void
           +ngOnDestroy(): void
           +onBaseLayerChange(): void
@@ -616,57 +627,57 @@ package "app" {
   ' ==========================================
   ' REFERENCED FROM OTHER BOUNDED CONTEXTS
   ' ==========================================
-  package "farming" {
-    package "domain.model" {
-      package "entities" {
+  package "farming" as pkg_ext_farming {
+    package "domain.model" as pkg_ext_farming_domain_model {
+      package "entities" as pkg_ext_farming_domain_model_entities {
         interface PlotSummary
       }
     }
 
-    package "application" {
+    package "application" as pkg_ext_farming_application {
       class FarmingStore <<Store>>
     }
   }
 
-  package "iam" {
-    package "application" {
+  package "iam" as pkg_ext_iam {
+    package "application" as pkg_ext_iam_application {
       class IamStore <<Store>>
 
       interface SessionParticipant
     }
   }
 
-  package "profiles" {
-    package "domain.model" {
-      package "entities" {
+  package "profiles" as pkg_ext_profiles {
+    package "domain.model" as pkg_ext_profiles_domain_model {
+      package "entities" as pkg_ext_profiles_domain_model_entities {
         interface AdvisorSummary
       }
     }
 
-    package "application" {
+    package "application" as pkg_ext_profiles_application {
       class ProfilesStore <<Store>>
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_ext_profiles_presentation {
+      package "components" as pkg_ext_profiles_presentation_components {
         class FarmerAdvisoryPanel <<Component>>
       }
     }
   }
 
-  package "shared" {
-    package "domain.model" {
+  package "shared" as pkg_ext_shared {
+    package "domain.model" as pkg_ext_shared_domain_model {
       class BaseEntity
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_ext_shared_infrastructure {
       interface BaseResource
 
       interface BaseResponse
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_ext_shared_presentation {
+      package "components" as pkg_ext_shared_presentation_components {
         interface Breadcrumb
 
         class PageHeader <<Component>>
@@ -705,6 +716,7 @@ CropApi --> PestReportsApiEndpoint : delegates to
 CropApi --> FieldInspectionsApiEndpoint : delegates to
 CropApi --> SatelliteObservationsApiEndpoint : delegates to
 CropApi --> TechnicalPrescriptionsApiEndpoint : delegates to
+CropApi ..> RequestSatelliteObservationImportCommand : sends
 CropApi ..> RecordPestReportCommand : sends
 CropApi ..> ScheduleFieldInspectionCommand : sends
 CropApi ..> IssueTechnicalPrescriptionCommand : sends
@@ -719,6 +731,8 @@ FieldInspectionAssembler ..> FieldInspectionResource : converts
 PestReportAssembler --> PestReport : builds
 PestReportAssembler ..> PestReportResource : converts
 PestReportAssembler ..> PestReportsResponse : converts
+SatelliteObservationAssembler ..> RequestSatelliteObservationImportCommand : converts
+SatelliteObservationAssembler ..> RequestSatelliteObservationImportRequest : converts
 SatelliteObservationAssembler --> SatelliteObservation : builds
 SatelliteObservationAssembler ..> SatelliteObservationResource : converts
 SatelliteObservationAssembler ..> SatelliteObservationsResponse : converts

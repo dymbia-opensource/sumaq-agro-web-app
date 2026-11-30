@@ -11,8 +11,8 @@ package "app" {
   ' PROFILES BOUNDED CONTEXT
   ' ==========================================
   package "profiles" {
-    package "domain.model" {
-      package "commands" {
+    package "domain.model" as pkg_profiles_domain_model {
+      package "commands" as pkg_profiles_domain_model_commands {
         class UpdateCooperativeCommand {
           +legalName: string
           +region: string
@@ -31,7 +31,7 @@ package "app" {
         }
       }
 
-      package "entities" {
+      package "entities" as pkg_profiles_domain_model_entities {
         interface AdvisorSummary {
           +userId?: number
           +name: string
@@ -165,7 +165,7 @@ package "app" {
       }
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_profiles_infrastructure {
       class ProfilesApi {
         -farmerProfilesEndpoint: FarmerProfilesApiEndpoint
         -cooperativesEndpoint: CooperativesApiEndpoint
@@ -192,7 +192,7 @@ package "app" {
         +reassign(assignmentId: number, advisorUserId: number): Observable<PlotAdvisorAssignment>
       }
 
-      package "assemblers" {
+      package "assemblers" as pkg_profiles_infrastructure_assemblers {
         class AgronomistInvitationAssembler <<Assembler>> {
           +toEntityFromResource(resource: AgronomistInvitationResource): AgronomistInvitation
         }
@@ -222,7 +222,7 @@ package "app" {
         }
       }
 
-      package "endpoints" {
+      package "endpoints" as pkg_profiles_infrastructure_endpoints {
         class CooperativeMembersApiEndpoint {
           +add(cooperativeId: number, member: CooperativeMemberDetails): Observable<CooperativeMember>
           +linkAccount(cooperativeId: number, memberId: number, email: string): Observable<CooperativeMember>
@@ -259,7 +259,7 @@ package "app" {
         }
       }
 
-      package "responses" {
+      package "responses" as pkg_profiles_infrastructure_responses {
         class AgronomistInvitationResource <<Resource>> {
           +id: number
           +cooperativeId: number
@@ -348,7 +348,7 @@ package "app" {
       }
     }
 
-    package "application" {
+    package "application" as pkg_profiles_application {
       interface TechnicalTeamMember {
         +invitation: AgronomistInvitation
         +name: string | null
@@ -418,8 +418,8 @@ package "app" {
       }
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_profiles_presentation {
+      package "components" as pkg_profiles_presentation_components {
         class FarmerAdvisoryPanel <<Component>> {
           +plotId: InputSignal<number>
           +owned: InputSignal
@@ -446,7 +446,7 @@ package "app" {
         }
       }
 
-      package "views" {
+      package "views" as pkg_profiles_presentation_views {
         class CooperativeMembers <<Component>> {
           #dossierBreadcrumbs: Breadcrumb[]
           -api: ProfilesApi
@@ -563,26 +563,26 @@ package "app" {
   ' ==========================================
   ' REFERENCED FROM OTHER BOUNDED CONTEXTS
   ' ==========================================
-  package "farming" {
-    package "application" {
+  package "farming" as pkg_ext_farming {
+    package "application" as pkg_ext_farming_application {
       class FarmingStore <<Store>>
     }
   }
 
-  package "iam" {
-    package "application" {
+  package "iam" as pkg_ext_iam {
+    package "application" as pkg_ext_iam_application {
       class IamStore <<Store>>
 
       interface SessionParticipant
     }
   }
 
-  package "shared" {
-    package "domain.model" {
+  package "shared" as pkg_ext_shared {
+    package "domain.model" as pkg_ext_shared_domain_model {
       class BaseEntity
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_ext_shared_infrastructure {
       abstract class BaseApi
 
       interface BaseResource
@@ -592,8 +592,8 @@ package "app" {
       abstract class ErrorHandlingEnabledBaseType
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_ext_shared_presentation {
+      package "components" as pkg_ext_shared_presentation_components {
         interface Breadcrumb
 
         class PageHeader <<Component>>
@@ -601,9 +601,9 @@ package "app" {
     }
   }
 
-  package "subscriptions" {
-    package "domain.model" {
-      package "entities" {
+  package "subscriptions" as pkg_ext_subscriptions {
+    package "domain.model" as pkg_ext_subscriptions_domain_model {
+      package "entities" as pkg_ext_subscriptions_domain_model_entities {
         class Subscription <<Entity>>
       }
     }

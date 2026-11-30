@@ -8,10 +8,18 @@ import { RecordInputExpenseCommand } from '../../domain/model/commands/record-in
 import { CampaignLedger } from '../../domain/model/entities/campaign-ledger.entity';
 import { CampaignLedgerAssembler } from '../assemblers/campaign-ledger-assembler';
 import { EstimateCampaignYieldRequest } from '../requests/estimate-campaign-yield.request';
+import { RecordDailyLaborExpenseRequest } from '../requests/record-daily-labor-expense.request';
+import { RecordFieldFreightExpenseRequest } from '../requests/record-field-freight-expense.request';
+import { RecordInputExpenseRequest } from '../requests/record-input-expense.request';
 import {
   CampaignLedgerResource,
   CampaignLedgersResponse,
 } from '../responses/campaign-ledgers-response';
+
+type RecordExpenseRequest =
+  | RecordInputExpenseRequest
+  | RecordDailyLaborExpenseRequest
+  | RecordFieldFreightExpenseRequest;
 
 /**
  * HTTP endpoint for the cost ledgers resource (`/campaign-ledgers`).
@@ -63,7 +71,6 @@ export class CampaignLedgersApiEndpoint extends BaseApiEndpoint<
   recordInputExpense(command: RecordInputExpenseCommand): Observable<CampaignLedger> {
     return this.post(
       command.ledgerId,
-      '/expenses/inputs',
       this.assembler.toInputExpenseRequestFromCommand(command),
     );
   }
@@ -76,7 +83,6 @@ export class CampaignLedgersApiEndpoint extends BaseApiEndpoint<
   recordDailyLaborExpense(command: RecordDailyLaborExpenseCommand): Observable<CampaignLedger> {
     return this.post(
       command.ledgerId,
-      '/expenses/labor',
       this.assembler.toDailyLaborExpenseRequestFromCommand(command),
     );
   }
@@ -89,7 +95,6 @@ export class CampaignLedgersApiEndpoint extends BaseApiEndpoint<
   recordFieldFreightExpense(command: RecordFieldFreightExpenseCommand): Observable<CampaignLedger> {
     return this.post(
       command.ledgerId,
-      '/expenses/freight',
       this.assembler.toFieldFreightExpenseRequestFromCommand(command),
     );
   }
@@ -109,9 +114,9 @@ export class CampaignLedgersApiEndpoint extends BaseApiEndpoint<
       .pipe(map((resource) => this.assembler.toEntityFromResource(resource)));
   }
 
-  private post(ledgerId: number, path: string, body: object): Observable<CampaignLedger> {
+  private post(ledgerId: number, body: RecordExpenseRequest): Observable<CampaignLedger> {
     return this.http
-      .post<CampaignLedgerResource>(`${this.endpointUrl}/${ledgerId}${path}`, body)
+      .post<CampaignLedgerResource>(`${this.endpointUrl}/${ledgerId}/expenses`, body)
       .pipe(map((resource) => this.assembler.toEntityFromResource(resource)));
   }
 }

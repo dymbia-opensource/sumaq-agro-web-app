@@ -158,7 +158,7 @@
         "none": "Sin asesor asignado.",
         "assign": "Asignar",
         "release": "Quitar asignación",
-        "no-team": "Invita agrónomos en Configuración → Equipo técnico.",
+        "no-team": "Invita en Configuración → Equipo técnico.",
         "agronomist": "Agrónomo del equipo técnico"
       },
       "team": {

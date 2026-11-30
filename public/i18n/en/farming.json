@@ -177,6 +177,8 @@
     "finances": {
       "subtitle": "{{ plot }} | Season {{ season }}",
       "register-expense": "Register expense",
+      "campaign-ledger-unavailable": "The cost ledger for this campaign is unavailable.",
+      "retry-ledger": "Reload cost ledger",
       "no-ledger": "Select a plot with an active campaign to see its expenses.",
       "select-plot": "View my plots",
       "ledger-closed": "This campaign is closed, so it does not accept new expenses.",

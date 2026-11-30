@@ -158,7 +158,7 @@
         "none": "Without an assigned advisor.",
         "assign": "Assign",
         "release": "Remove assignment",
-        "no-team": "Invite agronomists in Settings → Technical team.",
+        "no-team": "Invite in Settings → Technical team.",
         "agronomist": "Agronomist of the technical team"
       },
       "team": {

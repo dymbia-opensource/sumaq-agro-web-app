@@ -60,7 +60,7 @@ export class SatelliteObservationsApiEndpoint extends BaseApiEndpoint<
   ): Observable<SatelliteObservation> {
     const request = this.assembler.toRequestFromCommand(command);
     return this.http
-      .post<SatelliteObservationResource>(this.endpointUrl + '/imports/latest', request)
+      .post<SatelliteObservationResource>(this.endpointUrl + '/imports', request)
       .pipe(map((resource) => this.assembler.toEntityFromResource(resource)));
   }
 
@@ -93,6 +93,7 @@ export class SatelliteObservationsApiEndpoint extends BaseApiEndpoint<
     return this.http
       .post<SatelliteObservationResource>(this.endpointUrl + '/imports', {
         plotId,
+        mode: 'DATE_RANGE',
         start,
         end,
       })

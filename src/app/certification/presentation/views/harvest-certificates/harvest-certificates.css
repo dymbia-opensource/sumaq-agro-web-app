@@ -58,6 +58,7 @@ label {
   margin-bottom: 0.5rem;
   padding: 0.7rem;
   text-align: start;
+  font: inherit;
 }
 
 .batch[aria-pressed='true'] {
@@ -69,8 +70,7 @@ label {
   font-weight: 600;
 }
 
-input:not([type='checkbox']),
-select {
+input:not([type='checkbox']) {
   box-sizing: border-box;
   min-height: 2.5rem;
   border: 1px solid #89958c;

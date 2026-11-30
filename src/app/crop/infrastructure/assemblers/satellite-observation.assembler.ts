@@ -15,7 +15,7 @@ export class SatelliteObservationAssembler implements BaseAssembler<
   toRequestFromCommand(
     command: RequestSatelliteObservationImportCommand,
   ): RequestSatelliteObservationImportRequest {
-    return { plotId: command.plotId };
+    return { plotId: command.plotId, mode: 'LATEST' };
   }
 
   toEntityFromResource(resource: SatelliteObservationResource): SatelliteObservation {

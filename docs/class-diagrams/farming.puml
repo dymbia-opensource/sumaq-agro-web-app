@@ -11,8 +11,8 @@ package "app" {
   ' FIELD MANAGEMENT BOUNDED CONTEXT
   ' ==========================================
   package "farming" {
-    package "domain.model" {
-      package "commands" {
+    package "domain.model" as pkg_farming_domain_model {
+      package "commands" as pkg_farming_domain_model_commands {
         class CloseCropCampaignCommand {
           +campaignId: number
         }
@@ -103,7 +103,7 @@ package "app" {
         }
       }
 
-      package "entities" {
+      package "entities" as pkg_farming_domain_model_entities {
         enum YieldUnit {
           SACK
           QUINTAL
@@ -263,7 +263,7 @@ package "app" {
       }
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_farming_infrastructure {
       class CostReportPdf {
         -translate: TranslateService
         +build(ledger: CampaignLedger, season: string, plotName: string, area: number): Blob
@@ -293,7 +293,7 @@ package "app" {
         +estimateCampaignYield(ledgerId: number, expectedYield: number, actualYield: number | null): Observable<CampaignLedger>
       }
 
-      package "assemblers" {
+      package "assemblers" as pkg_farming_infrastructure_assemblers {
         class CampaignLedgerAssembler <<Assembler>> {
           +toEntitiesFromResponse(response: CampaignLedgersResponse): CampaignLedger[]
           +toEntityFromResource(resource: CampaignLedgerResource): CampaignLedger
@@ -321,7 +321,7 @@ package "app" {
         }
       }
 
-      package "endpoints" {
+      package "endpoints" as pkg_farming_infrastructure_endpoints {
         class CampaignLedgersApiEndpoint {
           +getByCampaign(campaignId: number): Observable<CampaignLedger | null>
           +recordInputExpense(command: RecordInputExpenseCommand): Observable<CampaignLedger>
@@ -346,7 +346,7 @@ package "app" {
         }
       }
 
-      package "offline" {
+      package "offline" as pkg_farming_infrastructure_offline {
         class OfflineSync {
           -onlineSignal: WritableSignal
           -operationsSignal: WritableSignal<PendingOperation[]>
@@ -370,7 +370,7 @@ package "app" {
         }
       }
 
-      package "requests" {
+      package "requests" as pkg_farming_infrastructure_requests {
         class EstimateCampaignYieldRequest <<Request>> {
           +expectedYield: number
           +actualYield: number | null
@@ -401,7 +401,7 @@ package "app" {
         }
       }
 
-      package "responses" {
+      package "responses" as pkg_farming_infrastructure_responses {
         class ExpenseEntryResource <<Resource>> {
           +id: number
           +category: string
@@ -476,7 +476,7 @@ package "app" {
       }
     }
 
-    package "application" {
+    package "application" as pkg_farming_application {
       interface CropCampaignSetup {
         +start: StartCropCampaignCommand
         +cropType: SelectCropTypeCommand
@@ -559,8 +559,8 @@ package "app" {
       }
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_farming_presentation {
+      package "components" as pkg_farming_presentation_components {
         class ActualYieldCard <<Component>> {
           +ledger: InputSignal<CampaignLedger>
           +saving: InputSignal
@@ -881,7 +881,7 @@ package "app" {
         }
       }
 
-      package "views" {
+      package "views" as pkg_farming_presentation_views {
         class CampaignFinances <<Component>> {
           -store: FarmingStore
           +loading
@@ -1081,40 +1081,40 @@ package "app" {
   ' ==========================================
   ' REFERENCED FROM OTHER BOUNDED CONTEXTS
   ' ==========================================
-  package "crop" {
-    package "domain.model" {
-      package "entities" {
+  package "crop" as pkg_ext_crop {
+    package "domain.model" as pkg_ext_crop_domain_model {
+      package "entities" as pkg_ext_crop_domain_model_entities {
         class SatelliteObservation <<Entity>>
       }
     }
 
-    package "application" {
+    package "application" as pkg_ext_crop_application {
       class CropStore <<Store>>
     }
   }
 
-  package "iam" {
-    package "application" {
+  package "iam" as pkg_ext_iam {
+    package "application" as pkg_ext_iam_application {
       class IamStore <<Store>>
     }
   }
 
-  package "profiles" {
-    package "presentation" {
-      package "components" {
+  package "profiles" as pkg_ext_profiles {
+    package "presentation" as pkg_ext_profiles_presentation {
+      package "components" as pkg_ext_profiles_presentation_components {
         class FarmerAdvisoryPanel <<Component>>
       }
     }
   }
 
-  package "shared" {
-    package "domain.model" {
+  package "shared" as pkg_ext_shared {
+    package "domain.model" as pkg_ext_shared_domain_model {
       class BaseEntity
 
       class Money
     }
 
-    package "infrastructure" {
+    package "infrastructure" as pkg_ext_shared_infrastructure {
       abstract class BaseApi
 
       interface BaseResource
@@ -1124,8 +1124,8 @@ package "app" {
       class FileDownloader
     }
 
-    package "presentation" {
-      package "components" {
+    package "presentation" as pkg_ext_shared_presentation {
+      package "components" as pkg_ext_shared_presentation_components {
         interface Breadcrumb
 
         class MessageCard <<Component>>
@@ -1135,14 +1135,14 @@ package "app" {
     }
   }
 
-  package "subscriptions" {
-    package "domain.model" {
-      package "entities" {
+  package "subscriptions" as pkg_ext_subscriptions {
+    package "domain.model" as pkg_ext_subscriptions_domain_model {
+      package "entities" as pkg_ext_subscriptions_domain_model_entities {
         class Subscription <<Entity>>
       }
     }
 
-    package "application" {
+    package "application" as pkg_ext_subscriptions_application {
       class SubscriptionsStore <<Store>>
     }
   }

@@ -54,6 +54,12 @@ export class SubscriptionsApiEndpoint {
       .pipe(map(this.checkoutAssembler.toEntityFromResource));
   }
 
+  reconcileCheckout(reference: string) {
+    return this.http
+      .post<PaymentResource>(this.url + '/payment-reconciliations', { reference })
+      .pipe(map(this.paymentAssembler.toEntityFromResource));
+  }
+
   /**
    * Confirms the payment that Mercado Pago reports on its return address.
    * @param command - Payment id given by Mercado Pago.
@@ -69,7 +75,7 @@ export class SubscriptionsApiEndpoint {
   }
 
   /**
-   * Simulated payment of the `dev` profile of the platform (`POST /subscriptions/me/checkout`).
+   * Simulated payment of the `dev` profile of the platform (`POST /subscriptions/me/simulated-payments`).
    */
   checkout(
     planCode: PlanCode,
@@ -77,7 +83,7 @@ export class SubscriptionsApiEndpoint {
     simulatedOutcome: PaymentStatus.COMPLETED | PaymentStatus.REJECTED,
   ) {
     return this.http
-      .post<PaymentResource>(this.url + '/checkout', {
+      .post<PaymentResource>(this.url + '/simulated-payments', {
         planCode,
         billingCycle,
         simulatedOutcome,
