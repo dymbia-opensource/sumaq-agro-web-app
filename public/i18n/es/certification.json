@@ -194,6 +194,7 @@
       "netWeightKg": "Peso neto",
       "sample": "Muestra representativa",
       "quality": "Calidad",
+      "awaiting-certificate": "La cooperativa debe evaluar este lote y emitir el certificado. Cuando lo emita, podrás verlo aquí.",
       "certificate-status": "Estado del certificado",
       "weigh": "Registrar pesaje",
       "grossWeightKg": "Peso bruto (kg)",

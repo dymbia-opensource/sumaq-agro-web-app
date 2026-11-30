@@ -75,24 +75,24 @@
             >{{ 'certification.workspace.batchCode' | translate }}
             <input name="batchCode" [(ngModel)]="form.batchCode" required />
           </label>
-          <label
-            >{{ 'certification.workspace.member' | translate }}
-            <select
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ 'certification.workspace.member' | translate }}</mat-label>
+            <mat-select
               name="memberId"
               [ngModel]="form.memberId"
               (ngModelChange)="selectMember($event)"
               required
             >
-              <option [ngValue]="null">
+              <mat-option [value]="null">
                 {{ 'certification.workspace.choose' | translate }}
-              </option>
+              </mat-option>
               @for (member of state.members; track member.id) {
                 @if (member.userId !== null) {
-                  <option [ngValue]="+member.id">{{ member.fullName }}</option>
+                  <mat-option [value]="+member.id">{{ member.fullName }}</mat-option>
                 }
               }
-            </select>
-          </label>
+            </mat-select>
+          </mat-form-field>
           @if (plots().error) {
             <p role="alert">
               {{ 'certification.workspace.plots-error' | translate }}
@@ -107,27 +107,27 @@
           } @else if (form.memberId !== null && !plots().items.length) {
             <p>{{ 'certification.workspace.plots-empty' | translate }}</p>
           }
-          <label
-            >{{ 'certification.workspace.plot' | translate }}
-            <select name="plotId" [(ngModel)]="form.plotId" required>
-              <option [ngValue]="null">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ 'certification.workspace.plot' | translate }}</mat-label>
+            <mat-select name="plotId" [(ngModel)]="form.plotId" required>
+              <mat-option [value]="null">
                 {{ 'certification.workspace.choose' | translate }}
-              </option>
+              </mat-option>
               @for (plot of plots().items; track plot.id) {
-                <option [ngValue]="plot.id">{{ plot.name }}</option>
+                <mat-option [value]="plot.id">{{ plot.name }}</mat-option>
               }
-            </select>
-          </label>
-          <label
-            >{{ 'certification.workspace.crop' | translate }}
-            <select name="cropType" [(ngModel)]="form.cropType" required>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ 'certification.workspace.crop' | translate }}</mat-label>
+            <mat-select name="cropType" [(ngModel)]="form.cropType" required>
               @for (crop of crops; track crop) {
-                <option [ngValue]="crop">
+                <mat-option [value]="crop">
                   {{ 'certification.workspace.cropType.' + crop | translate }}
-                </option>
+                </mat-option>
               }
-            </select>
-          </label>
+            </mat-select>
+          </mat-form-field>
           <label
             >{{ 'certification.workspace.harvestedOn' | translate }}
             <input type="date" name="harvestedOn" [(ngModel)]="form.harvestedOn" required />
@@ -172,6 +172,10 @@
             </dd>
           }
         </dl>
+
+        @if (!entry.certificate && !store.canManage()) {
+          <p>{{ 'certification.workspace.awaiting-certificate' | translate }}</p>
+        }
 
         @if (entry.certificate; as certificate) {
           <div class="actions">
