@@ -106,6 +106,12 @@ export class CooperativeMembers {
     // A different email needs a new lookup.
     this.form.controls.email.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
       if (this.candidate() || this.lookupResult()) {
+        if (this.candidate()) {
+          this.form.patchValue(
+            { firstName: '', lastName: '', dni: '', community: '' },
+            { emitEvent: false },
+          );
+        }
         this.candidate.set(null);
         this.lookupResult.set(null);
       }
@@ -127,6 +133,7 @@ export class CooperativeMembers {
       )
       .subscribe({
         next: (candidate) => {
+          if (this.form.controls.email.value.trim().toLowerCase() !== email.toLowerCase()) return;
           if (!candidate) {
             this.lookupResult.set('not-found');
             return;
@@ -139,7 +146,8 @@ export class CooperativeMembers {
             {
               firstName: candidate.firstName,
               lastName: candidate.lastName,
-              ...(candidate.dni ? { dni: candidate.dni } : {}),
+              dni: candidate.dni,
+              community: candidate.sector ?? '',
             },
             { emitEvent: false },
           );
