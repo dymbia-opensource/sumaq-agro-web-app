@@ -10,6 +10,7 @@ export class MemberCandidateAssembler {
       lastName: resource.lastName ?? '',
       dni: resource.dni ?? '',
       phoneNumber: resource.phoneNumber ?? '',
+      sector: resource.sector ?? '',
       alreadyMember: resource.alreadyMember,
     };
   }

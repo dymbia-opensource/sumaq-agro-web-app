@@ -51,6 +51,7 @@ describe('FarmerProfilesApiEndpoint', () => {
       lastName: 'García',
       phoneNumber: '987654321',
       dni: '',
+      sector: '',
     });
     patch.flush(
       { details: 'Campo phoneNumber: valor inválido' },
