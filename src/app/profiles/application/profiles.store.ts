@@ -136,12 +136,16 @@ export class ProfilesStore {
       phoneNumber: current.phoneNumber,
       email: current.email,
       dni: current.dni,
+      sector: current.sector,
     });
 
     try {
       profile.updateName(command.firstName, command.lastName);
       profile.updatePhoneNumber(command.phoneNumber);
-      if (this.session.activeUser()?.experience === 'FARMER') profile.updateDni(command.dni);
+      if (this.session.activeUser()?.experience === 'FARMER') {
+        profile.updateDni(command.dni);
+        profile.updateSector(command.sector);
+      }
     } catch (error) {
       this.errorSignal.set(error instanceof Error ? error.message : 'profiles.errors.invalid-data');
       return;
