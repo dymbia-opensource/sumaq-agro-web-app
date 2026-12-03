@@ -14,6 +14,7 @@ export class FarmerProfile extends BaseEntity {
   private _firstName: string;
   private _lastName: string;
   private _dni: string;
+  private _sector: string;
 
   constructor(props: {
     id: number;
@@ -23,6 +24,7 @@ export class FarmerProfile extends BaseEntity {
     firstName?: string;
     lastName?: string;
     dni?: string;
+    sector?: string;
   }) {
     super({ id: props.id });
     this._userId = props.userId;
@@ -31,6 +33,7 @@ export class FarmerProfile extends BaseEntity {
     this._phoneNumber = props.phoneNumber.trim();
     this._email = props.email;
     this._dni = props.dni?.trim() ?? '';
+    this._sector = props.sector?.trim() ?? '';
   }
 
   /** DNI the producer added so the cooperative does not have to type it; empty when he did not. */
@@ -48,6 +51,27 @@ export class FarmerProfile extends BaseEntity {
       throw new Error('profiles.errors.dni');
     }
     this._dni = dni;
+  }
+
+  get sector(): string {
+    return this._sector;
+  }
+
+  updateSector(value: string): void {
+    const sector = value.trim();
+    if (sector.length > 100) throw new Error('profiles.errors.sector');
+    this._sector = sector;
+  }
+
+  /** Checks persisted contact details, rather than unsaved form values. */
+  get missingPlotRegistrationFields(): ('dni' | 'phoneNumber' | 'sector')[] {
+    const missing: ('dni' | 'phoneNumber' | 'sector')[] = [];
+    if (!/^\d{8}$/.test(this._dni)) missing.push('dni');
+    const mobile = this._phoneNumber.replace(/[\s()-]/g, '');
+    if (!/^(?:\+?51)?9\d{8}$/.test(mobile) || this._phoneNumber.length > 15)
+      missing.push('phoneNumber');
+    if (!this._sector || this._sector.length > 100) missing.push('sector');
+    return missing;
   }
 
   get firstName(): string {
