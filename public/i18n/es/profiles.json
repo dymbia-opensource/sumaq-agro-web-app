@@ -185,7 +185,7 @@
       "contact-title": "Información personal y de contacto",
       "phone": "Número de teléfono",
       "email": "Correo de contacto",
-      "phone-error": "El teléfono puede tener hasta 15 caracteres.",
+      "phone-error": "Ingresa un celular de 9 dígitos; puedes incluir +51.",
       "email-error": "Ingresa un correo válido.",
       "saving": "Guardando...",
       "security-title": "Seguridad y Acceso",
@@ -286,8 +286,10 @@
       "cancel": "Cancelar",
       "account-title": "Tu cuenta",
       "account-subtitle": "Administra tus datos de contacto y el acceso a tu cuenta.",
-      "dni": "DNI (opcional)",
-      "dni-hint": "Si lo agregas, tu cooperativa no tendrá que pedírtelo."
+      "dni": "DNI",
+      "dni-hint": "Necesario antes de registrar una parcela; también se completa al buscarte en el padrón.",
+      "sector": "Sector / comunidad",
+      "sector-hint": "Localidad donde resides."
     },
     "advisory": {
       "title": "Asesor responsable de la parcela",
@@ -317,7 +319,21 @@
       "email": "El correo institucional no es válido.",
       "name": "Los nombres y apellidos son obligatorios y no deben superar los 100 caracteres.",
       "phone": "El teléfono no debe superar los 15 caracteres.",
-      "dni": "El DNI debe tener 8 dígitos."
+      "dni": "El DNI debe tener 8 dígitos.",
+      "sector": "Ingresa tu sector o comunidad, con un máximo de 100 caracteres."
+    },
+    "completion": {
+      "title": "Completa tus datos para registrar una parcela",
+      "description": "Guarda los siguientes datos antes de continuar:",
+      "location": "Dirígete a Configuración y ayuda → Cuenta → Editar cuenta. Al guardar los datos completos, volverás al registro de la parcela.",
+      "fields": {
+        "dni": "DNI válido de 8 dígitos",
+        "phoneNumber": "Número de celular válido",
+        "sector": "Sector o comunidad donde resides"
+      },
+      "complete": "Completar mis datos",
+      "cancel": "Cancelar",
+      "not-provided": "Sin registrar"
     }
   }
 }
