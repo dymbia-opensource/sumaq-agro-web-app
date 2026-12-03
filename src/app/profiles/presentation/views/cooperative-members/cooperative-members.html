@@ -155,6 +155,13 @@
             </mat-form-field>
           </div>
 
+          @if (candidate(); as found) {
+            <p>
+              {{ 'profiles.settings.phone' | translate }}:
+              {{ found.phoneNumber || ('profiles.completion.not-provided' | translate) }}
+            </p>
+          }
+
           @if (error()) {
             <p class="form-alert" role="alert">
               <mat-icon aria-hidden="true">error_outline</mat-icon>

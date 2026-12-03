@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { completeFarmerProfileGuard } from './infrastructure/complete-farmer-profile.guard';
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { ExpenseCategory } from './domain/model/entities/expense-entry.entity';
 
@@ -45,6 +46,7 @@ export const farmingRoutes: Routes = [
       { path: 'plots', loadComponent: registeredPlots, title: 'farming.plots.title' },
       {
         path: 'plots/new',
+        canActivate: [completeFarmerProfileGuard],
         loadComponent: plotRegistration,
         title: 'farming.plot-form.tab-title',
       },

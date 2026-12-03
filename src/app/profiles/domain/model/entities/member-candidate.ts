@@ -12,6 +12,7 @@ export interface MemberCandidate {
   readonly lastName: string;
   readonly dni: string;
   readonly phoneNumber: string;
+  readonly sector?: string;
   /** Whether the producer is already a member of the cooperative. */
   readonly alreadyMember: boolean;
 }

@@ -6,5 +6,6 @@ export interface MemberCandidateResource {
   lastName: string;
   dni: string | null;
   phoneNumber: string | null;
+  sector?: string | null;
   alreadyMember: boolean;
 }
