@@ -1,9 +1,35 @@
 <footer class="footer-content">
-  <p class="footer-copyright">
-    &copy; {{ currentYear }} SumaqAgro. {{ 'footer.rights' | translate }}
-  </p>
+  <nav class="footer-links" aria-labelledby="app-footer-developers">
+    <h2 id="app-footer-developers" class="footer-heading">{{ 'footer.developers' | translate }}</h2>
+    @if (apiDocumentationUrl) {
+      <a
+        class="footer-api-link"
+        [href]="apiDocumentationUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ 'footer.api-docs' | translate }}
+        <span class="visually-hidden">{{ 'footer.new-tab' | translate }}</span>
+      </a>
+    } @else {
+      <span>{{ 'footer.api-docs-soon' | translate }}</span>
+    }
+  </nav>
 
-  <nav class="footer-links" [attr.aria-label]="'footer.legal' | translate">
+  <nav class="footer-links footer-integrations" aria-labelledby="app-footer-integrations">
+    <h2 id="app-footer-integrations" class="footer-heading">
+      {{ 'footer.integrations' | translate }}
+    </h2>
+    @for (integration of integrations; track integration.url) {
+      <a [href]="integration.url" target="_blank" rel="noopener noreferrer">
+        {{ integration.key | translate }}
+        <span class="visually-hidden">{{ 'footer.new-tab' | translate }}</span>
+      </a>
+    }
+  </nav>
+
+  <nav class="footer-links footer-legal" aria-labelledby="app-footer-legal">
+    <h2 id="app-footer-legal" class="footer-heading">{{ 'footer.legal' | translate }}</h2>
     <a [href]="termsUrl" target="_blank" rel="noopener noreferrer">
       {{ 'footer.terms' | translate }}
       <span class="visually-hidden">{{ 'footer.new-tab' | translate }}</span>
@@ -17,4 +43,8 @@
       <span class="visually-hidden">{{ 'footer.new-tab' | translate }}</span>
     </a>
   </nav>
+
+  <p class="footer-copyright">
+    &copy; {{ currentYear }} SumaqAgro. {{ 'footer.rights' | translate }}
+  </p>
 </footer>
