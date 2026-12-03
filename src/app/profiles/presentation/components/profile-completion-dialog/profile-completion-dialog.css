@@ -1,0 +1,8 @@
+mat-dialog-content p {
+  margin-block: 0;
+}
+
+mat-dialog-content ul {
+  margin-block: 12px;
+  padding-inline-start: 24px;
+}
