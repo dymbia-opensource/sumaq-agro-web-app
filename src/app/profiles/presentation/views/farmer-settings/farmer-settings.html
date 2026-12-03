@@ -133,9 +133,24 @@
               maxlength="8"
               [readonly]="!editing() || saving()"
             />
-            <mat-hint>{{ 'profiles.settings.dni-hint' | translate }}</mat-hint>
             @if (contactForm.controls.dni.invalid && contactForm.controls.dni.touched) {
               <mat-error>{{ 'profiles.errors.dni' | translate }}</mat-error>
+            }
+          </mat-form-field>
+        }
+        @if (isFarmer()) {
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'profiles.settings.sector' | translate }}</mat-label>
+            <input
+              matInput
+              formControlName="sector"
+              maxlength="100"
+              autocomplete="address-level3"
+              [readonly]="!editing() || saving()"
+            />
+            <mat-hint>{{ 'profiles.settings.sector-hint' | translate }}</mat-hint>
+            @if (contactForm.controls.sector.invalid && contactForm.controls.sector.touched) {
+              <mat-error>{{ 'profiles.errors.sector' | translate }}</mat-error>
             }
           </mat-form-field>
         }

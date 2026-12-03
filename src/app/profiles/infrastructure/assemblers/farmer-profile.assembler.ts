@@ -8,6 +8,7 @@ export class FarmerProfileAssembler {
       phoneNumber: resource.phoneNumber ?? '',
       email: resource.email ?? '',
       dni: resource.dni ?? '',
+      sector: resource.sector ?? '',
     });
   }
 }

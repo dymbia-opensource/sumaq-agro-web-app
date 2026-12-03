@@ -28,7 +28,7 @@ export class FarmerProfilesApiEndpoint extends ErrorHandlingEnabledBaseType {
   }
 
   update(profile: FarmerProfile): Observable<FarmerProfile> {
-    const { firstName, lastName, phoneNumber, dni } = profile;
+    const { firstName, lastName, phoneNumber, dni, sector } = profile;
     return this.http
       .patch<FarmerProfileResource>(this.url + '/' + profile.id, {
         firstName,
@@ -36,6 +36,7 @@ export class FarmerProfilesApiEndpoint extends ErrorHandlingEnabledBaseType {
         phoneNumber: phoneNumber || null,
         // An empty DNI removes it on the platform.
         dni,
+        sector,
       })
       .pipe(
         map((resource) => this.assembler.toEntityFromResource(resource)),

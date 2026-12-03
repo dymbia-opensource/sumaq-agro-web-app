@@ -1,4 +1,5 @@
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { ReactiveFormsModule, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -9,7 +10,9 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatSelectModule } from '@angular/material/select';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { ProfileCompletionDialog } from '../../components/profile-completion-dialog/profile-completion-dialog';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { ProfilesStore } from '../../../application/profiles.store';
@@ -38,6 +41,12 @@ import { UpdateFarmerAccountCommand } from '../../../domain/model/commands/updat
 export class FarmerSettings {
   private readonly store = inject(ProfilesStore);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly router = inject(Router);
+  private readonly dialog = inject(MatDialog);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly completingPlotProfile =
+    inject(ActivatedRoute).snapshot.queryParamMap.get('completeProfile') === 'plot';
+  private completionPrompted = false;
   readonly session = inject(IamStore);
   readonly translate = inject(TranslateService);
   readonly tab = signal<'account' | 'help'>('account');
@@ -108,7 +117,11 @@ export class FarmerSettings {
       nonNullable: true,
       validators: [Validators.maxLength(15)],
     }),
-    // Optional: a producer who adds it does not have to dictate it to his cooperative.
+    sector: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(100)],
+    }),
+    // Required before registering a plot, while existing incomplete profiles can still be edited.
     dni: new FormControl('', {
       nonNullable: true,
       validators: [Validators.pattern(/^(\d{8})?$/)],
@@ -116,6 +129,20 @@ export class FarmerSettings {
   });
 
   constructor() {
+    if (this.isFarmer()) {
+      this.contactForm.controls.phoneNumber.addValidators(
+        Validators.pattern(/^(?:\+?51[\s()-]*)?9(?:[\s()-]*\d){8}$/),
+      );
+    }
+    if (this.completingPlotProfile && this.isFarmer()) {
+      this.contactForm.controls.dni.addValidators(Validators.required);
+      this.contactForm.controls.phoneNumber.addValidators(Validators.required);
+      this.contactForm.controls.sector.addValidators([
+        Validators.required,
+        Validators.pattern(/\S/),
+      ]);
+    }
+    effect(() => this.promptToCompleteProfile());
     const userId = this.session.activeUser()?.id;
     if (userId !== undefined) {
       this.store.loadFarmerProfile(userId);
@@ -124,6 +151,12 @@ export class FarmerSettings {
       if (this.store.contactSaved()) {
         this.editing.set(false);
         this.contactForm.markAsPristine();
+        if (
+          this.completingPlotProfile &&
+          this.profile()?.missingPlotRegistrationFields.length === 0
+        ) {
+          untracked(() => void this.router.navigate(['/plots/new']));
+        }
         untracked(() =>
           this.snackBar.open(this.translate.instant('profiles.settings.saved'), undefined, {
             duration: 3000,
@@ -140,10 +173,34 @@ export class FarmerSettings {
             lastName: profile.lastName,
             phoneNumber: profile.phoneNumber,
             dni: profile.dni,
+            sector: profile.sector,
           },
           { emitEvent: false },
         );
       }
+    });
+  }
+
+  private promptToCompleteProfile(): void {
+    const profile = this.profile();
+    if (!this.completingPlotProfile || !this.isFarmer() || !profile || this.completionPrompted)
+      return;
+    if (profile.missingPlotRegistrationFields.length === 0) return;
+    this.completionPrompted = true;
+    untracked(() => {
+      const dialogRef = this.dialog.open(ProfileCompletionDialog, {
+        data: { fields: profile.missingPlotRegistrationFields },
+        width: '440px',
+        maxWidth: 'calc(100vw - 32px)',
+      });
+      dialogRef
+        .afterClosed()
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((complete: boolean | undefined) => {
+          if (complete) this.startEditing();
+          else void this.router.navigate(['/plots']);
+        });
+      this.destroyRef.onDestroy(() => dialogRef.close());
     });
   }
 
@@ -162,6 +219,7 @@ export class FarmerSettings {
         lastName: profile.lastName,
         phoneNumber: profile.phoneNumber,
         dni: profile.dni,
+        sector: profile.sector,
       });
     this.editing.set(false);
   }

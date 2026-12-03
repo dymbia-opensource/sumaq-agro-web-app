@@ -185,7 +185,7 @@
       "contact-title": "Personal and contact information",
       "phone": "Phone number",
       "email": "Contact email",
-      "phone-error": "The phone number can have up to 15 characters.",
+      "phone-error": "Enter a 9-digit mobile number; you may include +51.",
       "email-error": "Enter a valid email address.",
       "saving": "Saving...",
       "security-title": "Security and Access",
@@ -286,8 +286,10 @@
       "cancel": "Cancel",
       "account-title": "Your account",
       "account-subtitle": "Manage your contact details and the access to your account.",
-      "dni": "DNI (optional)",
-      "dni-hint": "If you add it, your cooperative will not have to ask you for it."
+      "dni": "DNI",
+      "dni-hint": "Required before registering a plot; also filled in when your cooperative looks you up.",
+      "sector": "Sector / community",
+      "sector-hint": "The community where you live."
     },
     "advisory": {
       "title": "Responsible plot advisor",
@@ -317,7 +319,21 @@
       "email": "The institutional email is not valid.",
       "name": "First and last names are required and must not exceed 100 characters.",
       "phone": "The phone number must not exceed 15 characters.",
-      "dni": "The DNI must have 8 digits."
+      "dni": "The DNI must have 8 digits.",
+      "sector": "Enter your sector or community, up to 100 characters."
+    },
+    "completion": {
+      "title": "Complete your details to register a plot",
+      "description": "Save the following details before continuing:",
+      "location": "Go to Settings and help → Account → Edit account. After saving your complete details, you will return to plot registration.",
+      "fields": {
+        "dni": "Valid 8-digit DNI",
+        "phoneNumber": "Valid mobile number",
+        "sector": "The sector or community where you live"
+      },
+      "complete": "Complete my details",
+      "cancel": "Cancel",
+      "not-provided": "Not provided"
     }
   }
 }

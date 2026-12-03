@@ -8,4 +8,5 @@ export interface FarmerProfileResource {
   email: string | null;
   /** Only sent to the owner of the profile. */
   dni?: string | null;
+  sector?: string | null;
 }
