@@ -63,6 +63,13 @@
     "go-home": "Ir al inicio"
   },
   "footer": {
+    "developers": "Desarrolladores",
+    "integrations": "Integraciones",
+    "api-docs": "Documentación de la API de SumaqAgro",
+    "api-docs-soon": "Documentación de la API · Próximamente",
+    "agromonitoring": "AgroMonitoring · Datos satelitales y clima",
+    "brevo": "Brevo · Correo",
+    "mercado-pago": "Mercado Pago · Pagos",
     "rights": "Todos los derechos reservados.",
     "legal": "Enlaces legales",
     "terms": "Términos del servicio",

@@ -63,6 +63,13 @@
     "go-home": "Go to home"
   },
   "footer": {
+    "developers": "Developers",
+    "integrations": "Integrations",
+    "api-docs": "SumaqAgro API documentation",
+    "api-docs-soon": "API documentation coming soon",
+    "agromonitoring": "AgroMonitoring · Satellite data and weather",
+    "brevo": "Brevo · Email",
+    "mercado-pago": "Mercado Pago · Payments",
     "rights": "All rights reserved.",
     "legal": "Legal links",
     "terms": "Terms of service",
