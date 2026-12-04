@@ -1,8 +1,8 @@
-/** Build served by Firebase Hosting. The REST API runs on Render. */
+/** Build served by Firebase Hosting. The REST API runs on Railway. */
 export const environment = {
   production: true,
-  platformProviderApiBaseUrl: 'https://sumaq-agro-platform.onrender.com/api/v1',
-  apiDocumentationUrl: '',
+  platformProviderApiBaseUrl: 'https://sumaq-agro-platform-production.up.railway.app/api/v1',
+  apiDocumentationUrl: 'https://sumaq-agro-platform-production.up.railway.app/swagger-ui/index.html',
   landingPageUrl: 'https://sumaqagro-landing-page.pages.dev',
 
   // IAM
