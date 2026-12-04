@@ -6,15 +6,27 @@ import { FarmerProfile } from '../domain/model/farmer-profile.entity';
 import { FarmerProfileAssembler } from './farmer-profile-assembler';
 import { FarmerProfileResource } from './farmer-profile-response';
 
+/**
+ * Encapsulates the HTTP operations of the profile of a producer (`/profiles`).
+ */
 export class FarmerProfilesApiEndpoint extends ErrorHandlingEnabledBaseType {
   private readonly url =
     environment.platformProviderApiBaseUrl + environment.platformProviderProfilesEndpointPath;
   private readonly assembler = new FarmerProfileAssembler();
 
+  /**
+   * Creates an instance of FarmerProfilesApiEndpoint.
+   * @param http - The HttpClient for making HTTP requests.
+   */
   constructor(private readonly http: HttpClient) {
     super();
   }
 
+  /**
+   * Retrieves the profile of a user.
+   * @param userId - Identifier of the user.
+   * @returns Stream with the profile.
+   */
   getByUser(userId: number): Observable<FarmerProfile> {
     const params = new HttpParams().set('userId', userId);
     return this.http.get<FarmerProfileResource[]>(this.url, { params }).pipe(
@@ -27,6 +39,11 @@ export class FarmerProfilesApiEndpoint extends ErrorHandlingEnabledBaseType {
     );
   }
 
+  /**
+   * Updates a profile.
+   * @param profile - Profile with the new values.
+   * @returns Stream with the updated profile.
+   */
   update(profile: FarmerProfile): Observable<FarmerProfile> {
     const { firstName, lastName, phoneNumber, dni, sector } = profile;
     return this.http
