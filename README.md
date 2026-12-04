@@ -105,18 +105,13 @@ sumaq-agro-web-app/
 │   │   │
 │   │   ├── iam/                           # Sign-in, sign-up, password recovery, guard, and interceptor
 │   │   ├── farming/                       # Plots, GPS polygons, campaigns, and cost ledgers
-│   │   │   ├── domain/model/
-│   │   │   │   ├── entities/              # Entities (*.entity.ts) and enums
-│   │   │   │   └── commands/              # Commands (*.command.ts)
+│   │   │   ├── domain/model/              # Entities (*.entity.ts), commands (*.command.ts) and enums
 │   │   │   ├── application/               # Store with signals (*.store.ts)
-│   │   │   ├── infrastructure/            # Facade (*-api.ts)
-│   │   │   │   ├── endpoints/             # HTTP calls for each resource
-│   │   │   │   ├── assemblers/            # Resource ↔ entity, command → request
-│   │   │   │   ├── requests/              # Bodies sent to the API (*.request.ts)
-│   │   │   │   ├── responses/             # API contracts (*.response.ts)
-│   │   │   │   └── offline/               # Expenses saved offline
-│   │   │   ├── presentation/views/        # One folder per view (.ts, .html, .css)
-│   │   │   └── farming.routes.ts          # Context routes (lazy loading)
+│   │   │   ├── infrastructure/            # Facade (*-api.ts), *-api-endpoint.ts, *-assembler.ts,
+│   │   │   │                              # *-response.ts, *.request.ts and the offline expense queue
+│   │   │   └── presentation/
+│   │   │       ├── views/                 # One folder per view (.ts, .html, .css)
+│   │   │       └── farming.routes.ts      # Context routes (lazy loading)
 │   │   │
 │   │   ├── crop/                          # NDVI/NDWI, climate, alerts, pests, and prescriptions
 │   │   ├── profiles/                      # Profiles, cooperatives, members, and agronomists
@@ -152,7 +147,7 @@ A new *bounded context* creates its folder with the same layers, adds its `*.rou
 
 * **GitFlow:** `main` (production), `develop` (integration), and one `feature/<name>` branch per feature. Features are merged into `develop` using `git merge --no-ff`.
 * **Conventional Commits:** `feat(<context>): ...`, `fix(...)`, `refactor(...)`, `chore: ...`, `docs: ...`.
-* **Conflicts:** in `src/app/app.routes.ts`, preserve the lines from both branches. Each context edits only its own translation file.
+* **Conflicts:** in `src/app/app.routes.ts`, preserve the lines from both branches. Each context edits only its own top-level key of the translation files.
 
 ## Security
 

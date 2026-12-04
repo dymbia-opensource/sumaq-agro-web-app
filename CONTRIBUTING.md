@@ -37,16 +37,14 @@ Each bounded context follows the same four layers:
 ```text
 src/app/<bounded-context>/
 ├── domain/
-│   └── model/
-│       ├── entities/       # Entities (*.entity.ts), enums and value objects (*.ts without suffix).
-│       └── commands/       # Commands (*.command.ts) with the intention of the user.
+│   └── model/              # Entities (*.entity.ts), commands (*.command.ts), enums and value objects (*.ts).
 │                           # The domain must NOT depend on Angular, HTTP or other layers.
 ├── application/            # ONE store per bounded context (<context>.store.ts) with signals.
-├── infrastructure/         # API facade (<context>-api.ts), endpoints/, assemblers/ and responses/.
+├── infrastructure/         # API facade (<context>-api.ts), *-api-endpoint.ts, *-assembler.ts, *-response.ts and *.request.ts.
 ├── presentation/
 │   ├── views/              # Routed pages: read the store, create commands and navigate.
-│   └── components/         # Small presentational pieces: input() / output(), no store, no router.
-└── <context>.routes.ts     # Lazy-loaded routes of the context.
+│   ├── components/         # Small presentational pieces: input() / output(), no store, no router.
+│   └── <context>.routes.ts # Lazy-loaded routes of the context.
 ```
 
 Dependency rules between layers:
@@ -64,7 +62,7 @@ Bounded contexts do not call each other's views or stores directly. When a conte
 ### Object-Oriented Programming (OOP) & Clean Code
 - **SOLID Principles**: One responsibility per class (an assembler only maps data, a view only arranges components), depend on abstractions (`BaseApi`, `BaseAssembler`) and keep components open for extension through `input()` and `output()`.
 - **Rich Domain Model**: Business rules live in the entities, not in the views. For example, `FieldPlot.calculateAreaHectares()`, `FieldPlot.isSimplePolygon()` and `CampaignLedger.breakevenPrice()`.
-- **Encapsulation**: Entities keep their state in `private _field` properties and expose getters and behavior methods. State only changes through domain methods (`delineateBoundary`, `recordInputExpense`, `setExpectedYield`).
+- **Encapsulation**: Entities keep their state in ES private fields (`#field`) and expose getters and behavior methods. State only changes through domain methods (`delineateBoundary`, `recordInputExpense`, `setExpectedYield`).
 - **Value Objects and Enums**: Values without identity (`Money`, `GeoCoordinate`) validate themselves. States and types are enums (`PlotStatus`, `ExpenseCategory`), never loose strings.
 - **Assembler Pattern**: Keep API resources (`*Resource`, `*Response`) separated from domain entities through `BaseAssembler` implementations.
 - **Composition over Inheritance**: The API facade (`<Context>Api extends BaseApi`) composes one endpoint per resource (`*ApiEndpoint extends BaseApiEndpoint`).
@@ -161,7 +159,7 @@ Versions follow [SemVer 2.0.0](https://semver.org/): `MAJOR.MINOR.PATCH`. Every 
   - `camelCase`: Properties, methods, functions, variables and signals (`plotId`, `loadMyPlots`, `selectedPlot`).
   - `UPPER_SNAKE_CASE`: Constants (`FREE_PLAN_PLOT_QUOTA`, `MINIMUM_VERTICES`).
   - `kebab-case`: File and folder names (`field-plot.entity.ts`, `plot-boundary-map-view/`).
-- **File suffixes**: `*.entity.ts` (entities), `*.command.ts` (commands), `*.store.ts` (store), `*-api.ts` (API facade), `*.endpoint.ts`, `*.assembler.ts`, `*.response.ts` and `*.routes.ts`.
+- **File suffixes**: `*.entity.ts` (entities), `*.command.ts` (commands), `*.store.ts` (store), `*-api.ts` (API facade), `*-api-endpoint.ts`, `*-assembler.ts`, `*-response.ts`, `*.request.ts` and `*.routes.ts`.
 - **Comments**: Short and direct. Use section comments (`// Store state`, `// UI state`, `// Actions`) and one-line `/** */` comments only when the name is not enough. Keep the user story (`US-xx`) in the class comment.
 
 ---
@@ -187,7 +185,7 @@ Versions follow [SemVer 2.0.0](https://semver.org/): `MAJOR.MINOR.PATCH`. Every 
 
 ### Internationalization (i18n)
 - Do not hardcode UI text in templates or code.
-- Translations are split by bounded context: `public/i18n/{en,es}/<context>.json` (`shared`, `farming`, `crop`, `profiles`, `certification`, `subscriptions`, `iam`).
+- Translations live in one file per language, `public/i18n/en.json` and `public/i18n/es.json`; each bounded context keeps its keys under its own top-level key.
 - Add every key in **English and Spanish**. The application starts in English.
 - Use the `translate` pipe: `{{ 'farming.plots.title' | translate }}`.
 
