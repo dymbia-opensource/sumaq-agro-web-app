@@ -18,7 +18,7 @@ aplicando una arquitectura hexagonal estricta con un puerto por cada petición.
   Los estilos de cada vista se mantienen junto a su componente. Los componentes
   reutilizables, como `auth-layout`, poseen sus propios estilos dentro de su carpeta.
 - `<nombre>.spec.ts`: prueba unitaria con Jasmine y Karma, junto al archivo que prueba. No es código de producción.
-- `<contexto>.routes.ts`: composición de rutas del contexto.
+- `presentation/<contexto>.routes.ts`: composición de rutas del contexto.
 
 El archivo raíz `app.spec.ts` prueba el arranque de la aplicación. Los `.spec.ts`
 no deben borrarse para preparar un despliegue: `tsconfig.app.json` ya los excluye
