@@ -6,15 +6,7 @@ import { SignInCommand } from '../domain/model/sign-in.command';
 import { SignUpCommand } from '../domain/model/sign-up.command';
 import { User } from '../domain/model/user.entity';
 import { UserRole } from '../domain/model/user-role';
-import { IamApi } from '../infrastructure/iam-api';
-import { SignInAssembler } from '../infrastructure/sign-in-assembler';
-import { SignInResource } from '../infrastructure/sign-in-response';
-import {
-  activeNavigationLink,
-  navigationFor,
-  navigationLabelFor,
-  settingsRouteFor,
-} from '../../shared/infrastructure/navigation-config';
+import { IamApi, SignInResource } from '../infrastructure/iam-api';
 
 /** Identity of the signed-in user that the other bounded contexts read. */
 export interface SessionParticipant {
@@ -69,7 +61,6 @@ function tokenExpiration(token: string): number {
 @Injectable({ providedIn: 'root' })
 export class IamStore {
   private readonly iamApi = inject(IamApi);
-  private readonly assembler = new SignInAssembler();
 
   private readonly currentUserSignal = signal<User | null>(null);
   private readonly currentTokenSignal = signal<string | null>(null);
@@ -138,13 +129,13 @@ export class IamStore {
   /** Navigation sections of the main role of the signed-in user. */
   readonly navigationSections = computed(() => {
     const user = this.activeUser();
-    return user ? navigationFor(user.experience) : [];
+    return user ? this.iamApi.navigationFor(user.experience) : [];
   });
 
   /** Account page of the signed-in role; a director manages the cooperative one. */
   readonly settingsRoute = computed(() => {
     const user = this.activeUser();
-    return user ? settingsRouteFor(user.experience) : '/settings';
+    return user ? this.iamApi.settingsRouteFor(user.experience) : '/settings';
   });
 
   /**
@@ -154,7 +145,7 @@ export class IamStore {
    */
   activeNavigationLink(url: string): string | null {
     const user = this.activeUser();
-    return user ? activeNavigationLink(user.experience, url) : null;
+    return user ? this.iamApi.activeNavigationLink(user.experience, url) : null;
   }
 
   /**
@@ -164,7 +155,7 @@ export class IamStore {
    */
   navigationLabelFor(link: string): string | null {
     const user = this.activeUser();
-    return user ? navigationLabelFor(user.experience, link) : null;
+    return user ? this.iamApi.navigationLabelFor(user.experience, link) : null;
   }
 
   /**
@@ -305,7 +296,7 @@ export class IamStore {
     localStorage.setItem(TOKEN_KEY, signInResource.token);
     localStorage.setItem(USER_KEY, JSON.stringify({ ...signInResource, token: undefined }));
     this.currentTokenSignal.set(signInResource.token);
-    this.currentUserSignal.set(this.assembler.toEntityFromResource(signInResource));
+    this.currentUserSignal.set(this.iamApi.toUserFromSignIn(signInResource));
   }
 
   private restoreSession(): void {
@@ -318,7 +309,7 @@ export class IamStore {
     try {
       const resource = { ...(JSON.parse(user) as SignInResource), token };
       this.currentTokenSignal.set(token);
-      this.currentUserSignal.set(this.assembler.toEntityFromResource(resource));
+      this.currentUserSignal.set(this.iamApi.toUserFromSignIn(resource));
     } catch {
       this.clearSession();
     }

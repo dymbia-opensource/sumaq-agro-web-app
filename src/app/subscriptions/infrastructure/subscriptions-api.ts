@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { ExportedFile } from '../../shared/infrastructure/file-downloader';
+import { ExportedFile, FileDownloader } from '../../shared/infrastructure/file-downloader';
 import { buildTextPdf } from '../../shared/infrastructure/text-pdf';
 import { ConfirmPaymentCommand } from '../domain/model/confirm-payment.command';
 import { StartPaymentCheckoutCommand } from '../domain/model/start-payment-checkout.command';
@@ -19,6 +19,7 @@ export class SubscriptionsApi extends BaseApi {
   private readonly plansEndpoint = new PlansApiEndpoint(this.http);
   private readonly subscriptionsEndpoint = new SubscriptionsApiEndpoint(this.http);
   private readonly paymentsEndpoint = new PaymentsApiEndpoint(this.http);
+  private readonly fileDownloader = inject(FileDownloader);
 
   getPlans = () => this.plansEndpoint.getAll();
   getMySubscription = () => this.subscriptionsEndpoint.getMine();
@@ -42,6 +43,13 @@ export class SubscriptionsApi extends BaseApi {
     billingCycle: BillingCycle,
     outcome: PaymentStatus.COMPLETED | PaymentStatus.REJECTED,
   ) => this.subscriptionsEndpoint.checkout(planCode, billingCycle, outcome);
+
+  /**
+   * Saves the receipt of a completed payment on the device.
+   * @param payment - Completed payment.
+   */
+  downloadReceipt = (payment: Payment): void =>
+    this.fileDownloader.save(this.buildReceipt(payment));
 
   buildReceipt = (payment: Payment): ExportedFile => ({
     fileName: `receipt-${payment.reference}.pdf`,

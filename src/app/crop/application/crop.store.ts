@@ -29,7 +29,6 @@ import { PestReport } from '../domain/model/pest-report.entity';
 import { FieldInspection } from '../domain/model/field-inspection.entity';
 import { SatelliteObservation } from '../domain/model/satellite-observation.entity';
 import { TechnicalPrescription } from '../domain/model/technical-prescription.entity';
-import { todayInLima } from '../../shared/infrastructure/api-date';
 import { RegionalBulletin } from '../domain/model/regional-bulletin';
 import { requireDate, requireText } from '../domain/model/validation';
 
@@ -685,7 +684,7 @@ export class CropStore {
         if (this.report(command.reportId).status !== 'INSPECTED')
           throw new Error('crop.errors.inspection-required');
         requireDate(command.applicationDate);
-        if (command.applicationDate < todayInLima())
+        if (command.applicationDate < this.api.today())
           throw new Error('crop.errors.past-application');
         requireText(command.product);
         requireText(command.dosage);

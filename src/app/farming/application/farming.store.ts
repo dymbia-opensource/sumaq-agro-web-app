@@ -24,16 +24,13 @@ import {
   throwError,
 } from 'rxjs';
 import { IamStore } from '../../iam/application/iam.store';
-import { FileDownloader } from '../../shared/infrastructure/file-downloader';
 import { SubscriptionsStore } from '../../subscriptions/application/subscriptions.store';
-import { CostReportPdf } from '../infrastructure/cost-report-pdf';
-import { OfflineSync } from '../infrastructure/offline-sync';
-import { PendingOperationType } from '../infrastructure/pending-operation';
 import { CloseCropCampaignCommand } from '../domain/model/close-crop-campaign.command';
 import { ExportCampaignCostReportCommand } from '../domain/model/export-campaign-cost-report.command';
 import { DelineatePlotBoundaryCommand } from '../domain/model/delineate-plot-boundary.command';
 import { RecordActualYieldCommand } from '../domain/model/record-actual-yield.command';
 import { RecordDailyLaborExpenseCommand } from '../domain/model/record-daily-labor-expense.command';
+import { RecordFieldFreightExpenseCommand } from '../domain/model/record-field-freight-expense.command';
 import { RecordInputExpenseCommand } from '../domain/model/record-input-expense.command';
 import { RecordSoilBaselineCommand } from '../domain/model/record-soil-baseline.command';
 import { RecordSowingDateCommand } from '../domain/model/record-sowing-date.command';
@@ -50,14 +47,10 @@ import { FieldPlot, SoilBaseline } from '../domain/model/field-plot.entity';
 import { CampaignSummary } from '../domain/model/campaign-summary';
 import { PlotSummary } from '../domain/model/plot-summary';
 import { FarmingApi } from '../infrastructure/farming-api';
-import {
-  ExpenseCommand,
-  PendingExpenseAssembler,
-  PendingExpensePayload,
-} from '../infrastructure/pending-expense-assembler';
 
 /** Any of the three expenses of the cost ledger (US-37 to US-39). */
-export type RecordExpenseCommand = ExpenseCommand;
+export type RecordExpenseCommand =
+  RecordInputExpenseCommand | RecordDailyLaborExpenseCommand | RecordFieldFreightExpenseCommand;
 
 /**
  * Commands of a new campaign (US-32 to US-34, US-40).
@@ -89,11 +82,7 @@ export interface CropCampaignSetup {
 export class FarmingStore {
   private readonly farmingApi = inject(FarmingApi);
   private readonly session = inject(IamStore);
-  private readonly offlineSync = inject(OfflineSync);
-  private readonly pendingExpenses = new PendingExpenseAssembler();
   private readonly subscriptions = inject(SubscriptionsStore);
-  private readonly fileDownloader = inject(FileDownloader);
-  private readonly costReportPdf = inject(CostReportPdf);
 
   private readonly plotsSignal = signal<FieldPlot[]>([]);
   private readonly campaignsByPlotSignal = signal<Map<number, CropCampaign[]>>(new Map());
@@ -128,12 +117,10 @@ export class FarmingStore {
   readonly error = this.errorSignal.asReadonly();
 
   /** `true` while the device has connection. */
-  readonly online = this.offlineSync.isOnline;
+  readonly online = this.farmingApi.isOnline;
 
   /** Expenses recorded offline that are waiting to be synchronized. */
-  readonly pendingExpenseCount = this.offlineSync.pendingCountOf(
-    PendingOperationType.FIELD_EXPENSE,
-  );
+  readonly pendingExpenseCount = this.farmingApi.pendingExpenseCount;
 
   /** `true` while the offline expenses are being synchronized. */
   readonly syncing = this.syncingSignal.asReadonly();
@@ -701,7 +688,7 @@ export class FarmingStore {
    * expense only once per `clientSyncId`, so sending it again is safe.
    */
   recordExpense = (command: RecordExpenseCommand, onRecorded?: () => void): void => {
-    if (!this.offlineSync.isOnline()) {
+    if (!this.farmingApi.isOnline()) {
       this.recordOffline(command, onRecorded);
       return;
     }
@@ -713,7 +700,7 @@ export class FarmingStore {
         onRecorded?.();
       },
       error: (error) => {
-        if (!this.offlineSync.isOnline()) {
+        if (!this.farmingApi.isOnline()) {
           this.loadingSignal.set(false);
           this.recordOffline(command, onRecorded);
           return;
@@ -761,15 +748,13 @@ export class FarmingStore {
     const ledger = this.ledgersByCampaignSignal().get(command.campaignId);
     if (!campaign || !ledger) return;
     const plot = this.findPlot(campaign.plotId);
-    this.fileDownloader.save({
-      fileName: `cost-report-${campaign.season}.pdf`,
-      content: this.costReportPdf.build(
-        ledger,
-        campaign.season,
-        plot?.name ?? '',
-        plot?.areaHectares ?? 0,
-      ),
-    });
+    this.farmingApi.downloadCostReport(
+      `cost-report-${campaign.season}.pdf`,
+      ledger,
+      campaign.season,
+      plot?.name ?? '',
+      plot?.areaHectares ?? 0,
+    );
   };
 
   /**
@@ -777,10 +762,8 @@ export class FarmingStore {
    * The platform ignores the expenses that were already recorded.
    */
   syncPendingExpenses = (): void => {
-    if (this.syncingSignal() || !this.offlineSync.isOnline()) return;
-    const commands = this.offlineSync
-      .pendingOf<PendingExpensePayload>(PendingOperationType.FIELD_EXPENSE)
-      .map(this.pendingExpenses.toCommand);
+    if (this.syncingSignal() || !this.farmingApi.isOnline()) return;
+    const commands = this.farmingApi.getPendingExpenses();
     if (commands.length === 0) return;
     this.syncingSignal.set(true);
     from(commands)
@@ -799,7 +782,7 @@ export class FarmingStore {
       .subscribe({
         next: (result) => {
           if (!result) return;
-          this.offlineSync.remove([result.command.clientSyncId]);
+          this.farmingApi.removePendingExpenses([result.command.clientSyncId]);
           this.setLedger(result.ledger.campaignId, result.ledger);
         },
         complete: () => this.syncingSignal.set(false),
@@ -916,7 +899,7 @@ export class FarmingStore {
       this.fail(error, 'farming.errors.record-expense');
       return;
     }
-    this.offlineSync.enqueue(this.pendingExpenses.toOperation(command));
+    this.farmingApi.savePendingExpense(command);
     this.setLedger(ledger.campaignId, ledger);
     this.errorSignal.set(null);
     onRecorded?.();

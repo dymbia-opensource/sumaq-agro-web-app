@@ -11,6 +11,17 @@ import { PasswordRecoveryAssembler } from './password-recovery-assembler';
 import { SignInApiEndpoint } from './sign-in-api-endpoint';
 import { SignInAssembler } from './sign-in-assembler';
 import { SignInResource } from './sign-in-response';
+import { User } from '../domain/model/user.entity';
+import { UserRole } from '../domain/model/user-role';
+import {
+  activeNavigationLink,
+  navigationFor,
+  NavigationSection,
+  navigationLabelFor,
+  settingsRouteFor,
+} from '../../shared/infrastructure/navigation-config';
+
+export type { SignInResource } from './sign-in-response';
 import { SignUpApiEndpoint } from './sign-up-api-endpoint';
 import { SignUpAssembler } from './sign-up-assembler';
 import { SignUpResource } from './sign-up-response';
@@ -22,7 +33,8 @@ import { SignUpResource } from './sign-up-response';
 export class IamApi extends BaseApi {
   private readonly http = inject(HttpClient);
   private readonly signUpEndpoint = new SignUpApiEndpoint(this.http, new SignUpAssembler());
-  private readonly signInEndpoint = new SignInApiEndpoint(this.http, new SignInAssembler());
+  private readonly signInAssembler = new SignInAssembler();
+  private readonly signInEndpoint = new SignInApiEndpoint(this.http, this.signInAssembler);
   private readonly passwordRecoveryEndpoint = new PasswordRecoveryApiEndpoint(
     this.http,
     new PasswordRecoveryAssembler(),
@@ -59,4 +71,40 @@ export class IamApi extends BaseApi {
    */
   resetPassword = (command: ResetPasswordCommand): Observable<void> =>
     this.passwordRecoveryEndpoint.reset(command);
+
+  /**
+   * Builds the signed-in user from the sign-in answer.
+   * @param signInResource - Answer of the sign-in, or the copy kept on the device.
+   * @returns The signed-in user.
+   */
+  toUserFromSignIn = (signInResource: SignInResource): User =>
+    this.signInAssembler.toEntityFromResource(signInResource);
+
+  /**
+   * Navigation sections of a role.
+   * @param role - Main role of the user.
+   */
+  navigationFor = (role: UserRole): NavigationSection[] => navigationFor(role);
+
+  /**
+   * Account page of a role.
+   * @param role - Main role of the user.
+   */
+  settingsRouteFor = (role: UserRole): string => settingsRouteFor(role);
+
+  /**
+   * Menu entry that contains a page.
+   * @param role - Main role of the user.
+   * @param url - Address of the page.
+   */
+  activeNavigationLink = (role: UserRole, url: string): string | null =>
+    activeNavigationLink(role, url);
+
+  /**
+   * Menu label of a link.
+   * @param role - Main role of the user.
+   * @param link - Link of a menu entry.
+   */
+  navigationLabelFor = (role: UserRole, link: string): string | null =>
+    navigationLabelFor(role, link);
 }

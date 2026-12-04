@@ -3,6 +3,7 @@ import { SatelliteIndex } from '../domain/model/satellite-index';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
+import { todayInLima } from '../../shared/infrastructure/api-date';
 import { IssueTechnicalPrescriptionCommand } from '../domain/model/issue-technical-prescription.command';
 import { RecordPestReportCommand } from '../domain/model/record-pest-report.command';
 import { RequestSatelliteObservationImportCommand } from '../domain/model/request-satellite-observation-import.command';
@@ -18,6 +19,12 @@ import { TechnicalPrescriptionsApiEndpoint } from './technical-prescription-api-
 
 @Injectable({ providedIn: 'root' })
 export class CropApi extends BaseApi {
+  /**
+   * Today in the time zone of the fields.
+   * @returns The date as `YYYY-MM-DD`.
+   */
+  today = (): string => todayInLima();
+
   private readonly http = inject(HttpClient);
   private readonly alerts = new AgroclimaticAlertsApiEndpoint(this.http);
   private readonly forecasts = new ClimateForecastsApiEndpoint(this.http);
