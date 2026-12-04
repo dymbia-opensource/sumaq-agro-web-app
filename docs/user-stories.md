@@ -65,7 +65,7 @@ Roles involved:
 | **US-61** | Traceability QR Code | Harvest Certification | `QualityCertificate`, `CertificationStore` (`downloadCertificate`), `FileDownloader`, `HarvestCertificates` |
 | **US-62** | Public Traceability Verification by QR | Harvest Certification | `VerifyCertificateCommand`, `PublicTraceabilityRecord`, `PublicTraceabilityAssembler`, `PublicTraceabilityApiEndpoint`, `CertificationStore`, `PublicTraceability` |
 | **TS-05** | Offline Expense Queue and Deferred Sync | Field Management | `OfflineSync`, `PendingOperation`, `PendingExpenseAssembler`, `FarmingStore` (`syncPendingExpenses`), `OfflineSyncBanner` |
-| **SH-01** | Switch Application Language | Shared | `LanguageSwitcher`, `TranslateService`, `TranslatedTitleStrategy`, `public/i18n/en/*.json`, `public/i18n/es/*.json` |
+| **SH-01** | Switch Application Language | Shared | `LanguageSwitcher`, `TranslateService`, `TranslatedTitleStrategy`, `public/i18n/en.json`, `public/i18n/es.json` |
 | **SH-02** | Navigation and Application Shell by Role | Shared | `App`, `Layout`, `LayoutStore`, `Toolbar`, `LeftSidebar`, `NavigationSection`, `PageHeader`, `PageNotFound`, `roleGuard`, `app.routes.ts` |
 | **SH-03** | Graceful Error Handling and User Feedback | Shared | `ErrorHandlingEnabledBaseType`, `BaseApiEndpoint`, `MessageCard`, store error signals (e.g., `IamStore.error`) |
 

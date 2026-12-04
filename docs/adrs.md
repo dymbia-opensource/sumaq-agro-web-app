@@ -119,15 +119,15 @@ Accepted
 The application must support English and Spanish with runtime language switching without full page reloads, including dates and numbers formatted for Peru.
 
 ### Decision
-Use `@ngx-translate/core` and `@ngx-translate/http-loader` with one translation file per bounded context in `public/i18n/{lang}/` (`shared.json`, `iam.json`, `profiles.json`, `subscriptions.json`, `farming.json`, `crop.json`, `certification.json`):
-- Multi-file loader (`provideTranslateMultiHttpLoader`) configured in `app.config.ts`, with English as fallback.
+Use `@ngx-translate/core` and `@ngx-translate/http-loader` with one translation file per language, `public/i18n/en.json` and `public/i18n/es.json`, as in the reference application. Each bounded context keeps its keys under its own top-level key (`farming`, `crop`, `profiles`, `certification`, `iam`, `subscriptions`):
+- HTTP loader (`provideTranslateHttpLoader`) configured in `app.config.ts`, with English as fallback.
 - `LanguageSwitcher` shared component allows user-driven language toggling at runtime.
 - `TranslatedTitleStrategy` translates the browser tab title of each route.
 - Spanish (Peru) locale data (`es-PE`) is registered for Angular date and number pipes.
 
 ### Consequences
 - **Positive**: Dynamic, client-side translation switching without page reload; each bounded context owns its translation keys.
-- **Negative**: Async loading of translation files requires handling initial translation initialization; a new bounded context must be added to `TRANSLATION_FILES`.
+- **Negative**: Async loading of translation files requires handling initial translation initialization; the two files grow with every bounded context.
 
 ---
 
