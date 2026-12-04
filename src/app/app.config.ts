@@ -11,7 +11,7 @@ import localeEsPe from '@angular/common/locales/es-PE';
 import { MatIconRegistry } from '@angular/material/icon';
 import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
-import { provideTranslateMultiHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { routes } from './app.routes';
 import { iamInterceptor } from './iam/infrastructure/iam.interceptor';
 import { TranslatedTitleStrategy } from './shared/infrastructure/translated-title.strategy';
@@ -20,25 +20,11 @@ import { TranslatedTitleStrategy } from './shared/infrastructure/translated-titl
 registerLocaleData(localeEsPe, 'es');
 
 /**
- * Translation files of `public/i18n/{lang}/`: one for `shared` and one per bounded context.
- * A new bounded context adds its file here.
- */
-const TRANSLATION_FILES = [
-  'shared',
-  'farming',
-  'crop',
-  'profiles',
-  'certification',
-  'iam',
-  'subscriptions',
-];
-
-/**
  * Root application configuration.
  *
  * @remarks
  * Registers the router, the HTTP client used by the infrastructure endpoints,
- * ngx-translate (it loads the translation file of each bounded context) and
+ * ngx-translate (it loads `public/i18n/{lang}.json`) and
  * the Material Symbols icon font for `<mat-icon>`.
  */
 export const appConfig: ApplicationConfig = {
@@ -48,12 +34,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withFetch(), withInterceptors([iamInterceptor])),
     provideTranslateService({
-      loader: provideTranslateMultiHttpLoader({
-        resources: TRANSLATION_FILES.map((file) => ({
-          prefix: './i18n/',
-          suffix: `/${file}.json`,
-        })),
-      }),
+      loader: provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' }),
       fallbackLang: 'en',
       lang: 'en',
     }),

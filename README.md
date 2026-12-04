@@ -137,7 +137,7 @@ sumaq-agro-web-app/
 └── package.json
 ```
 
-A new *bounded context* creates its folder with the same layers, adds its `*.routes.ts` to `app.routes.ts`, and adds its translation file to `public/i18n/{es,en}/` and to `TRANSLATION_FILES` in `app.config.ts`.
+A new *bounded context* creates its folder with the same layers, adds its `*.routes.ts` to `app.routes.ts`, and adds its translations, under a key named after the context, to `public/i18n/en.json` and `public/i18n/es.json`.
 
 ## Documentation
 
