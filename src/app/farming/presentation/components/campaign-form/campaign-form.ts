@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { Component, computed, inject, input, OnInit, output } from '@angular/core';
 import { FarmingStore } from '../../../application/farming.store';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -10,7 +11,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { TranslatePipe } from '@ngx-translate/core';
 import { startWith } from 'rxjs';
-import { toApiDate } from '../../../../shared/infrastructure/api-date';
 import { CropCampaign, CropType } from '../../../domain/model/crop-campaign.entity';
 
 /** Seed varieties suggested for each crop (US-34). */
@@ -124,7 +124,7 @@ export class CampaignForm implements OnInit {
     this.form.setValue({
       cropType: campaign?.cropType ?? this.initialCropType(),
       seedVariety: campaign?.seedVariety ?? '',
-      sowingDate: campaign?.sowingDate ? toApiDate(campaign.sowingDate) : '',
+      sowingDate: campaign?.sowingDate ? formatDate(campaign.sowingDate, 'yyyy-MM-dd', 'en') : '',
     });
   }
 

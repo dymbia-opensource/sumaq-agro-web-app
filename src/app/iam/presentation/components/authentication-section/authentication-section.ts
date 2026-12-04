@@ -6,7 +6,6 @@ import { MatMenuModule } from '@angular/material/menu';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LayoutStore } from '../../../../shared/presentation/components/layout/layout.store';
-import { settingsRouteFor } from '../../../../shared/infrastructure/navigation-config';
 import { IamStore } from '../../../application/iam.store';
 
 /**
@@ -34,10 +33,7 @@ export class AuthenticationSection {
   protected readonly userName = computed(() => this.store.activeUser()?.displayName ?? '');
 
   /** Account page of the signed-in role; a director manages the cooperative one. */
-  protected readonly settingsRoute = computed(() => {
-    const experience = this.store.activeUser()?.experience;
-    return experience ? settingsRouteFor(experience) : '/settings';
-  });
+  protected readonly settingsRoute = this.store.settingsRoute;
 
   /**
    * Navigates to the sign-in page.

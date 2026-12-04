@@ -12,7 +12,7 @@ import {
   Breadcrumb,
   PageHeader,
 } from '../../../../shared/presentation/components/page-header/page-header';
-import { ProfilesApi } from '../../../infrastructure/profiles-api';
+import { ProfilesStore } from '../../../application/profiles.store';
 
 @Component({
   selector: 'app-cooperative-registration',
@@ -34,7 +34,7 @@ export class CooperativeRegistration {
     { label: 'profiles.cooperative.registration.title' },
   ];
 
-  private readonly api = inject(ProfilesApi);
+  private readonly store = inject(ProfilesStore);
   private readonly session = inject(IamStore);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -57,8 +57,8 @@ export class CooperativeRegistration {
     const { legalName, ruc, region } = this.form.getRawValue();
     this.error.set('');
     this.saving.set(true);
-    this.api
-      .getCooperativeByDirector(director.id)
+    this.store
+      .cooperativeByDirector(director.id)
       .pipe(
         switchMap((existing) => {
           if (this.session.activeUser()?.id !== director.id) return EMPTY;
@@ -66,7 +66,7 @@ export class CooperativeRegistration {
             this.error.set('profiles.cooperative.registration.existing');
             return EMPTY;
           }
-          return this.api.registerCooperative(director.id, legalName.trim(), ruc, region.trim());
+          return this.store.registerCooperative(director.id, legalName.trim(), ruc, region.trim());
         }),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),

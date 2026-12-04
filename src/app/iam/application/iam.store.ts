@@ -9,6 +9,12 @@ import { UserRole } from '../domain/model/user-role';
 import { IamApi } from '../infrastructure/iam-api';
 import { SignInAssembler } from '../infrastructure/sign-in-assembler';
 import { SignInResource } from '../infrastructure/sign-in-response';
+import {
+  activeNavigationLink,
+  navigationFor,
+  navigationLabelFor,
+  settingsRouteFor,
+} from '../../shared/infrastructure/navigation-config';
 
 /** Identity of the signed-in user that the other bounded contexts read. */
 export interface SessionParticipant {
@@ -128,6 +134,38 @@ export class IamStore {
 
   /** Computed signal indicating if there is a signed-in user with a known role. */
   readonly hasActiveUser = computed(() => this.activeUser() !== null);
+
+  /** Navigation sections of the main role of the signed-in user. */
+  readonly navigationSections = computed(() => {
+    const user = this.activeUser();
+    return user ? navigationFor(user.experience) : [];
+  });
+
+  /** Account page of the signed-in role; a director manages the cooperative one. */
+  readonly settingsRoute = computed(() => {
+    const user = this.activeUser();
+    return user ? settingsRouteFor(user.experience) : '/settings';
+  });
+
+  /**
+   * Selects the menu entry that contains a page.
+   * @param url - Address of the page.
+   * @returns The link of the menu entry, or `null` when there is none.
+   */
+  activeNavigationLink(url: string): string | null {
+    const user = this.activeUser();
+    return user ? activeNavigationLink(user.experience, url) : null;
+  }
+
+  /**
+   * Selects the menu label of a link for the signed-in role.
+   * @param link - Link of a menu entry.
+   * @returns The i18n key of the label, or `null` when the link is not in the menu.
+   */
+  navigationLabelFor(link: string): string | null {
+    const user = this.activeUser();
+    return user ? navigationLabelFor(user.experience, link) : null;
+  }
 
   /**
    * Creates an instance of IamStore and restores the session saved before a reload.

@@ -390,6 +390,17 @@ export class ProfilesStore {
   }
 
   /**
+   * Registers the cooperative of a director.
+   * @param directorUserId - Account of the director.
+   * @param legalName - Business name of the cooperative.
+   * @param ruc - RUC of the cooperative.
+   * @param region - Region where the cooperative works.
+   */
+  registerCooperative(directorUserId: number, legalName: string, ruc: string, region: string) {
+    return this.profilesApi.registerCooperative(directorUserId, legalName, ruc, region);
+  }
+
+  /**
    * Publishes the cooperative memberships of an account.
    * @param userId - Account of the member.
    */
