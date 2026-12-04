@@ -353,7 +353,7 @@
           [attr.aria-label]="'profiles.cooperative.members.title' | translate"
         >
           <mat-card-content>
-            @if (current?.members?.length) {
+            @if (current?.members.length) {
               <div class="toolbar">
                 <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
                   <mat-icon matPrefix aria-hidden="true">search</mat-icon>
@@ -393,7 +393,7 @@
                 </mat-button-toggle-group>
 
                 <span class="count" aria-live="polite">
-                  {{ visibleMembers().length }} / {{ current?.members?.length }}
+                  {{ visibleMembers().length }} / {{ current?.members.length }}
                 </span>
               </div>
             }
@@ -479,18 +479,18 @@
               <div class="empty" role="status">
                 <span class="empty-icon">
                   <mat-icon aria-hidden="true">{{
-                    current?.members?.length ? 'search_off' : 'group_add'
+                    current?.members.length ? 'search_off' : 'group_add'
                   }}</mat-icon>
                 </span>
                 <p>
                   {{
-                    (current?.members?.length
+                    (current?.members.length
                       ? 'profiles.cooperative.members.no-results'
                       : 'profiles.cooperative.members.empty'
                     ) | translate
                   }}
                 </p>
-                @if (!current?.members?.length) {
+                @if (!current?.members.length) {
                   <button mat-flat-button type="button" (click)="adding.set(true); error.set('')">
                     <mat-icon aria-hidden="true">person_add</mat-icon>
                     {{ 'profiles.cooperative.members.add' | translate }}
