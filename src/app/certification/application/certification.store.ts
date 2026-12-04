@@ -15,7 +15,6 @@ import {
 import { IamStore } from '../../iam/application/iam.store';
 import { ProfilesStore } from '../../profiles/application/profiles.store';
 import { CooperativeMember } from '../../profiles/domain/model/cooperative-member.entity';
-import { FileDownloader } from '../../shared/infrastructure/file-downloader';
 import { ExtractRepresentativeSampleCommand } from '../domain/model/extract-representative-sample.command';
 import { GradePotatoCalibersCommand } from '../domain/model/grade-potato-calibers.command';
 import { IssueQualityCertificateCommand } from '../domain/model/issue-quality-certificate.command';
@@ -88,7 +87,6 @@ export class CertificationStore {
   private readonly api = inject(CertificationApi);
   private readonly profiles = inject(ProfilesStore);
   private readonly iam = inject(IamStore);
-  private readonly fileDownloader = inject(FileDownloader);
   private readonly destroyRef = inject(DestroyRef);
   private readonly refresh = new Subject<void>();
   private readonly changes = signal(new Map<number, BatchEntry>());
@@ -276,7 +274,7 @@ export class CertificationStore {
     this.run(
       () => this.api.getCertificateDocument(certificate.certificateId),
       (content) =>
-        this.fileDownloader.save({ fileName: `${certificate.certificateNumber}.pdf`, content }),
+        this.api.saveCertificateDocument(`${certificate.certificateNumber}.pdf`, content),
     );
   }
 
