@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ChartConfiguration } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
-import { SatelliteObservation } from '../../../../crop/domain/model/entities/satellite-observation.entity';
+import { SatelliteObservation } from '../../../../crop/domain/model/satellite-observation.entity';
 
 /** Line chart with the NDVI of the plot since the sowing date. */
 @Component({

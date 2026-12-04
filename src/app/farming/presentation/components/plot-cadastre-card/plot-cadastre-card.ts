@@ -4,8 +4,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CropCampaign } from '../../../domain/model/entities/crop-campaign.entity';
-import { FieldPlot } from '../../../domain/model/entities/field-plot.entity';
+import { CropCampaign } from '../../../domain/model/crop-campaign.entity';
+import { FieldPlot } from '../../../domain/model/field-plot.entity';
 
 /** Cadastral data of a plot: area, region, vertices and AgroMonitoring link. */
 @Component({

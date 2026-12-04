@@ -6,7 +6,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { SubscriptionsStore } from '../../../application/subscriptions.store';
-import { PaymentStatus } from '../../../domain/model/entities/payment-status';
+import { PaymentStatus } from '../../../domain/model/payment-status';
 
 /**
  * Page where Mercado Pago sends the producer back after paying

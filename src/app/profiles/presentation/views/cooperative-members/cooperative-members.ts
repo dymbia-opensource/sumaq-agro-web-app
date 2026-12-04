@@ -25,7 +25,7 @@ import {
 import { PlotAdvisorAssignment } from '../../components/plot-advisor-assignment/plot-advisor-assignment';
 import { ProfilesApi } from '../../../infrastructure/profiles-api';
 import { ProfilesStore } from '../../../application/profiles.store';
-import { MemberCandidate } from '../../../domain/model/entities/member-candidate';
+import { MemberCandidate } from '../../../domain/model/member-candidate';
 
 @Component({
   selector: 'app-cooperative-members',

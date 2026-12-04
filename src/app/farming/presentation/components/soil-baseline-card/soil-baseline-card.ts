@@ -5,8 +5,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CropType } from '../../../domain/model/entities/crop-campaign.entity';
-import { SoilBaseline } from '../../../domain/model/entities/field-plot.entity';
+import { CropType } from '../../../domain/model/crop-campaign.entity';
+import { SoilBaseline } from '../../../domain/model/field-plot.entity';
 
 /** Initial soil analysis of the plot, with the advice the domain gives for its crop. */
 @Component({

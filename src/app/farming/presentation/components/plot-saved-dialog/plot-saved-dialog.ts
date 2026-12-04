@@ -5,7 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { FieldPlot } from '../../../domain/model/entities/field-plot.entity';
+import { FieldPlot } from '../../../domain/model/field-plot.entity';
 
 /** Data shown in the success dialog. */
 export interface PlotSavedDialogData {

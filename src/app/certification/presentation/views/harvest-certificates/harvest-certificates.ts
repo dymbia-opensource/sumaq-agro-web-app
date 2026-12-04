@@ -10,12 +10,12 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
 import { FarmingStore } from '../../../../farming/application/farming.store';
-import { PlotSummary } from '../../../../farming/domain/model/entities/plot-summary';
+import { PlotSummary } from '../../../../farming/domain/model/plot-summary';
 import { PageHeader } from '../../../../shared/presentation/components/page-header/page-header';
 import { CertificationStore } from '../../../application/certification.store';
-import { HarvestCropType } from '../../../domain/model/entities/crop-type';
-import { HarvestBatch } from '../../../domain/model/entities/harvest-batch.entity';
-import { QualityCertificate } from '../../../domain/model/entities/quality-certificate.entity';
+import { HarvestCropType } from '../../../domain/model/crop-type';
+import { HarvestBatch } from '../../../domain/model/harvest-batch.entity';
+import { QualityCertificate } from '../../../domain/model/quality-certificate.entity';
 
 /**
  * Certification workspace: the director registers the batches the members

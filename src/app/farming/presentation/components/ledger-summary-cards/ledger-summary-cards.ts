@@ -3,8 +3,8 @@ import { Component, computed, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CampaignLedger } from '../../../domain/model/entities/campaign-ledger.entity';
-import { ExpenseCategory } from '../../../domain/model/entities/expense-entry.entity';
+import { CampaignLedger } from '../../../domain/model/campaign-ledger.entity';
+import { ExpenseCategory } from '../../../domain/model/expense-entry.entity';
 
 /** Icon of each expense category. */
 export const EXPENSE_CATEGORY_ICONS: Record<ExpenseCategory, string> = {

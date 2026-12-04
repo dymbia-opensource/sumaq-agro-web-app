@@ -3,8 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { SubscriptionsStore } from '../../../application/subscriptions.store';
-import { PaymentCheckout } from '../../../domain/model/entities/payment-checkout';
-import { PaymentStatus } from '../../../domain/model/entities/payment-status';
+import { PaymentCheckout } from '../../../domain/model/payment-checkout';
+import { PaymentStatus } from '../../../domain/model/payment-status';
 import { Checkout } from './checkout';
 
 describe('Checkout', () => {

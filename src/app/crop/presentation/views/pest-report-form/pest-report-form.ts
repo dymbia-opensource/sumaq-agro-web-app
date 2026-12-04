@@ -20,7 +20,7 @@ import {
   PageHeader,
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { CropStore } from '../../../application/crop.store';
-import { RecordPestReportCommand } from '../../../domain/model/commands/record-pest-report.command';
+import { RecordPestReportCommand } from '../../../domain/model/record-pest-report.command';
 @Component({
   selector: 'app-pest-report-form',
   imports: [
