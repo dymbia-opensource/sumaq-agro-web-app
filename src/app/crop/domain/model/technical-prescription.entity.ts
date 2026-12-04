@@ -1,6 +1,9 @@
 import { BaseEntity } from '../../../shared/domain/model/base-entity';
 import { requireChoice, requireDate, requireId, requireText } from './validation';
 
+/**
+ * Values that create a technical prescription.
+ */
 export interface TechnicalPrescriptionProps {
   id: number;
   reportId: number;
@@ -14,6 +17,9 @@ export interface TechnicalPrescriptionProps {
   appliedAt: string | null;
 }
 
+/**
+ * Represents a technical prescription in the crop health domain model.
+ */
 export class TechnicalPrescription extends BaseEntity {
   readonly reportId: number;
   readonly plotId: number;

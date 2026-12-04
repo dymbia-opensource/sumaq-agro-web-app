@@ -1,5 +1,8 @@
 import { BaseResource, BaseResponse } from '../../shared/infrastructure/base-response';
 
+/**
+ * Resource representation of a satellite observation exchanged with the API.
+ */
 export interface SatelliteObservationResource extends BaseResource {
   id: number;
   plotId: number;
@@ -11,6 +14,9 @@ export interface SatelliteObservationResource extends BaseResource {
   cloudCoveragePercent: number | null;
 }
 
+/**
+ * Response envelope for satellite observations collection queries.
+ */
 export interface SatelliteObservationsResponse extends BaseResponse {
   observations: SatelliteObservationResource[];
 }

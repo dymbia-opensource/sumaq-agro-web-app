@@ -28,6 +28,9 @@ import { CropPlotSelector } from '../../components/plot-selector/plot-selector';
 import { observationImage } from './observation-image';
 import * as L from 'leaflet';
 
+/**
+ * Shows the satellite health (NDVI and NDWI) of a plot on a map.
+ */
 @Component({
   selector: 'app-crop-health',
   providers: [SatelliteImageryStore],
@@ -48,20 +51,44 @@ import * as L from 'leaflet';
   styleUrl: './crop-health.css',
 })
 export class CropHealth implements AfterViewInit, OnDestroy {
+  /**
+   * Crop health state of the selected plot.
+   */
   readonly store = inject(CropStore);
+  /**
+   * Satellite imagery layers of the selected observation.
+   */
   readonly imagery = inject(SatelliteImageryStore);
+  /**
+   * `true` while the satellite tiles are loading.
+   */
   readonly rasterLoading = signal(false);
+  /**
+   * `true` when the satellite tiles could not be loaded.
+   */
   readonly rasterError = signal(false);
+  /**
+   * `true` while the satellite layer is on the map.
+   */
   readonly rasterVisible = signal(false);
+  /**
+   * Opacity of the satellite layer, from 0 to 100.
+   */
   opacity = 80;
   private rasterLayer?: SatelliteIndexTileLayer;
 
+  /**
+   * Index shown on the map.
+   */
   get selectedLayer(): 'ndvi' | 'ndwi' {
     return this.imagery.index() === 'NDVI' ? 'ndvi' : 'ndwi';
   }
   set selectedLayer(value: 'ndvi' | 'ndwi') {
     this.imagery.index.set(value === 'ndvi' ? 'NDVI' : 'NDWI');
   }
+  /**
+   * Mean value of the shown index for the selected observation.
+   */
   get selectedMean(): number | null {
     const capture = this.store.latestObservation();
     return (this.imagery.index() === 'NDVI' ? capture?.ndviMean : capture?.ndwiMean) ?? null;
@@ -94,8 +121,14 @@ export class CropHealth implements AfterViewInit, OnDestroy {
       maxZoom: 19,
     }),
   };
+  /**
+   * Base map under the satellite layer.
+   */
   selectedBase: 'satellite' | 'streets' = 'satellite';
 
+  /**
+   * Creates an instance of CropHealth: loads the observations of the selected plot and redraws the map when the plot or the imagery changes.
+   */
   constructor() {
     effect(() => {
       const plot = this.store.selectedPlot();
@@ -114,6 +147,9 @@ export class CropHealth implements AfterViewInit, OnDestroy {
       if (this.mapReady()) untracked(() => this.drawImagery());
     });
   }
+  /**
+   * Creates the map once the view is ready.
+   */
   ngAfterViewInit(): void {
     this.map = L.map(this.mapContainer().nativeElement, {
       zoomSnap: 0.25,
@@ -122,6 +158,9 @@ export class CropHealth implements AfterViewInit, OnDestroy {
     this.baseLayers[this.selectedBase].addTo(this.map);
     this.mapReady.set(true);
   }
+  /**
+   * Removes the map and its layers.
+   */
   ngOnDestroy(): void {
     this.map?.remove();
   }
@@ -176,6 +215,9 @@ export class CropHealth implements AfterViewInit, OnDestroy {
       this.map.fitBounds(polygon.getBounds(), { padding: [64, 64], maxZoom: 18 });
     }
   }
+  /**
+   * Shows the selected base map.
+   */
   onBaseLayerChange(): void {
     const map = this.map;
     if (!map) return;
@@ -184,9 +226,16 @@ export class CropHealth implements AfterViewInit, OnDestroy {
     });
     this.baseLayers[this.selectedBase].addTo(map);
   }
+  /**
+   * Shows the selected index.
+   */
   onLayerChange(): void {
     this.drawSector(false);
   }
+  /**
+   * Changes the opacity of the satellite layer.
+   * @param value - New opacity, from 0 to 100.
+   */
   onOpacityChange(value: string): void {
     this.opacity = Number(value);
     this.rasterLayer?.setOpacity(this.opacity / 100);
@@ -248,9 +297,15 @@ export class CropHealth implements AfterViewInit, OnDestroy {
     });
     layer.addTo(map);
   }
+  /**
+   * Opens the pest reports page to consult the agronomist of the plot.
+   */
   consultAgronomist(): void {
     void this.router.navigate(['/pest-reports']);
   }
+  /**
+   * Downloads a PNG of the selected observation.
+   */
   async downloadImage(): Promise<void> {
     const plot = this.store.selectedPlot();
     const observation = this.store.latestObservation();

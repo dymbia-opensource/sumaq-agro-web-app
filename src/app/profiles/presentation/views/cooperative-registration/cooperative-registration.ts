@@ -14,6 +14,9 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { ProfilesStore } from '../../../application/profiles.store';
 
+/**
+ * Registers the cooperative of a director who has none yet (US-17).
+ */
 @Component({
   selector: 'app-cooperative-registration',
   imports: [
@@ -29,6 +32,9 @@ import { ProfilesStore } from '../../../application/profiles.store';
   styleUrl: './cooperative-registration.css',
 })
 export class CooperativeRegistration {
+  /**
+   * Path from the menu to this page.
+   */
   protected readonly breadcrumbs: Breadcrumb[] = [
     { label: 'option.cooperative-dashboard', link: '/cooperative/dashboard' },
     { label: 'profiles.cooperative.registration.title' },
@@ -39,14 +45,26 @@ export class CooperativeRegistration {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
+  /**
+   * `true` while the cooperative is being registered.
+   */
   protected readonly saving = signal(false);
+  /**
+   * Error key of the last failed registration, if any.
+   */
   protected readonly error = signal('');
+  /**
+   * Form-group for the cooperative registration form.
+   */
   protected readonly form = inject(FormBuilder).nonNullable.group({
     legalName: ['', [Validators.required, Validators.pattern(/\S/)]],
     ruc: ['', [Validators.required, Validators.pattern(/^\d{11}$/)]],
     region: ['', [Validators.required, Validators.pattern(/\S/)]],
   });
 
+  /**
+   * Registers the cooperative when the form is valid and the director has none yet.
+   */
   protected submit(): void {
     const director = this.session.activeUser();
     if (this.saving() || director?.experience !== 'COOPERATIVE_DIRECTOR') return;
