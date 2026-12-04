@@ -1,5 +1,5 @@
 import { SatelliteImageryStore } from '../../../application/satellite-imagery.store';
-import { SatelliteIndexTileLayer } from '../../../infrastructure/satellite-index-tile-layer';
+import { SatelliteIndexTileLayer } from './satellite-index-tile-layer';
 import { Router } from '@angular/router';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import {
@@ -25,7 +25,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { CropStore } from '../../../application/crop.store';
 import { CropPlotSelector } from '../../components/plot-selector/plot-selector';
-import { observationImage } from '../../../infrastructure/observation-image';
+import { observationImage } from './observation-image';
 import * as L from 'leaflet';
 
 @Component({

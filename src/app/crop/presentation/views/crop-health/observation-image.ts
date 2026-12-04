@@ -1,5 +1,5 @@
-import { PlotSummary } from '../../farming/domain/model/plot-summary';
-import { SatelliteObservation } from '../domain/model/satellite-observation.entity';
+import { PlotSummary } from '../../../../farming/domain/model/plot-summary';
+import { SatelliteObservation } from '../../../domain/model/satellite-observation.entity';
 
 /** Creates a branded PNG from the recorded observation, without changing its values. */
 export async function observationImage(
