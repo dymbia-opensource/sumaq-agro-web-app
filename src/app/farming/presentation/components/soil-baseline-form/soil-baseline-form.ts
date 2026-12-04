@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { Component, effect, inject, input, output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,7 +7,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
-import { toApiDate } from '../../../../shared/infrastructure/api-date';
 import { SoilBaseline, SoilTexture } from '../../../domain/model/field-plot.entity';
 
 /** Data typed by the producer from the soil analysis. */
@@ -43,7 +43,7 @@ export class SoilBaselineForm {
   readonly cancelled = output<void>();
 
   protected readonly textures = Object.values(SoilTexture);
-  protected readonly today = toApiDate(new Date());
+  protected readonly today = formatDate(new Date(), 'yyyy-MM-dd', 'en');
 
   protected readonly form = this.fb.group({
     ph: [null as number | null, [Validators.required, Validators.min(0), Validators.max(14)]],
@@ -64,7 +64,7 @@ export class SoilBaselineForm {
         ph: soil.ph,
         texture: soil.texture,
         organicMatterPercentage: soil.organicMatterPercentage,
-        recordedAt: toApiDate(soil.recordedAt),
+        recordedAt: formatDate(soil.recordedAt, 'yyyy-MM-dd', 'en'),
       });
     });
   }
