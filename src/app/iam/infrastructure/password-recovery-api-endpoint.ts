@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { ErrorHandlingEnabledBaseType } from '../../shared/infrastructure/error-handling-enabled-base-type';
 import { RequestPasswordResetCommand } from '../domain/model/request-password-reset.command';
 import { ResetPasswordCommand } from '../domain/model/reset-password.command';
 import { PasswordRecoveryAssembler } from './password-recovery-assembler';
@@ -11,10 +12,10 @@ const passwordRecoveryApiEndpointUrl = `${environment.platformProviderApiBaseUrl
  * Encapsulates IAM password recovery HTTP operations.
  *
  * @remarks
- * HTTP errors reach the store untouched, so it can tell an expired link from
- * a rejected request.
+ * It extends {@link ErrorHandlingEnabledBaseType} like the other endpoints, but HTTP errors reach the
+ * store untouched: the store needs the HTTP status (401, 403, 404, 409) to show the right message.
  */
-export class PasswordRecoveryApiEndpoint {
+export class PasswordRecoveryApiEndpoint extends ErrorHandlingEnabledBaseType {
   /**
    * Creates an instance of PasswordRecoveryApiEndpoint.
    * @param http - The HttpClient for making HTTP requests.
@@ -23,7 +24,9 @@ export class PasswordRecoveryApiEndpoint {
   constructor(
     private http: HttpClient,
     private assembler: PasswordRecoveryAssembler,
-  ) {}
+  ) {
+    super();
+  }
 
   /**
    * Asks the platform to email a recovery link.

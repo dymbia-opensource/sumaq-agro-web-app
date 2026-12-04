@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { ErrorHandlingEnabledBaseType } from '../../shared/infrastructure/error-handling-enabled-base-type';
 import { ExtractRepresentativeSampleCommand } from '../domain/model/extract-representative-sample.command';
 import { GradePotatoCalibersCommand } from '../domain/model/grade-potato-calibers.command';
 import { PerformCoffeeCuppingCommand } from '../domain/model/perform-coffee-cupping.command';
@@ -14,12 +15,22 @@ import { BatchEntryResource, HarvestBatchResource } from './harvest-batch-respon
 /**
  * HTTP endpoint for the harvest batches (`/harvest-batches`). Every command
  * answers with the batch as it is after the change.
+ *
+ * @remarks
+ * It extends {@link ErrorHandlingEnabledBaseType} like the other endpoints, but HTTP errors reach the
+ * store untouched: the store needs the HTTP status (401, 403, 404, 409) to show the right message.
  */
-export class HarvestBatchesApiEndpoint {
+export class HarvestBatchesApiEndpoint extends ErrorHandlingEnabledBaseType {
   private readonly url = `${environment.platformProviderApiBaseUrl}${environment.platformProviderHarvestBatchesEndpointPath}`;
   private readonly assembler = new HarvestBatchAssembler();
 
-  constructor(private readonly http: HttpClient) {}
+  /**
+   * Creates an instance of HarvestBatchesApiEndpoint.
+   * @param http - The HttpClient for making HTTP requests.
+   */
+  constructor(private readonly http: HttpClient) {
+    super();
+  }
 
   /**
    * Loads the batches of a cooperative with their certificates.

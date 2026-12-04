@@ -1,43 +1,62 @@
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs';
+import { catchError, map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { ErrorHandlingEnabledBaseType } from '../../shared/infrastructure/error-handling-enabled-base-type';
 import { BillingCycle } from '../domain/model/billing-cycle';
+import { ConfirmPaymentCommand } from '../domain/model/confirm-payment.command';
+import { Payment } from '../domain/model/payment.entity';
+import { PaymentCheckout } from '../domain/model/payment-checkout';
 import { PaymentStatus } from '../domain/model/payment-status';
 import { PlanCode } from '../domain/model/plan-code';
-import { ConfirmPaymentCommand } from '../domain/model/confirm-payment.command';
 import { StartPaymentCheckoutCommand } from '../domain/model/start-payment-checkout.command';
+import { Subscription } from '../domain/model/subscription.entity';
 import { PaymentAssembler } from './payment-assembler';
 import { PaymentCheckoutAssembler } from './payment-checkout-assembler';
-import { SubscriptionAssembler } from './subscription-assembler';
-import { PaymentResource } from './payment-response';
 import { PaymentCheckoutResource } from './payment-checkout-response';
+import { PaymentResource } from './payment-response';
+import { SubscriptionAssembler } from './subscription-assembler';
 import { SubscriptionResource } from './subscription-response';
 
-export class SubscriptionsApiEndpoint {
-  private readonly url =
-    environment.platformProviderApiBaseUrl +
-    environment.platformProviderSubscriptionsEndpointPath +
-    '/me';
+const subscriptionsApiEndpointUrl = `${environment.platformProviderApiBaseUrl}${environment.platformProviderSubscriptionsEndpointPath}/me`;
+
+/**
+ * Encapsulates the HTTP operations of the subscription of the signed-in account (`/subscriptions/me`).
+ */
+export class SubscriptionsApiEndpoint extends ErrorHandlingEnabledBaseType {
   private readonly assembler = new SubscriptionAssembler();
   private readonly paymentAssembler = new PaymentAssembler();
   private readonly checkoutAssembler = new PaymentCheckoutAssembler();
 
-  constructor(private readonly http: HttpClient) {}
-
-  getMine() {
-    return this.http
-      .get<SubscriptionResource | null>(this.url)
-      .pipe(
-        map((resource) =>
-          resource === null ? null : this.assembler.toEntityFromResource(resource),
-        ),
-      );
+  /**
+   * Creates an instance of SubscriptionsApiEndpoint.
+   * @param http - The HttpClient for making HTTP requests.
+   */
+  constructor(private readonly http: HttpClient) {
+    super();
   }
 
-  cancel() {
+  /**
+   * Retrieves the subscription of the account.
+   * @returns Stream with the subscription, or `null` when the account has none yet.
+   */
+  getMine(): Observable<Subscription | null> {
+    return this.http.get<SubscriptionResource | null>(subscriptionsApiEndpointUrl).pipe(
+      map((resource) => (resource === null ? null : this.assembler.toEntityFromResource(resource))),
+      catchError(this.handleError('Failed to fetch the subscription')),
+    );
+  }
+
+  /**
+   * Cancels the renewal of the subscription.
+   * @returns Stream with the cancelled subscription.
+   */
+  cancel(): Observable<Subscription> {
     return this.http
-      .post<SubscriptionResource>(this.url + '/cancellation', null)
-      .pipe(map(this.assembler.toEntityFromResource));
+      .post<SubscriptionResource>(`${subscriptionsApiEndpointUrl}/cancellation`, null)
+      .pipe(
+        map(this.assembler.toEntityFromResource),
+        catchError(this.handleError('Failed to cancel the subscription')),
+      );
   }
 
   /**
@@ -45,19 +64,32 @@ export class SubscriptionsApiEndpoint {
    * @param command - Plan and billing cycle.
    * @returns The checkout, with the Mercado Pago page to open.
    */
-  startCheckoutSession(command: StartPaymentCheckoutCommand) {
+  startCheckoutSession(command: StartPaymentCheckoutCommand): Observable<PaymentCheckout> {
     return this.http
       .post<PaymentCheckoutResource>(
-        this.url + '/checkout-sessions',
+        `${subscriptionsApiEndpointUrl}/checkout-sessions`,
         this.checkoutAssembler.toStartRequestFromCommand(command),
       )
-      .pipe(map(this.checkoutAssembler.toEntityFromResource));
+      .pipe(
+        map(this.checkoutAssembler.toEntityFromResource),
+        catchError(this.handleError('Failed to start the checkout')),
+      );
   }
 
-  reconcileCheckout(reference: string) {
+  /**
+   * Reconciles a checkout against Mercado Pago.
+   * @param reference - External reference of the checkout.
+   * @returns The payment with its outcome.
+   */
+  reconcileCheckout(reference: string): Observable<Payment> {
     return this.http
-      .post<PaymentResource>(this.url + '/payment-reconciliations', { reference })
-      .pipe(map(this.paymentAssembler.toEntityFromResource));
+      .post<PaymentResource>(`${subscriptionsApiEndpointUrl}/payment-reconciliations`, {
+        reference,
+      })
+      .pipe(
+        map(this.paymentAssembler.toEntityFromResource),
+        catchError(this.handleError('Failed to reconcile the checkout')),
+      );
   }
 
   /**
@@ -65,29 +97,39 @@ export class SubscriptionsApiEndpoint {
    * @param command - Payment id given by Mercado Pago.
    * @returns The payment with its outcome (COMPLETED, REJECTED or PENDING).
    */
-  confirmPayment(command: ConfirmPaymentCommand) {
+  confirmPayment(command: ConfirmPaymentCommand): Observable<Payment> {
     return this.http
       .post<PaymentResource>(
-        this.url + '/payment-confirmations',
+        `${subscriptionsApiEndpointUrl}/payment-confirmations`,
         this.checkoutAssembler.toConfirmRequestFromCommand(command),
       )
-      .pipe(map(this.paymentAssembler.toEntityFromResource));
+      .pipe(
+        map(this.paymentAssembler.toEntityFromResource),
+        catchError(this.handleError('Failed to confirm the payment')),
+      );
   }
 
   /**
    * Simulated payment of the `dev` profile of the platform (`POST /subscriptions/me/simulated-payments`).
+   * @param planCode - Plan to pay.
+   * @param billingCycle - Monthly or yearly billing.
+   * @param simulatedOutcome - Outcome the simulator must return.
+   * @returns The recorded payment.
    */
   checkout(
     planCode: PlanCode,
     billingCycle: BillingCycle,
     simulatedOutcome: PaymentStatus.COMPLETED | PaymentStatus.REJECTED,
-  ) {
+  ): Observable<Payment> {
     return this.http
-      .post<PaymentResource>(this.url + '/simulated-payments', {
+      .post<PaymentResource>(`${subscriptionsApiEndpointUrl}/simulated-payments`, {
         planCode,
         billingCycle,
         simulatedOutcome,
       })
-      .pipe(map(this.paymentAssembler.toEntityFromResource));
+      .pipe(
+        map(this.paymentAssembler.toEntityFromResource),
+        catchError(this.handleError('Failed to record the simulated payment')),
+      );
   }
 }

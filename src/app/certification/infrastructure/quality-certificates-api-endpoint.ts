@@ -1,18 +1,31 @@
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { ErrorHandlingEnabledBaseType } from '../../shared/infrastructure/error-handling-enabled-base-type';
 import { IssueQualityCertificateCommand } from '../domain/model/issue-quality-certificate.command';
 import { RevokeQualityCertificateCommand } from '../domain/model/revoke-quality-certificate.command';
 import { QualityCertificate } from '../domain/model/quality-certificate.entity';
 import { QualityCertificateAssembler } from './quality-certificate-assembler';
 import { QualityCertificateResource } from './quality-certificate-response';
 
-/** HTTP endpoint for the quality certificates (`/quality-certificates`). */
-export class QualityCertificatesApiEndpoint {
+/**
+ * HTTP endpoint for the quality certificates (`/quality-certificates`).
+ *
+ * @remarks
+ * It extends {@link ErrorHandlingEnabledBaseType} like the other endpoints, but HTTP errors reach the
+ * store untouched: the store needs the HTTP status (401, 403, 404, 409) to show the right message.
+ */
+export class QualityCertificatesApiEndpoint extends ErrorHandlingEnabledBaseType {
   private readonly url = `${environment.platformProviderApiBaseUrl}${environment.platformProviderQualityCertificatesEndpointPath}`;
   private readonly assembler = new QualityCertificateAssembler();
 
-  constructor(private readonly http: HttpClient) {}
+  /**
+   * Creates an instance of QualityCertificatesApiEndpoint.
+   * @param http - The HttpClient for making HTTP requests.
+   */
+  constructor(private readonly http: HttpClient) {
+    super();
+  }
 
   issue(command: IssueQualityCertificateCommand): Observable<QualityCertificate> {
     return this.http
