@@ -1,3 +1,4 @@
+import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -24,7 +25,7 @@ import { IamStore } from '../../../application/iam.store';
   templateUrl: './forgot-password-form.html',
   styleUrl: './forgot-password-form.css',
 })
-export class ForgotPasswordForm {
+export class ForgotPasswordForm extends BaseForm {
   protected readonly store = inject(IamStore);
   protected readonly form = new FormGroup({
     email: new FormControl('', {
@@ -34,6 +35,7 @@ export class ForgotPasswordForm {
   });
 
   constructor() {
+    super();
     this.store.clearPasswordRecovery();
 
     inject(DestroyRef).onDestroy(() => {

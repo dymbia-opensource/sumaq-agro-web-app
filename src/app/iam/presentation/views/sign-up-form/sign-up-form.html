@@ -69,13 +69,15 @@
             required
           />
 
-          @if (
-            form.controls.firstName.hasError('required') ||
-            form.controls.firstName.hasError('pattern')
-          ) {
-            <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
-          } @else if (form.controls.firstName.hasError('maxlength')) {
-            <mat-error>{{ 'iam.validation.nameLength' | translate }}</mat-error>
+          @if (isInvalidControl(form, 'firstName')) {
+            @if (
+              form.controls.firstName.hasError('required') ||
+              form.controls.firstName.hasError('pattern')
+            ) {
+              <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
+            } @else if (form.controls.firstName.hasError('maxlength')) {
+              <mat-error>{{ 'iam.validation.nameLength' | translate }}</mat-error>
+            }
           }
         </mat-form-field>
 
@@ -94,13 +96,15 @@
             required
           />
 
-          @if (
-            form.controls.lastName.hasError('required') ||
-            form.controls.lastName.hasError('pattern')
-          ) {
-            <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
-          } @else if (form.controls.lastName.hasError('maxlength')) {
-            <mat-error>{{ 'iam.validation.nameLength' | translate }}</mat-error>
+          @if (isInvalidControl(form, 'lastName')) {
+            @if (
+              form.controls.lastName.hasError('required') ||
+              form.controls.lastName.hasError('pattern')
+            ) {
+              <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
+            } @else if (form.controls.lastName.hasError('maxlength')) {
+              <mat-error>{{ 'iam.validation.nameLength' | translate }}</mat-error>
+            }
           }
         </mat-form-field>
       </div>
@@ -119,10 +123,12 @@
           spellcheck="false"
         />
 
-        @if (form.controls.email.hasError('required')) {
-          <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
-        } @else if (form.controls.email.hasError('email')) {
-          <mat-error>{{ 'iam.validation.email' | translate }}</mat-error>
+        @if (isInvalidControl(form, 'email')) {
+          @if (form.controls.email.hasError('required')) {
+            <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
+          } @else if (form.controls.email.hasError('email')) {
+            <mat-error>{{ 'iam.validation.email' | translate }}</mat-error>
+          }
         }
       </mat-form-field>
 
@@ -155,10 +161,12 @@
 
           <mat-hint>{{ 'iam.signUp.passwordHint' | translate }}</mat-hint>
 
-          @if (form.controls.password.hasError('required')) {
-            <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
-          } @else if (form.controls.password.hasError('minlength')) {
-            <mat-error>{{ 'iam.validation.passwordLength' | translate }}</mat-error>
+          @if (isInvalidControl(form, 'password')) {
+            @if (form.controls.password.hasError('required')) {
+              <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
+            } @else if (form.controls.password.hasError('minlength')) {
+              <mat-error>{{ 'iam.validation.passwordLength' | translate }}</mat-error>
+            }
           }
         </mat-form-field>
 
@@ -190,10 +198,12 @@
             </mat-icon>
           </button>
 
-          @if (form.controls.confirmPassword.hasError('required')) {
-            <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
-          } @else if (form.hasError('passwordMismatch')) {
-            <mat-error>{{ 'iam.validation.passwordMismatch' | translate }}</mat-error>
+          @if (isInvalidControl(form, 'confirmPassword')) {
+            @if (form.controls.confirmPassword.hasError('required')) {
+              <mat-error>{{ 'iam.validation.required' | translate }}</mat-error>
+            } @else if (form.hasError('passwordMismatch')) {
+              <mat-error>{{ 'iam.validation.passwordMismatch' | translate }}</mat-error>
+            }
           }
         </mat-form-field>
       </div>
