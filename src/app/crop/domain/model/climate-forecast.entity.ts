@@ -17,11 +17,11 @@ export interface ClimateForecastProps {
  * Domain entity representing weather forecast predictions for an agricultural valley.
  */
 export class ClimateForecast extends BaseEntity {
-  private _region: string;
-  private _temperature: number;
-  private _rainChance: number;
-  private _forecastDate: string;
-  private _source: string;
+  #region: string;
+  #temperature: number;
+  #rainChance: number;
+  #forecastDate: string;
+  #source: string;
 
   /**
    * Initializes a new instance of the {@link ClimateForecast} class.
@@ -34,35 +34,35 @@ export class ClimateForecast extends BaseEntity {
     requireRange(props.temperature, -273.15);
     requireRange(props.rainChance, 0, 100);
     requireDate(props.forecastDate);
-    this._region = props.region;
-    this._temperature = props.temperature;
-    this._rainChance = props.rainChance;
-    this._forecastDate = props.forecastDate;
-    this._source = props.source ?? 'AgroMonitoring';
+    this.#region = props.region;
+    this.#temperature = props.temperature;
+    this.#rainChance = props.rainChance;
+    this.#forecastDate = props.forecastDate;
+    this.#source = props.source ?? 'AgroMonitoring';
   }
 
   /** Gets the valley or geographic region of the forecast. */
   get region(): string {
-    return this._region;
+    return this.#region;
   }
 
   /** Gets the expected temperature in degrees Celsius. */
   get temperature(): number {
-    return this._temperature;
+    return this.#temperature;
   }
 
   /** Gets the estimated percentage probability of rain (0 to 100). */
   get rainChance(): number {
-    return this._rainChance;
+    return this.#rainChance;
   }
 
   /** Gets the date for which the prediction applies. */
   get forecastDate(): string {
-    return this._forecastDate;
+    return this.#forecastDate;
   }
 
   /** Gets the weather provider source. */
   get source(): string {
-    return this._source;
+    return this.#source;
   }
 }

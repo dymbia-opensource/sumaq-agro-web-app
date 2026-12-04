@@ -12,13 +12,13 @@ export enum CampaignStatus {
 
 /** Crop campaign of a plot (crop, seed variety and sowing date). */
 export class CropCampaign extends BaseEntity {
-  private _plotId: number;
-  private _season: string;
-  private _cropType: CropType;
-  private _seedVariety: string;
-  private _customSeedVariety: boolean;
-  private _sowingDate: Date | null;
-  private _status: CampaignStatus;
+  #plotId: number;
+  #season: string;
+  #cropType: CropType;
+  #seedVariety: string;
+  #customSeedVariety: boolean;
+  #sowingDate: Date | null;
+  #status: CampaignStatus;
 
   constructor(props: {
     id: number;
@@ -31,74 +31,74 @@ export class CropCampaign extends BaseEntity {
     status?: CampaignStatus;
   }) {
     super({ id: props.id });
-    this._plotId = props.plotId;
-    this._season = props.season;
-    this._cropType = props.cropType;
-    this._seedVariety = props.seedVariety;
-    this._customSeedVariety = props.customSeedVariety ?? false;
-    this._sowingDate = props.sowingDate ?? null;
-    this._status = props.status ?? CampaignStatus.IN_PROGRESS;
+    this.#plotId = props.plotId;
+    this.#season = props.season;
+    this.#cropType = props.cropType;
+    this.#seedVariety = props.seedVariety;
+    this.#customSeedVariety = props.customSeedVariety ?? false;
+    this.#sowingDate = props.sowingDate ?? null;
+    this.#status = props.status ?? CampaignStatus.IN_PROGRESS;
   }
 
   get plotId(): number {
-    return this._plotId;
+    return this.#plotId;
   }
 
   set plotId(value: number) {
-    this._plotId = value;
+    this.#plotId = value;
   }
 
   /** e.g. 2026-I */
   get season(): string {
-    return this._season;
+    return this.#season;
   }
 
   set season(value: string) {
-    this._season = value;
+    this.#season = value;
   }
 
   get cropType(): CropType {
-    return this._cropType;
+    return this.#cropType;
   }
 
   set cropType(value: CropType) {
-    this._cropType = value;
+    this.#cropType = value;
   }
 
   get seedVariety(): string {
-    return this._seedVariety;
+    return this.#seedVariety;
   }
 
   set seedVariety(value: string) {
-    this._seedVariety = value;
+    this.#seedVariety = value;
   }
 
   /** The producer typed a variety that is not in the list. */
   get customSeedVariety(): boolean {
-    return this._customSeedVariety;
+    return this.#customSeedVariety;
   }
 
   set customSeedVariety(value: boolean) {
-    this._customSeedVariety = value;
+    this.#customSeedVariety = value;
   }
 
   get sowingDate(): Date | null {
-    return this._sowingDate;
+    return this.#sowingDate;
   }
 
   set sowingDate(value: Date | null) {
-    this._sowingDate = value;
+    this.#sowingDate = value;
   }
 
   get status(): CampaignStatus {
-    return this._status;
+    return this.#status;
   }
 
   set status(value: CampaignStatus) {
-    this._status = value;
+    this.#status = value;
   }
 
   isActive(): boolean {
-    return this._status === CampaignStatus.IN_PROGRESS;
+    return this.#status === CampaignStatus.IN_PROGRESS;
   }
 }

@@ -6,22 +6,22 @@
  * and behavior.
  */
 export class BaseEntity {
-  protected _id: number | string;
+  #id: number | string;
 
   /**
    * Creates the entity with its identifier.
    * @param props - Identity of the entity.
    */
   constructor(props: { id: number | string }) {
-    this._id = props.id;
+    this.#id = props.id;
   }
 
   /** Identifier of the entity. */
   get id(): number | string {
-    return this._id;
+    return this.#id;
   }
 
   set id(value: number | string) {
-    this._id = value;
+    this.#id = value;
   }
 }

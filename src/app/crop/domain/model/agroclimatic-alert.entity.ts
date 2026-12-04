@@ -21,12 +21,12 @@ export interface AgroclimaticAlertProps {
  * Alerts can warn producers about frosts, heatwaves, or unexpected heavy rains.
  */
 export class AgroclimaticAlert extends BaseEntity {
-  private _title: string;
-  private _description: string;
-  private _severity: string;
-  private _region: string;
-  private _issuedAt: string;
-  private _source: string;
+  #title: string;
+  #description: string;
+  #severity: string;
+  #region: string;
+  #issuedAt: string;
+  #source: string;
 
   /**
    * Initializes a new instance of the {@link AgroclimaticAlert} class.
@@ -40,41 +40,41 @@ export class AgroclimaticAlert extends BaseEntity {
     requireText(props.region);
     requireChoice(props.severity ?? 'LOW', ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']);
     if (props.issuedAt !== undefined) requireDate(props.issuedAt);
-    this._title = props.title;
-    this._description = props.description;
-    this._severity = props.severity ?? 'LOW';
-    this._region = props.region;
-    this._issuedAt = props.issuedAt ?? new Date().toISOString();
-    this._source = props.source ?? 'SENAMHI';
+    this.#title = props.title;
+    this.#description = props.description;
+    this.#severity = props.severity ?? 'LOW';
+    this.#region = props.region;
+    this.#issuedAt = props.issuedAt ?? new Date().toISOString();
+    this.#source = props.source ?? 'SENAMHI';
   }
 
   /** Gets the headline or title of the alert. */
   get title(): string {
-    return this._title;
+    return this.#title;
   }
 
   /** Gets the detailed description and protective guidelines. */
   get description(): string {
-    return this._description;
+    return this.#description;
   }
 
   /** Gets the severity level (LOW, MEDIUM, HIGH, CRITICAL). */
   get severity(): string {
-    return this._severity;
+    return this.#severity;
   }
 
   /** Gets the affected geographic valley or region. */
   get region(): string {
-    return this._region;
+    return this.#region;
   }
 
   /** Gets the timestamp when the alert was published. */
   get issuedAt(): string {
-    return this._issuedAt;
+    return this.#issuedAt;
   }
 
   /** Gets the authority or data source that generated the alert. */
   get source(): string {
-    return this._source;
+    return this.#source;
   }
 }

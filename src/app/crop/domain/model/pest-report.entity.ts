@@ -20,14 +20,14 @@ export interface PestReportProps {
  * Domain entity representing an incidence of pest or phytosanitary disease reported in a plot.
  */
 export class PestReport extends BaseEntity {
-  private _plotId: number;
-  private _plotName: string;
-  private _reporterId: number;
-  private _description: string;
-  private _severity: string;
-  private _status: string;
-  private _photo: string;
-  private _clientSyncId: string;
+  #plotId: number;
+  #plotName: string;
+  #reporterId: number;
+  #description: string;
+  #severity: string;
+  #status: string;
+  #photo: string;
+  #clientSyncId: string;
 
   /**
    * Initializes a new instance of the {@link PestReport} class.
@@ -43,61 +43,61 @@ export class PestReport extends BaseEntity {
     requireChoice(props.status ?? 'PENDING', ['PENDING', 'INSPECTED', 'RESOLVED']);
     if (props.photo && !/^https?:\/\/\S+$/.test(props.photo))
       throw new Error('crop.errors.invalid-data');
-    this._plotId = props.plotId;
-    this._plotName = props.plotName ?? '';
-    this._reporterId = props.reporterId;
-    this._description = props.description;
-    this._severity = props.severity ?? 'MEDIUM';
-    this._status = props.status ?? 'PENDING';
-    this._photo = props.photo ?? '';
-    this._clientSyncId = props.clientSyncId ?? '';
+    this.#plotId = props.plotId;
+    this.#plotName = props.plotName ?? '';
+    this.#reporterId = props.reporterId;
+    this.#description = props.description;
+    this.#severity = props.severity ?? 'MEDIUM';
+    this.#status = props.status ?? 'PENDING';
+    this.#photo = props.photo ?? '';
+    this.#clientSyncId = props.clientSyncId ?? '';
   }
 
   /** Gets the plot identifier where the pest was detected. */
   get plotId(): number {
-    return this._plotId;
+    return this.#plotId;
   }
 
   /** Gets the descriptive name of the plot. */
   get plotName(): string {
-    return this._plotName;
+    return this.#plotName;
   }
 
   /** Gets the user ID of the producer or technician who filed the report. */
   get reporterId(): number {
-    return this._reporterId;
+    return this.#reporterId;
   }
 
   /** Gets the descriptive observations of symptoms. */
   get description(): string {
-    return this._description;
+    return this.#description;
   }
 
   /** Gets the severity degree (LOW, MEDIUM, HIGH, SEVERE). */
   get severity(): string {
-    return this._severity;
+    return this.#severity;
   }
 
   /** Gets the workflow status (PENDING, INSPECTED, RESOLVED). */
   get status(): string {
-    return this._status;
+    return this.#status;
   }
 
   /** Gets the URL or base64 evidence picture. */
   get photo(): string {
-    return this._photo;
+    return this.#photo;
   }
 
   /** Gets the client-side UUID used for offline synchronization. */
   get clientSyncId(): string {
-    return this._clientSyncId;
+    return this.#clientSyncId;
   }
   markInspected(): void {
-    if (this._status !== 'PENDING') throw new Error('crop.errors.invalid-transition');
-    this._status = 'INSPECTED';
+    if (this.#status !== 'PENDING') throw new Error('crop.errors.invalid-transition');
+    this.#status = 'INSPECTED';
   }
   resolve(): void {
-    if (this._status !== 'INSPECTED') throw new Error('crop.errors.invalid-transition');
-    this._status = 'RESOLVED';
+    if (this.#status !== 'INSPECTED') throw new Error('crop.errors.invalid-transition');
+    this.#status = 'RESOLVED';
   }
 }

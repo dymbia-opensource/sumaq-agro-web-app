@@ -20,9 +20,9 @@ export class CooperativeMember extends BaseEntity {
   readonly phone: string;
   readonly community: string;
   readonly plots: MemberPlot[];
-  private readonly _cooperativeId: number;
-  private readonly _fullName: string;
-  private readonly _active: boolean;
+  readonly #cooperativeId: number;
+  readonly #fullName: string;
+  readonly #active: boolean;
 
   constructor(props: {
     id: number;
@@ -36,9 +36,9 @@ export class CooperativeMember extends BaseEntity {
     plots?: MemberPlot[];
   }) {
     super({ id: props.id });
-    this._cooperativeId = props.cooperativeId;
-    this._fullName = props.fullName;
-    this._active = props.active;
+    this.#cooperativeId = props.cooperativeId;
+    this.#fullName = props.fullName;
+    this.#active = props.active;
     this.userId = props.userId ?? null;
     this.dni = props.dni ?? '';
     this.phone = props.phone ?? '';
@@ -47,16 +47,16 @@ export class CooperativeMember extends BaseEntity {
   }
 
   get cooperativeId(): number {
-    return this._cooperativeId;
+    return this.#cooperativeId;
   }
   get fullName(): string {
-    return this._fullName;
+    return this.#fullName;
   }
   /** Display name used by member selectors in other contexts. */
   get name(): string {
-    return this._fullName;
+    return this.#fullName;
   }
   get active(): boolean {
-    return this._active;
+    return this.#active;
   }
 }
