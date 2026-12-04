@@ -12,6 +12,9 @@ interface SatelliteObservationProps {
   surfaceTempKelvin: number | null;
 }
 
+/**
+ * Represents a satellite observation in the crop health domain model.
+ */
 export class SatelliteObservation extends BaseEntity {
   readonly plotId: number;
   readonly date: string;

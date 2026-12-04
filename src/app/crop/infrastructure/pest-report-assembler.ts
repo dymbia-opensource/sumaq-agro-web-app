@@ -1,12 +1,20 @@
-﻿import { BaseAssembler } from '../../shared/infrastructure/base-assembler';
+import { BaseAssembler } from '../../shared/infrastructure/base-assembler';
 import { PestReport } from '../domain/model/pest-report.entity';
 import { PestReportResource, PestReportsResponse } from './pest-report-response';
 
+/**
+ * Maps pest report resources from the API to domain entities.
+ */
 export class PestReportAssembler implements BaseAssembler<
   PestReport,
   PestReportResource,
   PestReportsResponse
 > {
+  /**
+   * Converts a resource to a domain entity.
+   * @param resource - The resource to convert.
+   * @returns The converted entity.
+   */
   toEntityFromResource(resource: PestReportResource, plotName = resource.plotName): PestReport {
     return new PestReport({
       id: resource.id,
@@ -20,6 +28,11 @@ export class PestReportAssembler implements BaseAssembler<
       clientSyncId: resource.clientSyncId,
     });
   }
+  /**
+   * Converts a domain entity to a resource.
+   * @param entity - The entity to convert.
+   * @returns The converted resource.
+   */
   toResourceFromEntity(entity: PestReport): PestReportResource {
     return {
       id: entity.id as number,
@@ -33,6 +46,11 @@ export class PestReportAssembler implements BaseAssembler<
       clientSyncId: entity.clientSyncId,
     };
   }
+  /**
+   * Converts a response envelope into a collection of domain entities.
+   * @param response - Response payload returned by the API.
+   * @returns Array of mapped domain entities.
+   */
   toEntitiesFromResponse(response: PestReportsResponse): PestReport[] {
     return response.reports.map((r) => this.toEntityFromResource(r));
   }
