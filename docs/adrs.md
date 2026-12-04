@@ -33,7 +33,7 @@ Structure the frontend codebase according to Domain-Driven Design (DDD) tactical
 Accepted
 
 ### Context
-State management in modern Angular applications requires fine-grained reactivity, optimal change detection, predictable state mutations, and minimal boilerplate. The application is zoneless (no `zone.js` dependency), so the UI must react to signal changes.
+State management in modern Angular applications requires fine-grained reactivity, optimal change detection, predictable state mutations, and minimal boilerplate. The UI reacts to signal changes; `zone.js` also runs change detection after browser events (ADR 012).
 
 ### Decision
 Use lightweight, domain-scoped application stores (`IamStore`, `ProfilesStore`, `SubscriptionsStore`, `FarmingStore`, `CropStore`, `CertificationStore`, and `LayoutStore` in `shared`) powered by Angular Signals (`signal`, `WritableSignal`, `computed`, and `inject()`):
@@ -42,7 +42,7 @@ Use lightweight, domain-scoped application stores (`IamStore`, `ProfilesStore`, 
 - Asynchronous API interactions update signal state reactively, including loading and error states typed as string unions (e.g., `IamError`).
 
 ### Consequences
-- **Positive**: Integrates natively with Angular's zoneless signal reactivity; removes external state library dependencies.
+- **Positive**: Integrates natively with Angular signal reactivity; removes external state library dependencies.
 - **Negative**: Developers must follow conventions for managing immutable state updates inside store methods.
 
 ---
@@ -226,22 +226,22 @@ Producers draw plot boundaries and see NDVI/NDWI imagery on a map, dashboards sh
 
 ---
 
-## ADR 012: Zoneless Change Detection Instead of zone.js
+## ADR 012: zone.js Change Detection as in the Reference Application
 
 ### Status
-Accepted
+Accepted (supersedes the zoneless decision of version 2.2.0)
 
 ### Context
-The reference application of the course (`learning-center`) loads `zone.js` and uses `provideZoneChangeDetection`, so Angular checks the whole component tree after every asynchronous browser task. SumaqAgro keeps all UI state in signals (see ADR 002) and also renders Leaflet maps and Chart.js charts (see ADR 011). These libraries emit high-frequency events (`mousemove`, `tileload`, animation frames) that, with `zone.js`, would trigger a full change detection pass over the 77 components of the application for each event.
+The reference application of the course (`learning-center`) loads `zone.js` and registers `provideZoneChangeDetection({ eventCoalescing: true })`. Version 2.2.0 of SumaqAgro was zoneless. The team aligns the change detection with the reference application.
 
 ### Decision
-- Keep the application zoneless, which is the default change detection mode of Angular since version 21: `zone.js` is not installed and `provideZoneChangeDetection` is not registered.
-- Update the view only through signals, `computed`, `effect`, `afterRenderEffect` and template events.
-- Karma runs the unit tests without `zone.js/testing`.
+- Install `zone.js` and load it as a polyfill of the build (`zone.js`) and of the unit tests (`zone.js`, `zone.js/testing`).
+- Register `provideZoneChangeDetection({ eventCoalescing: true })` in `app.config.ts`.
+- Keep the UI state in signals (ADR 002); they work the same with `zone.js`.
 
 ### Consequences
-- **Positive**: Change detection only runs when a signal changes, so dragging or zooming a map and animating a chart do not re-check the whole application; the initial bundle does not include `zone.js`.
-- **Negative**: This is a deliberate difference from the reference application. State changed outside a signal (for example, a plain field updated in a Leaflet callback) does not refresh the view, so new code must keep using signals.
+- **Positive**: Same change detection as the reference application.
+- **Negative**: Leaflet and Chart.js emit frequent events (`mousemove`, `tileload`, animation frames) that now trigger change detection; event coalescing groups them, and the bundle includes `zone.js`.
 
 ---
 
