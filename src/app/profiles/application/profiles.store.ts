@@ -25,7 +25,6 @@ import { IamStore, SessionParticipant } from '../../iam/application/iam.store';
 import { UpdateCooperativeCommand } from '../domain/model/update-cooperative.command';
 import { AgronomistInvitation } from '../domain/model/agronomist-invitation.entity';
 import { CooperativeMember } from '../domain/model/cooperative-member.entity';
-import { CooperativeMemberDetails } from '../infrastructure/cooperative-member-response';
 import { MemberCandidate } from '../domain/model/member-candidate';
 import { Cooperative } from '../domain/model/cooperative.entity';
 import { FarmerProfile } from '../domain/model/farmer-profile.entity';
@@ -33,7 +32,7 @@ import { TechnicalAdvisor } from '../domain/model/technical-advisor.entity';
 import { AdvisorSummary } from '../domain/model/advisor-summary';
 import { PlotAdvisorAssignment } from '../domain/model/plot-advisor-assignment';
 import { PlotResponsibility } from '../domain/model/plot-responsibility';
-import { ProfilesApi } from '../infrastructure/profiles-api';
+import { CooperativeMemberDetails, ProfilesApi } from '../infrastructure/profiles-api';
 
 /** One agronomist of the technical team, or an invitation still waiting for him. */
 export interface TechnicalTeamMember {
