@@ -2,8 +2,8 @@ import { computed, DestroyRef, effect, inject, Injectable, signal, untracked } f
 import { Observable, Subscription, throwError } from 'rxjs';
 import { CropStore } from './crop.store';
 import { CropApi } from '../infrastructure/crop-api';
-import { SatelliteImagery } from '../domain/model/entities/satellite-imagery.entity';
-import { SatelliteIndex } from '../domain/model/valueobjects/satellite-index';
+import { SatelliteImagery } from '../domain/model/satellite-imagery.entity';
+import { SatelliteIndex } from '../domain/model/satellite-index';
 
 /** Keeps the raster viewer scoped to the current participant, plot and saved capture. */
 @Injectable()

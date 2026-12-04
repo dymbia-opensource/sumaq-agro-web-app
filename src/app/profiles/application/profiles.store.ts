@@ -1,4 +1,4 @@
-import { UpdateFarmerAccountCommand } from '../domain/model/commands/update-farmer-account.command';
+import { UpdateFarmerAccountCommand } from '../domain/model/update-farmer-account.command';
 import {
   computed,
   DestroyRef,
@@ -22,17 +22,17 @@ import {
 } from 'rxjs';
 import { FarmingStore } from '../../farming/application/farming.store';
 import { IamStore, SessionParticipant } from '../../iam/application/iam.store';
-import { UpdateCooperativeCommand } from '../domain/model/commands/update-cooperative.command';
-import { AgronomistInvitation } from '../domain/model/entities/agronomist-invitation.entity';
-import { CooperativeMember } from '../domain/model/entities/cooperative-member.entity';
-import { CooperativeMemberDetails } from '../infrastructure/responses/cooperative-member.response';
-import { MemberCandidate } from '../domain/model/entities/member-candidate';
-import { Cooperative } from '../domain/model/entities/cooperative.entity';
-import { FarmerProfile } from '../domain/model/entities/farmer-profile.entity';
-import { TechnicalAdvisor } from '../domain/model/entities/technical-advisor.entity';
-import { AdvisorSummary } from '../domain/model/entities/advisor-summary';
-import { PlotAdvisorAssignment } from '../domain/model/entities/plot-advisor-assignment';
-import { PlotResponsibility } from '../domain/model/entities/plot-responsibility';
+import { UpdateCooperativeCommand } from '../domain/model/update-cooperative.command';
+import { AgronomistInvitation } from '../domain/model/agronomist-invitation.entity';
+import { CooperativeMember } from '../domain/model/cooperative-member.entity';
+import { CooperativeMemberDetails } from '../infrastructure/cooperative-member-response';
+import { MemberCandidate } from '../domain/model/member-candidate';
+import { Cooperative } from '../domain/model/cooperative.entity';
+import { FarmerProfile } from '../domain/model/farmer-profile.entity';
+import { TechnicalAdvisor } from '../domain/model/technical-advisor.entity';
+import { AdvisorSummary } from '../domain/model/advisor-summary';
+import { PlotAdvisorAssignment } from '../domain/model/plot-advisor-assignment';
+import { PlotResponsibility } from '../domain/model/plot-responsibility';
 import { ProfilesApi } from '../infrastructure/profiles-api';
 
 /** One agronomist of the technical team, or an invitation still waiting for him. */

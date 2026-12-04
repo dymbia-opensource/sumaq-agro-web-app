@@ -6,8 +6,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CropCampaign } from '../../../domain/model/entities/crop-campaign.entity';
-import { FieldPlot, GeoCoordinate } from '../../../domain/model/entities/field-plot.entity';
+import { CropCampaign } from '../../../domain/model/crop-campaign.entity';
+import { FieldPlot, GeoCoordinate } from '../../../domain/model/field-plot.entity';
 
 /** Status of the polygon being marked. */
 export type PolygonStatus = 'OPEN' | 'CLOSED' | 'CROSSED';

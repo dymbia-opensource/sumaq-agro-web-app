@@ -11,7 +11,7 @@ import { environment } from '../../../../../environments/environment';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { SubscriptionsStore } from '../../../application/subscriptions.store';
-import { PaymentStatus } from '../../../domain/model/entities/payment-status';
+import { PaymentStatus } from '../../../domain/model/payment-status';
 
 /**
  * Checkout summary of the selected plan. The producer pays on Mercado Pago

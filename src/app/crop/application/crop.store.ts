@@ -15,22 +15,22 @@ import {
 import { IamStore } from '../../iam/application/iam.store';
 import { SessionParticipant } from '../../iam/application/iam.store';
 import { FarmingStore } from '../../farming/application/farming.store';
-import { PlotSummary } from '../../farming/domain/model/entities/plot-summary';
+import { PlotSummary } from '../../farming/domain/model/plot-summary';
 import { ProfilesStore } from '../../profiles/application/profiles.store';
-import { AdvisorSummary } from '../../profiles/domain/model/entities/advisor-summary';
+import { AdvisorSummary } from '../../profiles/domain/model/advisor-summary';
 import { CropApi } from '../infrastructure/crop-api';
-import { RequestSatelliteObservationImportCommand } from '../domain/model/commands/request-satellite-observation-import.command';
-import { RecordPestReportCommand } from '../domain/model/commands/record-pest-report.command';
-import { ScheduleFieldInspectionCommand } from '../domain/model/commands/schedule-field-inspection.command';
-import { IssueTechnicalPrescriptionCommand } from '../domain/model/commands/issue-technical-prescription.command';
-import { AgroclimaticAlert } from '../domain/model/entities/agroclimatic-alert.entity';
-import { ClimateForecast } from '../domain/model/entities/climate-forecast.entity';
-import { PestReport } from '../domain/model/entities/pest-report.entity';
-import { FieldInspection } from '../domain/model/entities/field-inspection.entity';
-import { SatelliteObservation } from '../domain/model/entities/satellite-observation.entity';
-import { TechnicalPrescription } from '../domain/model/entities/technical-prescription.entity';
+import { RequestSatelliteObservationImportCommand } from '../domain/model/request-satellite-observation-import.command';
+import { RecordPestReportCommand } from '../domain/model/record-pest-report.command';
+import { ScheduleFieldInspectionCommand } from '../domain/model/schedule-field-inspection.command';
+import { IssueTechnicalPrescriptionCommand } from '../domain/model/issue-technical-prescription.command';
+import { AgroclimaticAlert } from '../domain/model/agroclimatic-alert.entity';
+import { ClimateForecast } from '../domain/model/climate-forecast.entity';
+import { PestReport } from '../domain/model/pest-report.entity';
+import { FieldInspection } from '../domain/model/field-inspection.entity';
+import { SatelliteObservation } from '../domain/model/satellite-observation.entity';
+import { TechnicalPrescription } from '../domain/model/technical-prescription.entity';
 import { todayInLima } from '../../shared/infrastructure/api-date';
-import { RegionalBulletin } from '../domain/model/entities/regional-bulletin';
+import { RegionalBulletin } from '../domain/model/regional-bulletin';
 import { requireDate, requireText } from '../domain/model/validation';
 
 /** Coordinates scoped data and participant permissions. Production authorization belongs to the API. */

@@ -17,7 +17,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
 import * as L from 'leaflet';
-import { GeoCoordinate } from '../../../domain/model/entities/field-plot.entity';
+import { GeoCoordinate } from '../../../domain/model/field-plot.entity';
 import { PolygonStatus } from '../boundary-summary-panel/boundary-summary-panel';
 
 /** Minimum number of vertices of a polygon. */

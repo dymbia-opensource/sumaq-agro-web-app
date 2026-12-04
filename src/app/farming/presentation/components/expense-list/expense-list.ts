@@ -4,7 +4,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ExpenseEntry } from '../../../domain/model/entities/expense-entry.entity';
+import { ExpenseEntry } from '../../../domain/model/expense-entry.entity';
 import { EXPENSE_CATEGORY_ICONS } from '../ledger-summary-cards/ledger-summary-cards';
 
 /** Table with the expenses of the campaign, the most recent first (US-36). */

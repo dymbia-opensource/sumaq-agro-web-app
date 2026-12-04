@@ -11,7 +11,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { TranslatePipe } from '@ngx-translate/core';
 import { startWith } from 'rxjs';
 import { toApiDate } from '../../../../shared/infrastructure/api-date';
-import { CropCampaign, CropType } from '../../../domain/model/entities/crop-campaign.entity';
+import { CropCampaign, CropType } from '../../../domain/model/crop-campaign.entity';
 
 /** Seed varieties suggested for each crop (US-34). */
 export const SEED_VARIETIES: Record<CropType, readonly string[]> = {

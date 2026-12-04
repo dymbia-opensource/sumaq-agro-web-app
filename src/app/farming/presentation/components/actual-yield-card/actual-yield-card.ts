@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CampaignLedger } from '../../../domain/model/entities/campaign-ledger.entity';
+import { CampaignLedger } from '../../../domain/model/campaign-ledger.entity';
 
 /**
  * Form of the yield actually harvested (`RecordActualYield`).

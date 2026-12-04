@@ -7,7 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSliderModule } from '@angular/material/slider';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Money } from '../../../../shared/domain/model/money';
-import { CampaignLedger } from '../../../domain/model/entities/campaign-ledger.entity';
+import { CampaignLedger } from '../../../domain/model/campaign-ledger.entity';
 
 /**
  * `BreakevenReport` read model: breakeven price with the expected and the

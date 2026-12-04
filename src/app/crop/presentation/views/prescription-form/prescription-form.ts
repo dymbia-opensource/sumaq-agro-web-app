@@ -28,7 +28,7 @@ import {
   PageHeader,
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { CropStore } from '../../../application/crop.store';
-import { IssueTechnicalPrescriptionCommand } from '../../../domain/model/commands/issue-technical-prescription.command';
+import { IssueTechnicalPrescriptionCommand } from '../../../domain/model/issue-technical-prescription.command';
 
 @Component({
   selector: 'app-prescription-form',

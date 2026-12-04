@@ -3,15 +3,15 @@ import { inject, Injectable } from '@angular/core';
 import { BaseApi } from '../../shared/infrastructure/base-api';
 import { ExportedFile } from '../../shared/infrastructure/file-downloader';
 import { buildTextPdf } from '../../shared/infrastructure/text-pdf';
-import { ConfirmPaymentCommand } from '../domain/model/commands/confirm-payment.command';
-import { StartPaymentCheckoutCommand } from '../domain/model/commands/start-payment-checkout.command';
-import { BillingCycle } from '../domain/model/entities/billing-cycle';
-import { Payment } from '../domain/model/entities/payment.entity';
-import { PaymentStatus } from '../domain/model/entities/payment-status';
-import { PlanCode } from '../domain/model/entities/plan-code';
-import { PaymentsApiEndpoint } from './endpoints/payments.endpoint';
-import { PlansApiEndpoint } from './endpoints/plans.endpoint';
-import { SubscriptionsApiEndpoint } from './endpoints/subscriptions.endpoint';
+import { ConfirmPaymentCommand } from '../domain/model/confirm-payment.command';
+import { StartPaymentCheckoutCommand } from '../domain/model/start-payment-checkout.command';
+import { BillingCycle } from '../domain/model/billing-cycle';
+import { Payment } from '../domain/model/payment.entity';
+import { PaymentStatus } from '../domain/model/payment-status';
+import { PlanCode } from '../domain/model/plan-code';
+import { PaymentsApiEndpoint } from './payments-api-endpoint';
+import { PlansApiEndpoint } from './plans-api-endpoint';
+import { SubscriptionsApiEndpoint } from './subscriptions-api-endpoint';
 
 @Injectable({ providedIn: 'root' })
 export class SubscriptionsApi extends BaseApi {

@@ -10,7 +10,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { ProfilesStore } from '../../../application/profiles.store';
-import { UpdateCooperativeCommand } from '../../../domain/model/commands/update-cooperative.command';
+import { UpdateCooperativeCommand } from '../../../domain/model/update-cooperative.command';
 
 export type SettingsTab = 'cooperative' | 'technical-team';
 

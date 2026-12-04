@@ -9,7 +9,7 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { FarmingStore } from '../../../application/farming.store';
-import { FieldPlot } from '../../../domain/model/entities/field-plot.entity';
+import { FieldPlot } from '../../../domain/model/field-plot.entity';
 import { PlotCard } from '../../components/plot-card/plot-card';
 import { PlotSlotCard } from '../../components/plot-slot-card/plot-slot-card';
 
