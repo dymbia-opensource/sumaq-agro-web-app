@@ -1,3 +1,4 @@
+import { BaseApi } from '../../shared/infrastructure/base-api';
 import { SatelliteIndex } from '../domain/model/satellite-index';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
@@ -16,7 +17,7 @@ import { SatelliteObservationsApiEndpoint } from './satellite-observation-api-en
 import { TechnicalPrescriptionsApiEndpoint } from './technical-prescription-api-endpoint';
 
 @Injectable({ providedIn: 'root' })
-export class CropApi {
+export class CropApi extends BaseApi {
   private readonly http = inject(HttpClient);
   private readonly alerts = new AgroclimaticAlertsApiEndpoint(this.http);
   private readonly forecasts = new ClimateForecastsApiEndpoint(this.http);

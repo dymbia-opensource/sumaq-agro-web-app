@@ -1,8 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { catchError, map, Observable } from 'rxjs';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { catchError, map, Observable, throwError } from 'rxjs';
 import { BaseEntity } from '../domain/model/base-entity';
 import { BaseAssembler } from './base-assembler';
-import { BaseApi } from './base-api';
 import { BaseResource, BaseResponse } from './base-response';
 
 /**
@@ -22,14 +21,12 @@ export abstract class BaseApiEndpoint<
   TResource extends BaseResource,
   TResponse extends BaseResponse,
   TAssembler extends BaseAssembler<TEntity, TResource, TResponse>,
-> extends BaseApi {
+> {
   protected constructor(
     protected http: HttpClient,
     protected endpointUrl: string,
     protected assembler: TAssembler,
-  ) {
-    super();
-  }
+  ) {}
 
   /** Loads all records and maps them to domain entities. */
   getAll(): Observable<TEntity[]> {
@@ -98,5 +95,24 @@ export abstract class BaseApiEndpoint<
       return response.map((resource) => this.assembler.toEntityFromResource(resource));
     }
     return this.assembler.toEntitiesFromResponse(response as TResponse);
+  }
+
+  /**
+   * Builds a reusable HTTP error handler for endpoint operations.
+   * @param operation - Name of the operation to include in the error context.
+   * @returns Function that maps an HTTP error into a failed observable.
+   */
+  protected handleError(operation: string) {
+    return (error: HttpErrorResponse): Observable<never> => {
+      let errorMessage = operation;
+      if (error.status === 404) {
+        errorMessage = `${operation}: Resource not found`;
+      } else if (error.error instanceof ErrorEvent) {
+        errorMessage = `${operation}: ${error.error.message}`;
+      } else {
+        errorMessage = `${operation}: ${error.statusText || 'Unexpected error'}`;
+      }
+      return throwError(() => new Error(errorMessage));
+    };
   }
 }
