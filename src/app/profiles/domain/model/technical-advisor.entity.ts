@@ -2,12 +2,12 @@ import { BaseEntity } from '../../../shared/domain/model/base-entity';
 
 /** Domain entity representing a technical advisor (agronomist) assigned to a cooperative. */
 export class TechnicalAdvisor extends BaseEntity {
-  private readonly _cooperativeId: number;
+  readonly #cooperativeId: number;
   readonly userId?: number;
-  private _name: string;
-  private _cipCode: string;
-  private _phone: string;
-  private _assignedPlotsCount: number;
+  #name: string;
+  #cipCode: string;
+  #phone: string;
+  #assignedPlotsCount: number;
 
   constructor(props: {
     id?: number | string;
@@ -19,31 +19,31 @@ export class TechnicalAdvisor extends BaseEntity {
     assignedPlotsCount: number;
   }) {
     super({ id: props.id ?? 0 });
-    this._cooperativeId = props.cooperativeId;
+    this.#cooperativeId = props.cooperativeId;
     this.userId = props.userId;
-    this._name = props.name;
-    this._cipCode = props.cipCode;
-    this._phone = props.phone;
-    this._assignedPlotsCount = props.assignedPlotsCount;
+    this.#name = props.name;
+    this.#cipCode = props.cipCode;
+    this.#phone = props.phone;
+    this.#assignedPlotsCount = props.assignedPlotsCount;
   }
 
   get cooperativeId(): number {
-    return this._cooperativeId;
+    return this.#cooperativeId;
   }
 
   get name(): string {
-    return this._name;
+    return this.#name;
   }
 
   get cipCode(): string {
-    return this._cipCode;
+    return this.#cipCode;
   }
 
   get phone(): string {
-    return this._phone;
+    return this.#phone;
   }
 
   get assignedPlotsCount(): number {
-    return this._assignedPlotsCount;
+    return this.#assignedPlotsCount;
   }
 }

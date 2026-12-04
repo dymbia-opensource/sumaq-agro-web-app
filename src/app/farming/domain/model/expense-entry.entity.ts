@@ -9,14 +9,14 @@ export enum ExpenseCategory {
 
 /** One expense of the ledger. */
 export class ExpenseEntry extends BaseEntity {
-  private _ledgerId: number;
-  private _category: ExpenseCategory;
-  private _description: string;
-  private _quantity: number;
-  private _unitPrice: Money;
-  private _expenseDate: Date;
-  private _notes: string;
-  private _clientSyncId: string;
+  #ledgerId: number;
+  #category: ExpenseCategory;
+  #description: string;
+  #quantity: number;
+  #unitPrice: Money;
+  #expenseDate: Date;
+  #notes: string;
+  #clientSyncId: string;
 
   constructor(props: {
     id: number;
@@ -30,83 +30,83 @@ export class ExpenseEntry extends BaseEntity {
     clientSyncId?: string;
   }) {
     super({ id: props.id });
-    this._ledgerId = props.ledgerId;
-    this._category = props.category;
-    this._description = props.description;
-    this._quantity = props.quantity;
-    this._unitPrice = props.unitPrice;
-    this._expenseDate = props.expenseDate;
-    this._notes = props.notes ?? '';
-    this._clientSyncId = props.clientSyncId ?? '';
+    this.#ledgerId = props.ledgerId;
+    this.#category = props.category;
+    this.#description = props.description;
+    this.#quantity = props.quantity;
+    this.#unitPrice = props.unitPrice;
+    this.#expenseDate = props.expenseDate;
+    this.#notes = props.notes ?? '';
+    this.#clientSyncId = props.clientSyncId ?? '';
   }
 
   get ledgerId(): number {
-    return this._ledgerId;
+    return this.#ledgerId;
   }
 
   set ledgerId(value: number) {
-    this._ledgerId = value;
+    this.#ledgerId = value;
   }
 
   get category(): ExpenseCategory {
-    return this._category;
+    return this.#category;
   }
 
   set category(value: ExpenseCategory) {
-    this._category = value;
+    this.#category = value;
   }
 
   get description(): string {
-    return this._description;
+    return this.#description;
   }
 
   set description(value: string) {
-    this._description = value;
+    this.#description = value;
   }
 
   get quantity(): number {
-    return this._quantity;
+    return this.#quantity;
   }
 
   set quantity(value: number) {
-    this._quantity = value;
+    this.#quantity = value;
   }
 
   get unitPrice(): Money {
-    return this._unitPrice;
+    return this.#unitPrice;
   }
 
   set unitPrice(value: Money) {
-    this._unitPrice = value;
+    this.#unitPrice = value;
   }
 
   get expenseDate(): Date {
-    return this._expenseDate;
+    return this.#expenseDate;
   }
 
   set expenseDate(value: Date) {
-    this._expenseDate = value;
+    this.#expenseDate = value;
   }
 
   get notes(): string {
-    return this._notes;
+    return this.#notes;
   }
 
   set notes(value: string) {
-    this._notes = value;
+    this.#notes = value;
   }
 
   /** Id created on the device when the expense is saved offline. */
   get clientSyncId(): string {
-    return this._clientSyncId;
+    return this.#clientSyncId;
   }
 
   set clientSyncId(value: string) {
-    this._clientSyncId = value;
+    this.#clientSyncId = value;
   }
 
   /** quantity * unit price */
   total(): Money {
-    return this._unitPrice.multiply(this._quantity);
+    return this.#unitPrice.multiply(this.#quantity);
   }
 }
