@@ -1,3 +1,4 @@
+import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
 import {
   Component,
   computed,
@@ -51,7 +52,7 @@ function matchingPasswords(control: AbstractControl): ValidationErrors | null {
   templateUrl: './reset-password-form.html',
   styleUrl: './reset-password-form.css',
 })
-export class ResetPasswordForm {
+export class ResetPasswordForm extends BaseForm {
   protected readonly store = inject(IamStore);
   protected readonly hidePassword = signal(true);
   protected readonly hideConfirmation = signal(true);
@@ -80,6 +81,7 @@ export class ResetPasswordForm {
   private readonly formDirective = viewChild(FormGroupDirective);
 
   constructor() {
+    super();
     inject(DestroyRef).onDestroy(() => {
       this.store.clearPasswordRecovery();
     });
