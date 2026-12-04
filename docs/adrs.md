@@ -222,7 +222,7 @@ Producers draw plot boundaries and see NDVI/NDWI imagery on a map, dashboards sh
 
 ### Consequences
 - **Positive**: Open-source, lightweight libraries without paid map or chart services.
-- **Negative**: Leaflet and Chart.js are imperative libraries that must be wrapped carefully in components.
+- **Negative**: Leaflet, Chart.js and `ng2-charts` are dependencies outside the reference application; they are kept because maps and charts are core features of the product. Leaflet and Chart.js are imperative libraries that must be wrapped carefully in components.
 
 ---
 
@@ -261,3 +261,39 @@ The course asks teams to adopt standard coding conventions (Angular coding style
 ### Consequences
 - **Positive**: Every member is checked by the same rules; accessibility problems in templates fail the lint; tests follow the conventions taught in the course.
 - **Negative**: Prettier is an extra dependency that the reference application does not use; formatting the whole code base at once must be coordinated with the team to avoid merge conflicts.
+
+---
+
+## ADR 014: Component Inputs, Outputs and Effects
+
+### Status
+Accepted
+
+### Context
+The reference application has no child components that receive data, so it does not show `input()`, `output()` or `effect()`. SumaqAgro splits its views into presentational components (`presentation/components`) that receive data from the view that hosts them.
+
+### Decision
+- Presentational components receive data with `input()` and notify the view with `output()`; they never inject a store.
+- Views read the state of the stores through signals and `computed`; `effect()` is only used to start a load when a signal the view depends on changes (for example, the selected plot).
+
+### Consequences
+- **Positive**: Uses the standard Angular API for component communication; components stay reusable and testable.
+- **Negative**: These APIs are not shown in the reference application.
+
+---
+
+## ADR 015: HTTP Status Available to the Stores of IAM and Certification
+
+### Status
+Accepted
+
+### Context
+Endpoints that are not CRUD extend `ErrorHandlingEnabledBaseType`, as `SignInApiEndpoint` does in the reference application, and translate HTTP errors with `handleError`. The IAM and Certification stores choose the message shown to the user from the HTTP status (wrong credentials 401, email in use 409, batch of another cooperative 403, certificate not found 404).
+
+### Decision
+- Every endpoint extends `BaseApiEndpoint` (CRUD) or `ErrorHandlingEnabledBaseType` (other operations).
+- `SignInApiEndpoint`, `SignUpApiEndpoint`, `PasswordRecoveryApiEndpoint`, `HarvestBatchesApiEndpoint`, `QualityCertificatesApiEndpoint` and `PublicTraceabilityApiEndpoint` do not apply `handleError`, so the store receives the original `HttpErrorResponse`. The other endpoints apply it.
+
+### Consequences
+- **Positive**: Users keep precise error messages.
+- **Negative**: Six endpoints differ from the reference application, which always applies `handleError`.
