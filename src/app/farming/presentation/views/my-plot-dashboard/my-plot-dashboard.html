@@ -50,6 +50,18 @@
     </mat-card-actions>
   </app-message-card>
 } @else {
+  @if (!loading() && !campaign()) {
+    <app-message-card
+      icon="event_note"
+      [message]="'farming.campaigns.no-campaign-help' | translate"
+    >
+      <mat-card-actions align="end">
+        <a mat-flat-button routerLink="/campaigns/new" [queryParams]="{ plotId: plot()?.id }">
+          {{ 'farming.campaigns.new' | translate }}
+        </a>
+      </mat-card-actions>
+    </app-message-card>
+  }
   <app-campaign-kpi-cards
     [attr.aria-label]="'farming.dashboard.summary' | translate"
     role="region"

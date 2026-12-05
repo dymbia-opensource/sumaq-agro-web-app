@@ -9,18 +9,14 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { FarmingStore } from '../../../application/farming.store';
-import { RecordSowingDateCommand } from '../../../domain/model/record-sowing-date.command';
 import { RegisterFieldPlotCommand } from '../../../domain/model/register-field-plot.command';
-import { SelectCropTypeCommand } from '../../../domain/model/select-crop-type.command';
-import { SpecifySeedVarietyCommand } from '../../../domain/model/specify-seed-variety.command';
-import { StartCropCampaignCommand } from '../../../domain/model/start-crop-campaign.command';
 import {
   PlotRegistrationData,
   PlotRegistrationForm,
 } from '../../components/plot-registration-form/plot-registration-form';
 import { RegistrationSteps } from '../../components/registration-steps/registration-steps';
 
-/** Step 1 of 2: registers the plot and its first campaign, then opens the map (US-28, US-32 to US-34, US-40). */
+/** Step 1 of 2: registers the plot, then opens the map (US-28). */
 @Component({
   selector: 'app-plot-registration',
   imports: [
@@ -45,7 +41,6 @@ export class PlotRegistration {
   readonly canRegisterPlot = this.farmingStore.canRegisterPlot;
   readonly plotQuotaReady = this.farmingStore.plotQuotaReady;
   readonly plotQuotaReached = this.farmingStore.plotQuotaReached;
-  readonly registrationIncomplete = this.farmingStore.registrationIncomplete;
   readonly plotQuota = this.farmingStore.plotQuota;
 
   // UI state
@@ -54,7 +49,7 @@ export class PlotRegistration {
 
   protected readonly breadcrumbs: Breadcrumb[] = [
     { label: 'farming.plots.manage', link: '/plots' },
-    { label: 'farming.steps.crop-data' },
+    { label: 'farming.steps.plot-data' },
   ];
 
   // Actions
@@ -70,23 +65,9 @@ export class PlotRegistration {
       declaredAreaHectares: data.declaredAreaHectares,
     });
 
-    this.farmingStore.registerPlot(
-      command,
-      {
-        start: new StartCropCampaignCommand({
-          plotId: 0,
-          season: this.farmingStore.seasonOf(data.sowingDate),
-        }),
-        cropType: new SelectCropTypeCommand({ campaignId: 0, cropType: data.cropType }),
-        seedVariety: new SpecifySeedVarietyCommand({
-          campaignId: 0,
-          varietyName: data.seedVariety,
-          custom: data.customVariety,
-        }),
-        sowingDate: new RecordSowingDateCommand({ campaignId: 0, sowingDate: data.sowingDate }),
-      },
-      (plot) => this.router.navigate(['/plots', plot.id, 'boundary']).then(),
-    );
+    this.farmingStore.registerPlot(command, (plot) => {
+      void this.router.navigate(['/plots', plot.id, 'boundary']);
+    });
   }
 
   onCancel() {

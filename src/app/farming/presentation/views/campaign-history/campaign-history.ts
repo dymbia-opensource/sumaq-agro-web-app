@@ -54,6 +54,8 @@ export class CampaignHistory {
   readonly loading = this.store.loading;
   readonly error = this.store.error;
   readonly plot = this.store.selectedPlot;
+  readonly plots = this.store.plots;
+  readonly plotsReady = this.store.ownedPlotsReady;
   readonly campaigns = this.store.campaigns;
 
   /** `CampaignSummary` of every campaign of the selected plot, the most recent first. */
