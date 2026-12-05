@@ -29,7 +29,7 @@ import {
   PageHeader,
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { CropStore } from '../../../application/crop.store';
-import { ScheduleFieldInspectionCommand } from '../../../domain/model/schedule-field-inspection.command';
+import { ScheduleFieldInspectionCommand } from '../../../domain/model/commands/schedule-field-inspection.command';
 
 @Component({
   selector: 'app-field-inspections',

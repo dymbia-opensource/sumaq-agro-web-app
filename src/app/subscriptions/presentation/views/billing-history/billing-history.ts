@@ -9,8 +9,8 @@ import { IamStore } from '../../../../iam/application/iam.store';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { PageHeader } from '../../../../shared/presentation/components/page-header/page-header';
 import { SubscriptionsStore } from '../../../application/subscriptions.store';
-import { CancelSubscriptionCommand } from '../../../domain/model/cancel-subscription.command';
-import { PaymentStatus } from '../../../domain/model/payment-status';
+import { CancelSubscriptionCommand } from '../../../domain/model/commands/cancel-subscription.command';
+import { PaymentStatus } from '../../../domain/model/entities/payment-status';
 
 /** Where the current period stands: renewing, ending (renewal cancelled) or expired. */
 type PeriodState = 'renewing' | 'ending' | 'expired';

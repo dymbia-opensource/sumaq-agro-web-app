@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { buildPdfPage } from '../../shared/infrastructure/text-pdf';
-import { CampaignLedger } from '../domain/model/campaign-ledger.entity';
-import { ExpenseCategory } from '../domain/model/expense-entry.entity';
+import { CampaignLedger } from '../domain/model/entities/campaign-ledger.entity';
+import { ExpenseCategory } from '../domain/model/entities/expense-entry.entity';
 
 /**
  * Builds the PDF cost report of a campaign (US-40) in the language chosen

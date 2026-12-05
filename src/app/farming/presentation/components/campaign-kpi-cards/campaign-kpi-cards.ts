@@ -7,10 +7,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SatelliteObservation } from '../../../../crop/domain/model/satellite-observation.entity';
-import { CampaignLedger } from '../../../domain/model/campaign-ledger.entity';
-import { CropCampaign } from '../../../domain/model/crop-campaign.entity';
-import { ExpenseCategory } from '../../../domain/model/expense-entry.entity';
+import { SatelliteObservation } from '../../../../crop/domain/model/entities/satellite-observation.entity';
+import { CampaignLedger } from '../../../domain/model/entities/campaign-ledger.entity';
+import { CropCampaign } from '../../../domain/model/entities/crop-campaign.entity';
+import { ExpenseCategory } from '../../../domain/model/entities/expense-entry.entity';
 
 /** KPI cards of the dashboard: leaf health, total spend and breakeven price. */
 @Component({

@@ -1,20 +1,20 @@
-import { CooperativeMemberDetails } from './cooperative-member-response';
+import { CooperativeMemberDetails } from './responses/cooperative-member.response';
 
-export type { CooperativeMemberDetails } from './cooperative-member-response';
+export type { CooperativeMemberDetails } from './responses/cooperative-member.response';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, shareReplay, tap, throwError } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { AgronomistInvitation } from '../domain/model/agronomist-invitation.entity';
-import { CooperativeMember } from '../domain/model/cooperative-member.entity';
-import { MemberCandidate } from '../domain/model/member-candidate';
-import { Cooperative } from '../domain/model/cooperative.entity';
-import { FarmerProfile } from '../domain/model/farmer-profile.entity';
-import { PlotAdvisorAssignment } from '../domain/model/plot-advisor-assignment';
-import { CooperativeMembersApiEndpoint } from './cooperative-members-api-endpoint';
-import { PlotAdvisorAssignmentsApiEndpoint } from './plot-advisor-assignments-api-endpoint';
-import { CooperativesApiEndpoint } from './cooperatives-api-endpoint';
-import { FarmerProfilesApiEndpoint } from './farmer-profiles-api-endpoint';
+import { AgronomistInvitation } from '../domain/model/entities/agronomist-invitation.entity';
+import { CooperativeMember } from '../domain/model/entities/cooperative-member.entity';
+import { MemberCandidate } from '../domain/model/entities/member-candidate';
+import { Cooperative } from '../domain/model/entities/cooperative.entity';
+import { FarmerProfile } from '../domain/model/entities/farmer-profile.entity';
+import { PlotAdvisorAssignment } from '../domain/model/entities/plot-advisor-assignment';
+import { CooperativeMembersApiEndpoint } from './endpoints/cooperative-members.endpoint';
+import { PlotAdvisorAssignmentsApiEndpoint } from './endpoints/plot-advisor-assignments.endpoint';
+import { CooperativesApiEndpoint } from './endpoints/cooperatives.endpoint';
+import { FarmerProfilesApiEndpoint } from './endpoints/farmer-profiles.endpoint';
 
 /** Facade that exposes only the Profile data required by its application layer. */
 @Injectable({ providedIn: 'root' })

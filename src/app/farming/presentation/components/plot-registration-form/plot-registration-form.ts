@@ -10,7 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { TranslatePipe } from '@ngx-translate/core';
 import { startWith } from 'rxjs';
-import { CropType } from '../../../domain/model/crop-campaign.entity';
+import { CropType } from '../../../domain/model/entities/crop-campaign.entity';
 import { isCustomSeedVariety, searchSeedVarieties } from '../campaign-form/campaign-form';
 
 /** Data typed by the producer in the plot registration form. */

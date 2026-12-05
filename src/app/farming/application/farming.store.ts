@@ -25,27 +25,31 @@ import {
 } from 'rxjs';
 import { IamStore } from '../../iam/application/iam.store';
 import { SubscriptionsStore } from '../../subscriptions/application/subscriptions.store';
-import { CloseCropCampaignCommand } from '../domain/model/close-crop-campaign.command';
-import { ExportCampaignCostReportCommand } from '../domain/model/export-campaign-cost-report.command';
-import { DelineatePlotBoundaryCommand } from '../domain/model/delineate-plot-boundary.command';
-import { RecordActualYieldCommand } from '../domain/model/record-actual-yield.command';
-import { RecordDailyLaborExpenseCommand } from '../domain/model/record-daily-labor-expense.command';
-import { RecordFieldFreightExpenseCommand } from '../domain/model/record-field-freight-expense.command';
-import { RecordInputExpenseCommand } from '../domain/model/record-input-expense.command';
-import { RecordSoilBaselineCommand } from '../domain/model/record-soil-baseline.command';
-import { RecordSowingDateCommand } from '../domain/model/record-sowing-date.command';
-import { RegisterFieldPlotCommand } from '../domain/model/register-field-plot.command';
-import { SelectCropTypeCommand } from '../domain/model/select-crop-type.command';
-import { SetExpectedYieldCommand } from '../domain/model/set-expected-yield.command';
-import { SpecifySeedVarietyCommand } from '../domain/model/specify-seed-variety.command';
-import { StartCropCampaignCommand } from '../domain/model/start-crop-campaign.command';
+import { CloseCropCampaignCommand } from '../domain/model/commands/close-crop-campaign.command';
+import { ExportCampaignCostReportCommand } from '../domain/model/commands/export-campaign-cost-report.command';
+import { DelineatePlotBoundaryCommand } from '../domain/model/commands/delineate-plot-boundary.command';
+import { RecordActualYieldCommand } from '../domain/model/commands/record-actual-yield.command';
+import { RecordDailyLaborExpenseCommand } from '../domain/model/commands/record-daily-labor-expense.command';
+import { RecordFieldFreightExpenseCommand } from '../domain/model/commands/record-field-freight-expense.command';
+import { RecordInputExpenseCommand } from '../domain/model/commands/record-input-expense.command';
+import { RecordSoilBaselineCommand } from '../domain/model/commands/record-soil-baseline.command';
+import { RecordSowingDateCommand } from '../domain/model/commands/record-sowing-date.command';
+import { RegisterFieldPlotCommand } from '../domain/model/commands/register-field-plot.command';
+import { SelectCropTypeCommand } from '../domain/model/commands/select-crop-type.command';
+import { SetExpectedYieldCommand } from '../domain/model/commands/set-expected-yield.command';
+import { SpecifySeedVarietyCommand } from '../domain/model/commands/specify-seed-variety.command';
+import { StartCropCampaignCommand } from '../domain/model/commands/start-crop-campaign.command';
 import { Money } from '../../shared/domain/model/money';
-import { CampaignLedger, YieldUnit } from '../domain/model/campaign-ledger.entity';
-import { CampaignStatus, CropCampaign, CropType } from '../domain/model/crop-campaign.entity';
-import { ExpenseCategory, ExpenseEntry } from '../domain/model/expense-entry.entity';
-import { FieldPlot, SoilBaseline } from '../domain/model/field-plot.entity';
-import { CampaignSummary } from '../domain/model/campaign-summary';
-import { PlotSummary } from '../domain/model/plot-summary';
+import { CampaignLedger, YieldUnit } from '../domain/model/entities/campaign-ledger.entity';
+import {
+  CampaignStatus,
+  CropCampaign,
+  CropType,
+} from '../domain/model/entities/crop-campaign.entity';
+import { ExpenseCategory, ExpenseEntry } from '../domain/model/entities/expense-entry.entity';
+import { FieldPlot, SoilBaseline } from '../domain/model/entities/field-plot.entity';
+import { CampaignSummary } from '../domain/model/entities/campaign-summary';
+import { PlotSummary } from '../domain/model/entities/plot-summary';
 import { FarmingApi } from '../infrastructure/farming-api';
 
 /** Any of the three expenses of the cost ledger (US-37 to US-39). */

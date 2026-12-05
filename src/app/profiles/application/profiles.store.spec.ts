@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of, Subject } from 'rxjs';
-import { UpdateFarmerAccountCommand } from '../domain/model/update-farmer-account.command';
-import { FarmerProfile } from '../domain/model/farmer-profile.entity';
+import { UpdateFarmerAccountCommand } from '../domain/model/commands/update-farmer-account.command';
+import { FarmerProfile } from '../domain/model/entities/farmer-profile.entity';
 import { ProfilesApi } from '../infrastructure/profiles-api';
 import { ProfilesStore } from './profiles.store';
 

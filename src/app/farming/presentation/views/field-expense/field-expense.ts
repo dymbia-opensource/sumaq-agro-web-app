@@ -11,10 +11,10 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { FarmingStore, RecordExpenseCommand } from '../../../application/farming.store';
-import { RecordDailyLaborExpenseCommand } from '../../../domain/model/record-daily-labor-expense.command';
-import { RecordFieldFreightExpenseCommand } from '../../../domain/model/record-field-freight-expense.command';
-import { RecordInputExpenseCommand } from '../../../domain/model/record-input-expense.command';
-import { ExpenseCategory } from '../../../domain/model/expense-entry.entity';
+import { RecordDailyLaborExpenseCommand } from '../../../domain/model/commands/record-daily-labor-expense.command';
+import { RecordFieldFreightExpenseCommand } from '../../../domain/model/commands/record-field-freight-expense.command';
+import { RecordInputExpenseCommand } from '../../../domain/model/commands/record-input-expense.command';
+import { ExpenseCategory } from '../../../domain/model/entities/expense-entry.entity';
 import {
   FieldExpenseData,
   FieldExpenseForm,

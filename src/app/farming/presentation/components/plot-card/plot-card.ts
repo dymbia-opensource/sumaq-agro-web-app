@@ -7,8 +7,8 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CropCampaign } from '../../../domain/model/crop-campaign.entity';
-import { FieldPlot } from '../../../domain/model/field-plot.entity';
+import { CropCampaign } from '../../../domain/model/entities/crop-campaign.entity';
+import { FieldPlot } from '../../../domain/model/entities/field-plot.entity';
 
 /** Card of one registered plot: status, crop, area and location (US-28). */
 @Component({
