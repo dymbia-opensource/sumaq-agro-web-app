@@ -105,13 +105,18 @@ sumaq-agro-web-app/
 │   │   │
 │   │   ├── iam/                           # Sign-in, sign-up, password recovery, guard, and interceptor
 │   │   ├── farming/                       # Plots, GPS polygons, campaigns, and cost ledgers
-│   │   │   ├── domain/model/              # Entities (*.entity.ts), commands (*.command.ts) and enums
+│   │   │   ├── domain/model/
+│   │   │   │   ├── entities/              # Entities (*.entity.ts) and enums
+│   │   │   │   └── commands/              # Commands (*.command.ts)
 │   │   │   ├── application/               # Store with signals (*.store.ts)
-│   │   │   ├── infrastructure/            # Facade (*-api.ts), *-api-endpoint.ts, *-assembler.ts,
-│   │   │   │                              # *-response.ts, *.request.ts and the offline expense queue
-│   │   │   └── presentation/
-│   │   │       ├── views/                 # One folder per view (.ts, .html, .css)
-│   │   │       └── farming.routes.ts      # Context routes (lazy loading)
+│   │   │   ├── infrastructure/            # Facade (*-api.ts)
+│   │   │   │   ├── endpoints/             # HTTP calls for each resource
+│   │   │   │   ├── assemblers/            # Resource ↔ entity, command → request
+│   │   │   │   ├── requests/              # Bodies sent to the API (*.request.ts)
+│   │   │   │   ├── responses/             # API contracts (*.response.ts)
+│   │   │   │   └── offline/               # Expenses saved offline
+│   │   │   ├── presentation/views/        # One folder per view (.ts, .html, .css)
+│   │   │   └── farming.routes.ts          # Context routes (lazy loading)
 │   │   │
 │   │   ├── crop/                          # NDVI/NDWI, climate, alerts, pests, and prescriptions
 │   │   ├── profiles/                      # Profiles, cooperatives, members, and agronomists

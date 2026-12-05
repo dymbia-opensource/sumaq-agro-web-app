@@ -37,14 +37,16 @@ Each bounded context follows the same four layers:
 ```text
 src/app/<bounded-context>/
 ├── domain/
-│   └── model/              # Entities (*.entity.ts), commands (*.command.ts), enums and value objects (*.ts).
+│   └── model/
+│       ├── entities/       # Entities (*.entity.ts), enums and value objects (*.ts without suffix).
+│       └── commands/       # Commands (*.command.ts) with the intention of the user.
 │                           # The domain must NOT depend on Angular, HTTP or other layers.
 ├── application/            # ONE store per bounded context (<context>.store.ts) with signals.
-├── infrastructure/         # API facade (<context>-api.ts), *-api-endpoint.ts, *-assembler.ts, *-response.ts and *.request.ts.
+├── infrastructure/         # API facade (<context>-api.ts), endpoints/, assemblers/, requests/ and responses/.
 ├── presentation/
 │   ├── views/              # Routed pages: read the store, create commands and navigate.
-│   ├── components/         # Small presentational pieces: input() / output(), no store, no router.
-│   └── <context>.routes.ts # Lazy-loaded routes of the context.
+│   └── components/         # Small presentational pieces: input() / output(), no store, no router.
+└── <context>.routes.ts     # Lazy-loaded routes of the context.
 ```
 
 Dependency rules between layers:
@@ -159,7 +161,7 @@ Versions follow [SemVer 2.0.0](https://semver.org/): `MAJOR.MINOR.PATCH`. Every 
   - `camelCase`: Properties, methods, functions, variables and signals (`plotId`, `loadMyPlots`, `selectedPlot`).
   - `UPPER_SNAKE_CASE`: Constants (`FREE_PLAN_PLOT_QUOTA`, `MINIMUM_VERTICES`).
   - `kebab-case`: File and folder names (`field-plot.entity.ts`, `plot-boundary-map-view/`).
-- **File suffixes**: `*.entity.ts` (entities), `*.command.ts` (commands), `*.store.ts` (store), `*-api.ts` (API facade), `*-api-endpoint.ts`, `*-assembler.ts`, `*-response.ts`, `*.request.ts` and `*.routes.ts`.
+- **File suffixes**: `*.entity.ts` (entities), `*.command.ts` (commands), `*.store.ts` (store), `*-api.ts` (API facade), `*.endpoint.ts`, `*.assembler.ts`, `*.response.ts`, `*.request.ts` and `*.routes.ts`.
 - **Comments**: Short and direct. Use section comments (`// Store state`, `// UI state`, `// Actions`) and one-line `/** */` comments only when the name is not enough. Keep the user story (`US-xx`) in the class comment.
 
 ---
