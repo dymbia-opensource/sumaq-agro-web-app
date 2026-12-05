@@ -134,7 +134,7 @@
     },
     "steps": {
       "label": "Registration steps",
-      "crop-data": "Crop Data",
+      "plot-data": "Plot details",
       "map": "Map delineation",
       "map-title": "Map Delineation"
     },
@@ -225,7 +225,7 @@
       "quota-value": "{{ used }} of {{ quota }} active plots",
       "sync": "Satellite Sync",
       "sync-value": "Active Sentinel-2/AgroMonitoring",
-      "next": "You can now check the leaf vigor (NDVI) and record your expenses",
+      "next": "You can check satellite data now and start a campaign from My Campaigns when you’re ready.",
       "view-crop-health": "View Crop Health",
       "manage-plots": "Go to Manage Plots"
     },
@@ -249,7 +249,6 @@
       "quota-unavailable": "Your capacity could not be confirmed. Refresh the data before registering another plot.",
       "quota-check": "Could not check capacity with the server. No new plot was registered.",
       "registration-unconfirmed": "Registration could not be confirmed. Refresh the list before retrying: the plot may have been saved.",
-      "registration-partial": "The plot was registered and occupies a slot, but its initial campaign could not be completed. Review it in Manage Plots before registering again.",
       "load-ledger": "We could not load the cost ledger of the campaign."
     },
     "finances": {
@@ -315,7 +314,10 @@
       "title": "My Campaigns",
       "subtitle": "{{ plot }} · {{ count }} campaign(s)",
       "new": "Start New Campaign",
-      "new-subtitle": "New crop season of {{ plot }}. A cost ledger opens automatically.",
+      "plot-label": "Plot",
+      "no-plots": "Register a plot before starting a campaign.",
+      "no-campaign-help": "This plot has no campaigns yet. Start one to record expenses and track your season.",
+      "choose-plot": "Choose a plot and enter the details for its new campaign.",
       "start": "Start campaign",
       "season-hint": "Season {{ season }}",
       "sowing-date": "Sowing date",
