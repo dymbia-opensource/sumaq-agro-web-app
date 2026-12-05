@@ -9,18 +9,6 @@
   grid-column: 1 / -1;
 }
 
-.radio-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-bottom: 20px;
-}
-
-.field-label {
-  font: var(--mat-sys-label-large);
-  color: var(--mat-sys-on-surface-variant);
-}
-
 .form-actions {
   display: flex;
   justify-content: space-between;
