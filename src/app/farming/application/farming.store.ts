@@ -11,7 +11,6 @@ import {
 } from '@angular/core';
 import {
   catchError,
-  tap,
   concatMap,
   forkJoin,
   from,
@@ -103,7 +102,6 @@ export class FarmingStore {
   private readonly quotaOwner = signal<number | null>(null);
   private readonly quotaLoaded = signal(false);
   private readonly plotMutationBusy = signal(false);
-  private readonly registrationIncompleteSignal = signal(false);
   private readonly planPlotQuota = signal<{ ownerUserId: number; limit: number } | null>(null);
 
   /** Plots of the producer. */
@@ -174,17 +172,13 @@ export class FarmingStore {
     () => this.plotQuotaReady() && this.plotCount() >= this.plotQuota(),
   );
 
-  /** A saved plot whose initial campaign failed must be reviewed before another registration. */
-  readonly registrationIncomplete = this.registrationIncompleteSignal.asReadonly();
-
   /** `true` only when a loaded producer has a free slot and no operation is in flight (US-22). */
   readonly canRegisterPlot = computed(
     () =>
       this.plotQuotaReady() &&
       this.remainingPlotSlots() > 0 &&
       !this.loading() &&
-      !this.plotMutationBusy() &&
-      !this.registrationIncomplete(),
+      !this.plotMutationBusy(),
   );
 
   /** Identifier of the plot shown in Field Management and Crop Health, or `null`. */
@@ -299,7 +293,6 @@ export class FarmingStore {
     this.plotMutationBusy.set(false);
     this.quotaOwner.set(ownerUserId);
     this.quotaLoaded.set(false);
-    this.registrationIncompleteSignal.set(false);
     this.plotsLoad?.unsubscribe();
     this.plotsLoadingSignal.set(true);
     this.startLoading();
@@ -445,16 +438,14 @@ export class FarmingStore {
   // ---------- FieldPlot aggregate ----------
 
   /**
-   * Registers a plot and starts its first campaign with the returned plot ID.
+   * Registers a plot before opening its polygon editor.
    * @remarks Rechecks the owner-scoped quota before POST and serializes local mutations.
    * The backend must enforce the quota atomically across browsers and clients.
    * @param command - Owner, name, region and declared area of the plot.
-   * @param setup - Commands of the first campaign.
    * @param onRegistered - Called with the new plot, to continue with its polygon.
    */
   registerPlot = (
     command: RegisterFieldPlotCommand,
-    setup: CropCampaignSetup,
     onRegistered?: (plot: FieldPlot) => void,
   ): void => {
     if (this.plotMutationBusy()) return;
@@ -485,7 +476,6 @@ export class FarmingStore {
       return;
     }
     const revision = this.plotRevision;
-    let created = false;
     let quotaChecked = false;
     let creationStarted = false;
     this.plotMutationBusy.set(true);
@@ -504,33 +494,22 @@ export class FarmingStore {
           creationStarted = true;
           return this.farmingApi.createPlot(plot);
         }),
-        tap((createdPlot) => {
-          if (
-            !this.isPlotParticipant(ownerUserId, revision) ||
-            createdPlot.ownerUserId !== ownerUserId
-          )
-            throw new Error('farming.errors.plot-not-owned');
-          created = true;
-          // The slot is consumed as soon as the plot exists, even if its campaign later fails.
+      )
+      .subscribe({
+        next: (createdPlot) => {
+          if (!this.isPlotParticipant(ownerUserId, revision)) return;
+          if (createdPlot.ownerUserId !== ownerUserId) {
+            this.plotMutationBusy.set(false);
+            this.quotaLoaded.set(false);
+            this.fail(null, 'farming.errors.plot-not-owned');
+            return;
+          }
           this.plotsSignal.update((plots) => [
             ...plots.filter((item) => item.id !== createdPlot.id),
             createdPlot,
           ]);
           this.campaignsByPlotSignal.update((campaigns) =>
             new Map(campaigns).set(createdPlot.id as number, []),
-          );
-        }),
-        switchMap((createdPlot) =>
-          this.createCampaign(createdPlot.id as number, setup).pipe(
-            map((campaign) => ({ createdPlot, campaign })),
-          ),
-        ),
-      )
-      .subscribe({
-        next: ({ createdPlot, campaign }) => {
-          if (!this.isPlotParticipant(ownerUserId, revision)) return;
-          this.campaignsByPlotSignal.update((campaigns) =>
-            new Map(campaigns).set(createdPlot.id as number, [campaign]),
           );
           this.plotMutationBusy.set(false);
           this.loadingSignal.set(false);
@@ -540,12 +519,10 @@ export class FarmingStore {
         error: (error) => {
           if (!this.isPlotParticipant(ownerUserId, revision)) return;
           this.plotMutationBusy.set(false);
-          this.registrationIncompleteSignal.set(created);
           // A lost POST response leaves an unknown count: refresh before attempting another write.
-          if (!quotaChecked || (creationStarted && !created)) this.quotaLoaded.set(false);
-          const key = created
-            ? 'farming.errors.registration-partial'
-            : error instanceof Error && error.message.startsWith('farming.errors.')
+          if (!quotaChecked || creationStarted) this.quotaLoaded.set(false);
+          const key =
+            error instanceof Error && error.message.startsWith('farming.errors.')
               ? error.message
               : creationStarted
                 ? 'farming.errors.registration-unconfirmed'
@@ -619,10 +596,18 @@ export class FarmingStore {
     onStarted?: (campaign: CropCampaign) => void,
   ): void => {
     const plotId = setup.start.plotId;
-    if (!this.findPlot(plotId) || this.loading()) return;
+    const ownerId = this.currentUserId();
+    if (ownerId === null || this.findPlot(plotId)?.ownerUserId !== ownerId || this.loading())
+      return;
+    if ((this.campaignsByPlotSignal().get(plotId) ?? []).some((campaign) => campaign.isActive())) {
+      this.errorSignal.set('farming.campaigns.one-in-progress');
+      return;
+    }
+    const revision = this.plotRevision;
     this.startLoading();
     this.createCampaign(plotId, setup).subscribe({
       next: (campaign) => {
+        if (!this.isPlotParticipant(ownerId, revision)) return;
         this.campaignsByPlotSignal.update((campaigns) =>
           new Map(campaigns).set(plotId, [...(campaigns.get(plotId) ?? []), campaign]),
         );
@@ -631,7 +616,15 @@ export class FarmingStore {
         this.loadingSignal.set(false);
         onStarted?.(campaign);
       },
-      error: (error) => this.fail(error, 'farming.errors.start-campaign'),
+      error: (error) => {
+        if (!this.isPlotParticipant(ownerId, revision)) return;
+        if (error instanceof HttpErrorResponse && error.status === 409) {
+          this.loadMyPlots(ownerId);
+          if (this.plotsLoading()) this.errorSignal.set('farming.campaigns.one-in-progress');
+          return;
+        }
+        this.fail(error, 'farming.errors.start-campaign');
+      },
     });
   };
 
@@ -954,7 +947,6 @@ export class FarmingStore {
     this.quotaLoaded.set(false);
     this.quotaOwner.set(null);
     this.planPlotQuota.set(null);
-    this.registrationIncompleteSignal.set(false);
     this.plotsLoadingSignal.set(false);
     this.plotsLoad?.unsubscribe();
     this.loadingSignal.set(false);

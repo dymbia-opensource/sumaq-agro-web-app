@@ -134,7 +134,7 @@
     },
     "steps": {
       "label": "Pasos del registro",
-      "crop-data": "Datos del Cultivo",
+      "plot-data": "Datos de la parcela",
       "map": "Delimitación en mapa",
       "map-title": "Delimitación del Mapa"
     },
@@ -225,7 +225,7 @@
       "quota-value": "{{ used }} de {{ quota }} parcelas activas",
       "sync": "Sincronización Satelital",
       "sync-value": "Activa Sentinel-2/AgroMonitoring",
-      "next": "Ya puedes consultar el vigor de las hojas (NDVI) y registrar tus gastos",
+      "next": "Ya puedes consultar el monitoreo satelital. Cuando estés listo, inicia una campaña desde Mis campañas.",
       "view-crop-health": "Ver Salud de Cultivos",
       "manage-plots": "Ir a Administrar Parcelas"
     },
@@ -249,7 +249,6 @@
       "quota-unavailable": "No se pudo confirmar tu cupo. Actualiza los datos antes de registrar otra parcela.",
       "quota-check": "No se pudo comprobar el cupo con el servidor. No se registró una nueva parcela.",
       "registration-unconfirmed": "No se pudo confirmar el registro. Actualiza la lista antes de volver a intentarlo: la parcela podría haberse guardado.",
-      "registration-partial": "La parcela ya está registrada y ocupa un cupo, pero no se completó su campaña inicial. Revisa la parcela desde Administrar parcelas antes de volver a registrar.",
       "load-ledger": "No pudimos cargar la bitácora de costos de la campaña."
     },
     "finances": {
@@ -315,7 +314,10 @@
       "title": "Mis Campañas",
       "subtitle": "{{ plot }} · {{ count }} campaña(s)",
       "new": "Iniciar Nueva Campaña",
-      "new-subtitle": "Nueva temporada de cultivo de {{ plot }}. Se abre su bitácora de costos automáticamente.",
+      "plot-label": "Parcela",
+      "no-plots": "Registra una parcela antes de iniciar una campaña.",
+      "no-campaign-help": "Esta parcela aún no tiene campañas. Inicia una para registrar gastos y hacer seguimiento a la temporada.",
+      "choose-plot": "Selecciona una parcela y completa los datos de la nueva campaña.",
       "start": "Iniciar campaña",
       "season-hint": "Temporada {{ season }}",
       "sowing-date": "Fecha de siembra",

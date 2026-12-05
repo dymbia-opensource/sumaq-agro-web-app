@@ -42,7 +42,6 @@ export class RegisteredPlots {
   readonly canRegisterPlot = this.farmingStore.canRegisterPlot;
   readonly plotQuotaReady = this.farmingStore.plotQuotaReady;
   readonly plotQuotaReached = this.farmingStore.plotQuotaReached;
-  readonly registrationIncomplete = this.farmingStore.registrationIncomplete;
 
   // UI state
   protected readonly breadcrumbs: Breadcrumb[] = [{ label: 'farming.plots.manage' }];
