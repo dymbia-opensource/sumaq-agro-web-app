@@ -13,8 +13,8 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { CampaignForm, CampaignFormData } from '../../components/campaign-form/campaign-form';
 import { FarmingStore } from '../../../application/farming.store';
-import { CloseCropCampaignCommand } from '../../../domain/model/close-crop-campaign.command';
-import { ExportCampaignCostReportCommand } from '../../../domain/model/export-campaign-cost-report.command';
+import { CloseCropCampaignCommand } from '../../../domain/model/commands/close-crop-campaign.command';
+import { ExportCampaignCostReportCommand } from '../../../domain/model/commands/export-campaign-cost-report.command';
 import {
   CampaignSummary,
   CampaignSummaryCard,

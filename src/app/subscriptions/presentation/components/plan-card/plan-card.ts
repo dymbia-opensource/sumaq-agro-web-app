@@ -2,8 +2,8 @@ import { Component, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
-import { BillingCycle } from '../../../domain/model/billing-cycle';
-import { Plan } from '../../../domain/model/plan.entity';
+import { BillingCycle } from '../../../domain/model/entities/billing-cycle';
+import { Plan } from '../../../domain/model/entities/plan.entity';
 
 /** Displays one subscription plan and emits the user's selection. */
 @Component({

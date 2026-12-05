@@ -14,21 +14,21 @@ import {
 } from 'rxjs';
 import { IamStore } from '../../iam/application/iam.store';
 import { ProfilesStore } from '../../profiles/application/profiles.store';
-import { CooperativeMember } from '../../profiles/domain/model/cooperative-member.entity';
-import { ExtractRepresentativeSampleCommand } from '../domain/model/extract-representative-sample.command';
-import { GradePotatoCalibersCommand } from '../domain/model/grade-potato-calibers.command';
-import { IssueQualityCertificateCommand } from '../domain/model/issue-quality-certificate.command';
-import { PerformCoffeeCuppingCommand } from '../domain/model/perform-coffee-cupping.command';
-import { RegisterHarvestBatchCommand } from '../domain/model/register-harvest-batch.command';
-import { RevokeQualityCertificateCommand } from '../domain/model/revoke-quality-certificate.command';
-import { VerifyCertificateCommand } from '../domain/model/verify-certificate.command';
-import { WeighDeliveredBatchCommand } from '../domain/model/weigh-delivered-batch.command';
-import { BatchEntry } from '../domain/model/batch-entry';
-import { BatchStatus } from '../domain/model/batch-status';
-import { HarvestCropType } from '../domain/model/crop-type';
-import { HarvestBatch } from '../domain/model/harvest-batch.entity';
-import { PublicTraceabilityRecord } from '../domain/model/public-traceability-record.entity';
-import { QualityCertificate } from '../domain/model/quality-certificate.entity';
+import { CooperativeMember } from '../../profiles/domain/model/entities/cooperative-member.entity';
+import { ExtractRepresentativeSampleCommand } from '../domain/model/commands/extract-representative-sample.command';
+import { GradePotatoCalibersCommand } from '../domain/model/commands/grade-potato-calibers.command';
+import { IssueQualityCertificateCommand } from '../domain/model/commands/issue-quality-certificate.command';
+import { PerformCoffeeCuppingCommand } from '../domain/model/commands/perform-coffee-cupping.command';
+import { RegisterHarvestBatchCommand } from '../domain/model/commands/register-harvest-batch.command';
+import { RevokeQualityCertificateCommand } from '../domain/model/commands/revoke-quality-certificate.command';
+import { VerifyCertificateCommand } from '../domain/model/commands/verify-certificate.command';
+import { WeighDeliveredBatchCommand } from '../domain/model/commands/weigh-delivered-batch.command';
+import { BatchEntry } from '../domain/model/entities/batch-entry';
+import { BatchStatus } from '../domain/model/entities/batch-status';
+import { HarvestCropType } from '../domain/model/entities/crop-type';
+import { HarvestBatch } from '../domain/model/entities/harvest-batch.entity';
+import { PublicTraceabilityRecord } from '../domain/model/entities/public-traceability-record.entity';
+import { QualityCertificate } from '../domain/model/entities/quality-certificate.entity';
 import { CertificationApi } from '../infrastructure/certification-api';
 
 interface Workspace {

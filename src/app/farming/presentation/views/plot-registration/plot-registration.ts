@@ -9,7 +9,7 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { FarmingStore } from '../../../application/farming.store';
-import { RegisterFieldPlotCommand } from '../../../domain/model/register-field-plot.command';
+import { RegisterFieldPlotCommand } from '../../../domain/model/commands/register-field-plot.command';
 import {
   PlotRegistrationData,
   PlotRegistrationForm,

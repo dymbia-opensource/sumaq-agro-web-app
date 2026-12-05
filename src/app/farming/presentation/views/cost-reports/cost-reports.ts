@@ -11,8 +11,8 @@ import {
   PageHeader,
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { FarmingStore } from '../../../application/farming.store';
-import { ExportCampaignCostReportCommand } from '../../../domain/model/export-campaign-cost-report.command';
-import { RecordActualYieldCommand } from '../../../domain/model/record-actual-yield.command';
+import { ExportCampaignCostReportCommand } from '../../../domain/model/commands/export-campaign-cost-report.command';
+import { RecordActualYieldCommand } from '../../../domain/model/commands/record-actual-yield.command';
 import { ActualYieldCard } from '../../components/actual-yield-card/actual-yield-card';
 import { BreakevenReportCard } from '../../components/breakeven-report-card/breakeven-report-card';
 import { CostPerHectareCard } from '../../components/cost-per-hectare-card/cost-per-hectare-card';

@@ -1,21 +1,21 @@
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { SatelliteIndex } from '../domain/model/satellite-index';
+import { SatelliteIndex } from '../domain/model/valueobjects/satellite-index';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { todayInLima } from '../../shared/infrastructure/api-date';
-import { IssueTechnicalPrescriptionCommand } from '../domain/model/issue-technical-prescription.command';
-import { RecordPestReportCommand } from '../domain/model/record-pest-report.command';
-import { RequestSatelliteObservationImportCommand } from '../domain/model/request-satellite-observation-import.command';
-import { ScheduleFieldInspectionCommand } from '../domain/model/schedule-field-inspection.command';
-import { PestReport } from '../domain/model/pest-report.entity';
-import { RegionalBulletin } from '../domain/model/regional-bulletin';
-import { AgroclimaticAlertsApiEndpoint } from './agroclimatic-alert-api-endpoint';
-import { ClimateForecastsApiEndpoint } from './climate-forecast-api-endpoint';
-import { FieldInspectionsApiEndpoint } from './field-inspection-api-endpoint';
-import { PestReportsApiEndpoint } from './pest-report-api-endpoint';
-import { SatelliteObservationsApiEndpoint } from './satellite-observation-api-endpoint';
-import { TechnicalPrescriptionsApiEndpoint } from './technical-prescription-api-endpoint';
+import { IssueTechnicalPrescriptionCommand } from '../domain/model/commands/issue-technical-prescription.command';
+import { RecordPestReportCommand } from '../domain/model/commands/record-pest-report.command';
+import { RequestSatelliteObservationImportCommand } from '../domain/model/commands/request-satellite-observation-import.command';
+import { ScheduleFieldInspectionCommand } from '../domain/model/commands/schedule-field-inspection.command';
+import { PestReport } from '../domain/model/entities/pest-report.entity';
+import { RegionalBulletin } from '../domain/model/entities/regional-bulletin';
+import { AgroclimaticAlertsApiEndpoint } from './endpoints/agroclimatic-alert.endpoint';
+import { ClimateForecastsApiEndpoint } from './endpoints/climate-forecast.endpoint';
+import { FieldInspectionsApiEndpoint } from './endpoints/field-inspection.endpoint';
+import { PestReportsApiEndpoint } from './endpoints/pest-report.endpoint';
+import { SatelliteObservationsApiEndpoint } from './endpoints/satellite-observation.endpoint';
+import { TechnicalPrescriptionsApiEndpoint } from './endpoints/technical-prescription.endpoint';
 
 @Injectable({ providedIn: 'root' })
 export class CropApi extends BaseApi {

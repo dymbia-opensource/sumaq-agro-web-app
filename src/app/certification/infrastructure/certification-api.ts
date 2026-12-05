@@ -1,17 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { ExtractRepresentativeSampleCommand } from '../domain/model/extract-representative-sample.command';
-import { GradePotatoCalibersCommand } from '../domain/model/grade-potato-calibers.command';
-import { IssueQualityCertificateCommand } from '../domain/model/issue-quality-certificate.command';
-import { PerformCoffeeCuppingCommand } from '../domain/model/perform-coffee-cupping.command';
-import { RegisterHarvestBatchCommand } from '../domain/model/register-harvest-batch.command';
-import { RevokeQualityCertificateCommand } from '../domain/model/revoke-quality-certificate.command';
-import { VerifyCertificateCommand } from '../domain/model/verify-certificate.command';
-import { WeighDeliveredBatchCommand } from '../domain/model/weigh-delivered-batch.command';
-import { HarvestBatchesApiEndpoint } from './harvest-batches-api-endpoint';
-import { PublicTraceabilityApiEndpoint } from './public-traceability-api-endpoint';
-import { QualityCertificatesApiEndpoint } from './quality-certificates-api-endpoint';
+import { ExtractRepresentativeSampleCommand } from '../domain/model/commands/extract-representative-sample.command';
+import { GradePotatoCalibersCommand } from '../domain/model/commands/grade-potato-calibers.command';
+import { IssueQualityCertificateCommand } from '../domain/model/commands/issue-quality-certificate.command';
+import { PerformCoffeeCuppingCommand } from '../domain/model/commands/perform-coffee-cupping.command';
+import { RegisterHarvestBatchCommand } from '../domain/model/commands/register-harvest-batch.command';
+import { RevokeQualityCertificateCommand } from '../domain/model/commands/revoke-quality-certificate.command';
+import { VerifyCertificateCommand } from '../domain/model/commands/verify-certificate.command';
+import { WeighDeliveredBatchCommand } from '../domain/model/commands/weigh-delivered-batch.command';
+import { HarvestBatchesApiEndpoint } from './endpoints/harvest-batches.endpoint';
+import { PublicTraceabilityApiEndpoint } from './endpoints/public-traceability.endpoint';
+import { QualityCertificatesApiEndpoint } from './endpoints/quality-certificates.endpoint';
 import { FileDownloader } from '../../shared/infrastructure/file-downloader';
 
 /**

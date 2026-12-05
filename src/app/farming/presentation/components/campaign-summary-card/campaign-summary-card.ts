@@ -8,8 +8,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Money } from '../../../../shared/domain/model/money';
 import { FarmingStore } from '../../../application/farming.store';
-import { CampaignLedger, YieldUnit } from '../../../domain/model/campaign-ledger.entity';
-import { CropCampaign, CampaignStatus, CropType } from '../../../domain/model/crop-campaign.entity';
+import { CampaignLedger, YieldUnit } from '../../../domain/model/entities/campaign-ledger.entity';
+import {
+  CropCampaign,
+  CampaignStatus,
+  CropType,
+} from '../../../domain/model/entities/crop-campaign.entity';
 
 /** One campaign of a plot with the main figures of its cost ledger (`CampaignSummary`). */
 export interface CampaignSummary {

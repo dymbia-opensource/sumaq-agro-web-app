@@ -8,8 +8,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { TranslatePipe } from '@ngx-translate/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ProfilesStore } from '../../../application/profiles.store';
-import { PlotResponsibility } from '../../../domain/model/plot-responsibility';
-import { AdvisorSummary } from '../../../domain/model/advisor-summary';
+import { PlotResponsibility } from '../../../domain/model/entities/plot-responsibility';
+import { AdvisorSummary } from '../../../domain/model/entities/advisor-summary';
 
 @Component({
   selector: 'app-plot-advisor-assignment',
