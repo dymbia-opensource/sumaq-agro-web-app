@@ -9,11 +9,11 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { FarmingStore } from '../../../application/farming.store';
-import { RecordSowingDateCommand } from '../../../domain/model/record-sowing-date.command';
-import { RegisterFieldPlotCommand } from '../../../domain/model/register-field-plot.command';
-import { SelectCropTypeCommand } from '../../../domain/model/select-crop-type.command';
-import { SpecifySeedVarietyCommand } from '../../../domain/model/specify-seed-variety.command';
-import { StartCropCampaignCommand } from '../../../domain/model/start-crop-campaign.command';
+import { RecordSowingDateCommand } from '../../../domain/model/commands/record-sowing-date.command';
+import { RegisterFieldPlotCommand } from '../../../domain/model/commands/register-field-plot.command';
+import { SelectCropTypeCommand } from '../../../domain/model/commands/select-crop-type.command';
+import { SpecifySeedVarietyCommand } from '../../../domain/model/commands/specify-seed-variety.command';
+import { StartCropCampaignCommand } from '../../../domain/model/commands/start-crop-campaign.command';
 import {
   PlotRegistrationData,
   PlotRegistrationForm,

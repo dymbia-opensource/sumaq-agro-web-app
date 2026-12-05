@@ -12,8 +12,8 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { FarmingStore } from '../../../application/farming.store';
-import { SetExpectedYieldCommand } from '../../../domain/model/set-expected-yield.command';
-import { ExpenseCategory } from '../../../domain/model/expense-entry.entity';
+import { SetExpectedYieldCommand } from '../../../domain/model/commands/set-expected-yield.command';
+import { ExpenseCategory } from '../../../domain/model/entities/expense-entry.entity';
 import { BreakevenPanel } from '../../components/breakeven-panel/breakeven-panel';
 import { ExpenseCategoryFilter } from '../../components/expense-category-filter/expense-category-filter';
 import { ExpenseList } from '../../components/expense-list/expense-list';

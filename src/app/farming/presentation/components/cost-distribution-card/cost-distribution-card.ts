@@ -8,8 +8,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ChartConfiguration } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
-import { CampaignLedger } from '../../../domain/model/campaign-ledger.entity';
-import { ExpenseCategory } from '../../../domain/model/expense-entry.entity';
+import { CampaignLedger } from '../../../domain/model/entities/campaign-ledger.entity';
+import { ExpenseCategory } from '../../../domain/model/entities/expense-entry.entity';
 
 /** Doughnut chart with the cost of each expense category (US-16, US-17, US-19). */
 @Component({

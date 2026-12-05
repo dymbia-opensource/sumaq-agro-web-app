@@ -2,24 +2,24 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { RecordDailyLaborExpenseCommand } from '../domain/model/record-daily-labor-expense.command';
-import { RecordFieldFreightExpenseCommand } from '../domain/model/record-field-freight-expense.command';
-import { RecordInputExpenseCommand } from '../domain/model/record-input-expense.command';
-import { CampaignLedger } from '../domain/model/campaign-ledger.entity';
-import { CropCampaign } from '../domain/model/crop-campaign.entity';
-import { FieldPlot, GeoCoordinate, SoilBaseline } from '../domain/model/field-plot.entity';
-import { CampaignLedgersApiEndpoint } from './campaign-ledgers-api-endpoint';
-import { CropCampaignsApiEndpoint } from './crop-campaigns-api-endpoint';
-import { FieldPlotsApiEndpoint } from './field-plots-api-endpoint';
+import { RecordDailyLaborExpenseCommand } from '../domain/model/commands/record-daily-labor-expense.command';
+import { RecordFieldFreightExpenseCommand } from '../domain/model/commands/record-field-freight-expense.command';
+import { RecordInputExpenseCommand } from '../domain/model/commands/record-input-expense.command';
+import { CampaignLedger } from '../domain/model/entities/campaign-ledger.entity';
+import { CropCampaign } from '../domain/model/entities/crop-campaign.entity';
+import { FieldPlot, GeoCoordinate, SoilBaseline } from '../domain/model/entities/field-plot.entity';
+import { CampaignLedgersApiEndpoint } from './endpoints/campaign-ledgers-api-endpoint';
+import { CropCampaignsApiEndpoint } from './endpoints/crop-campaigns-api-endpoint';
+import { FieldPlotsApiEndpoint } from './endpoints/field-plots-api-endpoint';
 import { FileDownloader } from '../../shared/infrastructure/file-downloader';
 import { CostReportPdf } from './cost-report-pdf';
-import { OfflineSync } from './offline-sync';
-import { PendingOperationType } from './pending-operation';
+import { OfflineSync } from './offline/offline-sync';
+import { PendingOperationType } from './offline/pending-operation';
 import {
   ExpenseCommand,
   PendingExpenseAssembler,
   PendingExpensePayload,
-} from './pending-expense-assembler';
+} from './assemblers/pending-expense-assembler';
 
 /**
  * Infrastructure facade for field plot, crop campaign and cost ledger endpoint operations.

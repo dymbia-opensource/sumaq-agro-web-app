@@ -7,7 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SoilBaseline, SoilTexture } from '../../../domain/model/field-plot.entity';
+import { SoilBaseline, SoilTexture } from '../../../domain/model/entities/field-plot.entity';
 
 /** Data typed by the producer from the soil analysis. */
 export interface SoilBaselineData {

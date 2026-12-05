@@ -6,26 +6,24 @@ import { iamGuard } from './iam/infrastructure/iam.guard';
 import { roleGuard } from './shared/infrastructure/role.guard';
 import { activeSubscriptionGuard } from './subscriptions/infrastructure/active-subscription.guard';
 
-const iamRoutes = () => import('./iam/presentation/iam.routes').then((m) => m.iamRoutes);
+const iamRoutes = () => import('./iam/iam.routes').then((m) => m.iamRoutes);
 
 const layout = () => import('./shared/presentation/components/layout/layout').then((m) => m.Layout);
 
 const pageNotFound = () =>
   import('./shared/presentation/views/page-not-found/page-not-found').then((m) => m.PageNotFound);
 
-const farmingRoutes = () =>
-  import('./farming/presentation/farming.routes').then((m) => m.farmingRoutes);
+const farmingRoutes = () => import('./farming/farming.routes').then((m) => m.farmingRoutes);
 
-const cropRoutes = () => import('./crop/presentation/crop.routes').then((m) => m.cropRoutes);
+const cropRoutes = () => import('./crop/crop.routes').then((m) => m.cropRoutes);
 
-const profilesRoutes = () =>
-  import('./profiles/presentation/profiles.routes').then((m) => m.profilesRoutes);
+const profilesRoutes = () => import('./profiles/profiles.routes').then((m) => m.profilesRoutes);
 
 const certificationRoutes = () =>
-  import('./certification/presentation/certification.routes').then((m) => m.certificationRoutes);
+  import('./certification/certification.routes').then((m) => m.certificationRoutes);
 
 const subscriptionsRoutes = () =>
-  import('./subscriptions/presentation/subscriptions.routes').then((m) => m.subscriptionsRoutes);
+  import('./subscriptions/subscriptions.routes').then((m) => m.subscriptionsRoutes);
 
 const publicTraceability = () =>
   import('./certification/presentation/views/public-traceability/public-traceability').then(
@@ -87,8 +85,7 @@ export const routes: Routes = [
         children: [
           {
             path: 'alerts',
-            loadComponent: () =>
-              import('./crop/presentation/crop.routes').then((m) => m.agriculturalAlerts()),
+            loadComponent: () => import('./crop/crop.routes').then((m) => m.agriculturalAlerts()),
             title: 'crop.alerts-title',
           },
           { path: 'certificates', loadChildren: certificationRoutes },
@@ -96,16 +93,14 @@ export const routes: Routes = [
             path: 'dashboard',
             providers: [provideCharts(withDefaultRegisterables())],
             loadComponent: () =>
-              import('./farming/presentation/farming.routes').then((m) => m.myPlotDashboard()),
+              import('./farming/farming.routes').then((m) => m.myPlotDashboard()),
             title: 'option.my-plot',
           },
           {
             path: 'cooperative/dashboard',
             providers: [provideCharts(withDefaultRegisterables())],
             loadComponent: () =>
-              import('./profiles/presentation/profiles.routes').then((m) =>
-                m.institutionalDashboard(),
-              ),
+              import('./profiles/profiles.routes').then((m) => m.institutionalDashboard()),
             title: 'profiles.cooperative.dashboard.tab-title',
           },
           { path: '', loadChildren: farmingRoutes },

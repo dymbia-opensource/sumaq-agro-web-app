@@ -16,7 +16,7 @@ import { ProfileCompletionDialog } from '../../components/profile-completion-dia
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { ProfilesStore } from '../../../application/profiles.store';
-import { UpdateFarmerAccountCommand } from '../../../domain/model/update-farmer-account.command';
+import { UpdateFarmerAccountCommand } from '../../../domain/model/commands/update-farmer-account.command';
 
 /** Account settings of the farmer (with its help manuals) and of the agronomist. */
 @Component({

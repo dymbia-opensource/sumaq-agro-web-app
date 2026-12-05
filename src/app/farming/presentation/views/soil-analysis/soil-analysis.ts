@@ -10,7 +10,7 @@ import {
   PageHeader,
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { FarmingStore } from '../../../application/farming.store';
-import { RecordSoilBaselineCommand } from '../../../domain/model/record-soil-baseline.command';
+import { RecordSoilBaselineCommand } from '../../../domain/model/commands/record-soil-baseline.command';
 import {
   SoilBaselineData,
   SoilBaselineForm,

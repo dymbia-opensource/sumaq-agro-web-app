@@ -2,18 +2,21 @@ import { computed, DestroyRef, inject, Injectable, Signal, signal } from '@angul
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, forkJoin } from 'rxjs';
 import { IamStore } from '../../iam/application/iam.store';
-import { CancelSubscriptionCommand } from '../domain/model/cancel-subscription.command';
-import { ConfirmPaymentCommand } from '../domain/model/confirm-payment.command';
-import { StartPaymentCheckoutCommand } from '../domain/model/start-payment-checkout.command';
-import { PaymentCheckout } from '../domain/model/payment-checkout';
-import { SelectSubscriptionPlanCommand } from '../domain/model/select-subscription-plan.command';
-import { BillingCycle } from '../domain/model/billing-cycle';
-import { Payment } from '../domain/model/payment.entity';
-import { PaymentStatus } from '../domain/model/payment-status';
-import { Plan } from '../domain/model/plan.entity';
-import { Subscription } from '../domain/model/subscription.entity';
+import { CancelSubscriptionCommand } from '../domain/model/commands/cancel-subscription.command';
+import { ConfirmPaymentCommand } from '../domain/model/commands/confirm-payment.command';
+import { StartPaymentCheckoutCommand } from '../domain/model/commands/start-payment-checkout.command';
+import { PaymentCheckout } from '../domain/model/entities/payment-checkout';
+import { SelectSubscriptionPlanCommand } from '../domain/model/commands/select-subscription-plan.command';
+import { BillingCycle } from '../domain/model/entities/billing-cycle';
+import { Payment } from '../domain/model/entities/payment.entity';
+import { PaymentStatus } from '../domain/model/entities/payment-status';
+import { Plan } from '../domain/model/entities/plan.entity';
+import { Subscription } from '../domain/model/entities/subscription.entity';
 import { SubscriptionsApi } from '../infrastructure/subscriptions-api';
-import { planForSegment, type SubscriptionSegment } from '../domain/model/subscription-segment';
+import {
+  planForSegment,
+  type SubscriptionSegment,
+} from '../domain/model/entities/subscription-segment';
 
 /**
  * Result of the last payment attempt, shown in the last step of the checkout.

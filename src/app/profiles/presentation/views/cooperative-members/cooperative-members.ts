@@ -24,7 +24,7 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { PlotAdvisorAssignment } from '../../components/plot-advisor-assignment/plot-advisor-assignment';
 import { ProfilesStore } from '../../../application/profiles.store';
-import { MemberCandidate } from '../../../domain/model/member-candidate';
+import { MemberCandidate } from '../../../domain/model/entities/member-candidate';
 
 @Component({
   selector: 'app-cooperative-members',

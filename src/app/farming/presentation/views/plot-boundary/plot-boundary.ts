@@ -10,8 +10,8 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import { FarmingStore } from '../../../application/farming.store';
-import { DelineatePlotBoundaryCommand } from '../../../domain/model/delineate-plot-boundary.command';
-import { FieldPlot, GeoCoordinate } from '../../../domain/model/field-plot.entity';
+import { DelineatePlotBoundaryCommand } from '../../../domain/model/commands/delineate-plot-boundary.command';
+import { FieldPlot, GeoCoordinate } from '../../../domain/model/entities/field-plot.entity';
 import {
   isSimplePolygon,
   MINIMUM_VERTICES,
