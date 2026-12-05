@@ -7,7 +7,7 @@
   [title]="'farming.campaigns.title' | translate"
   [subtitle]="plot() ? ('farming.campaigns.subtitle' | translate: subtitleParams()) : ''"
 >
-  @if (plot() && !hasCampaignInProgress()) {
+  @if (plotsReady() && plots().length) {
     <a mat-flat-button class="start" routerLink="new">
       <mat-icon>add</mat-icon>
       {{ 'farming.campaigns.new' | translate }}
@@ -46,13 +46,15 @@
     } @empty {
       <app-message-card icon="agriculture" [message]="'farming.campaigns.empty' | translate">
         <mat-card-actions align="end">
-          <a mat-flat-button routerLink="new">{{ 'farming.campaigns.new' | translate }}</a>
+          <a mat-flat-button routerLink="new" [queryParams]="{ plotId: plot()?.id }">
+            {{ 'farming.campaigns.new' | translate }}
+          </a>
         </mat-card-actions>
       </app-message-card>
     }
   </section>
 } @else if (!loading()) {
-  <app-message-card icon="grid_view" [message]="'farming.finances.no-ledger' | translate">
+  <app-message-card icon="grid_view" [message]="'farming.campaigns.no-plots' | translate">
     <mat-card-actions align="end">
       <a mat-flat-button routerLink="/plots">
         {{ 'farming.finances.select-plot' | translate }}

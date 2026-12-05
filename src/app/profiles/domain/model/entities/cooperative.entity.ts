@@ -8,14 +8,14 @@ import { BaseEntity } from '../../../../shared/domain/model/base-entity';
  * Management and are only referenced by their identifiers in later features.
  */
 export class Cooperative extends BaseEntity {
-  private readonly _directorUserId: number;
-  private _legalName: string;
-  private _region: string;
-  private _institutionalEmail: string;
-  private _legalRepresentative: string;
-  private _ruc: string;
-  private _headquartersAddress: string;
-  private _switchboardPhone: string;
+  readonly #directorUserId: number;
+  #legalName: string;
+  #region: string;
+  #institutionalEmail: string;
+  #legalRepresentative: string;
+  #ruc: string;
+  #headquartersAddress: string;
+  #switchboardPhone: string;
 
   constructor(props: {
     id: number;
@@ -29,39 +29,39 @@ export class Cooperative extends BaseEntity {
     switchboardPhone: string;
   }) {
     super({ id: props.id });
-    this._directorUserId = props.directorUserId;
-    this._legalName = props.legalName;
-    this._region = props.region;
-    this._institutionalEmail = props.institutionalEmail;
-    this._legalRepresentative = props.legalRepresentative;
-    this._ruc = props.ruc;
-    this._headquartersAddress = props.headquartersAddress;
-    this._switchboardPhone = props.switchboardPhone;
+    this.#directorUserId = props.directorUserId;
+    this.#legalName = props.legalName;
+    this.#region = props.region;
+    this.#institutionalEmail = props.institutionalEmail;
+    this.#legalRepresentative = props.legalRepresentative;
+    this.#ruc = props.ruc;
+    this.#headquartersAddress = props.headquartersAddress;
+    this.#switchboardPhone = props.switchboardPhone;
   }
 
   get directorUserId(): number {
-    return this._directorUserId;
+    return this.#directorUserId;
   }
   get legalName(): string {
-    return this._legalName;
+    return this.#legalName;
   }
   get region(): string {
-    return this._region;
+    return this.#region;
   }
   get institutionalEmail(): string {
-    return this._institutionalEmail;
+    return this.#institutionalEmail;
   }
   get legalRepresentative(): string {
-    return this._legalRepresentative;
+    return this.#legalRepresentative;
   }
   get ruc(): string {
-    return this._ruc;
+    return this.#ruc;
   }
   get headquartersAddress(): string {
-    return this._headquartersAddress;
+    return this.#headquartersAddress;
   }
   get switchboardPhone(): string {
-    return this._switchboardPhone;
+    return this.#switchboardPhone;
   }
 
   /** Updates the legal and contact information managed by the director. */
@@ -88,12 +88,12 @@ export class Cooperative extends BaseEntity {
       throw new Error('profiles.errors.email');
     }
 
-    this._legalName = values.legalName;
-    this._region = values.region;
-    this._institutionalEmail = values.institutionalEmail.toLowerCase();
-    this._legalRepresentative = values.legalRepresentative;
-    this._ruc = values.ruc;
-    this._headquartersAddress = values.headquartersAddress;
-    this._switchboardPhone = values.switchboardPhone;
+    this.#legalName = values.legalName;
+    this.#region = values.region;
+    this.#institutionalEmail = values.institutionalEmail.toLowerCase();
+    this.#legalRepresentative = values.legalRepresentative;
+    this.#ruc = values.ruc;
+    this.#headquartersAddress = values.headquartersAddress;
+    this.#switchboardPhone = values.switchboardPhone;
   }
 }

@@ -3,7 +3,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IamStore } from '../../../../iam/application/iam.store';
-import { navigationFor, navigationLabelFor } from '../../../infrastructure/navigation-config';
 
 /** One step of the breadcrumb: an i18n key and, optionally, the route it opens. */
 export interface Breadcrumb {
@@ -54,13 +53,12 @@ export class PageHeader {
   protected readonly trail = computed<Breadcrumb[]>(() => {
     const steps = this.breadcrumbs();
     if (steps.length < 2) return [];
-    const experience = this.session.activeUser()?.experience;
-    if (!experience) return steps;
-    const menu = navigationFor(experience).flatMap((section) => section.options);
+    if (!this.session.hasActiveUser()) return steps;
+    const menu = this.session.navigationSections().flatMap((section) => section.options);
     if (menu.some((option) => option.link === this.path)) return [];
     return steps.map((step) =>
       step.link
-        ? { ...step, label: navigationLabelFor(experience, step.link) ?? step.label }
+        ? { ...step, label: this.session.navigationLabelFor(step.link) ?? step.label }
         : step,
     );
   });

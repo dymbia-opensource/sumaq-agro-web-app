@@ -25,7 +25,6 @@ import { IamStore, SessionParticipant } from '../../iam/application/iam.store';
 import { UpdateCooperativeCommand } from '../domain/model/commands/update-cooperative.command';
 import { AgronomistInvitation } from '../domain/model/entities/agronomist-invitation.entity';
 import { CooperativeMember } from '../domain/model/entities/cooperative-member.entity';
-import { CooperativeMemberDetails } from '../infrastructure/responses/cooperative-member.response';
 import { MemberCandidate } from '../domain/model/entities/member-candidate';
 import { Cooperative } from '../domain/model/entities/cooperative.entity';
 import { FarmerProfile } from '../domain/model/entities/farmer-profile.entity';
@@ -33,7 +32,7 @@ import { TechnicalAdvisor } from '../domain/model/entities/technical-advisor.ent
 import { AdvisorSummary } from '../domain/model/entities/advisor-summary';
 import { PlotAdvisorAssignment } from '../domain/model/entities/plot-advisor-assignment';
 import { PlotResponsibility } from '../domain/model/entities/plot-responsibility';
-import { ProfilesApi } from '../infrastructure/profiles-api';
+import { CooperativeMemberDetails, ProfilesApi } from '../infrastructure/profiles-api';
 
 /** One agronomist of the technical team, or an invitation still waiting for him. */
 export interface TechnicalTeamMember {
@@ -387,6 +386,17 @@ export class ProfilesStore {
             : null,
         ),
       );
+  }
+
+  /**
+   * Registers the cooperative of a director.
+   * @param directorUserId - Account of the director.
+   * @param legalName - Business name of the cooperative.
+   * @param ruc - RUC of the cooperative.
+   * @param region - Region where the cooperative works.
+   */
+  registerCooperative(directorUserId: number, legalName: string, ruc: string, region: string) {
+    return this.profilesApi.registerCooperative(directorUserId, legalName, ruc, region);
   }
 
   /**

@@ -6,9 +6,7 @@ import { SignInCommand } from '../domain/model/commands/sign-in.command';
 import { SignUpCommand } from '../domain/model/commands/sign-up.command';
 import { User } from '../domain/model/entities/user.entity';
 import { UserRole } from '../domain/model/entities/user-role';
-import { IamApi } from '../infrastructure/iam-api';
-import { SignInAssembler } from '../infrastructure/assemblers/sign-in.assembler';
-import { SignInResource } from '../infrastructure/responses/sign-in.response';
+import { IamApi, SignInResource } from '../infrastructure/iam-api';
 
 /** Identity of the signed-in user that the other bounded contexts read. */
 export interface SessionParticipant {
@@ -63,7 +61,6 @@ function tokenExpiration(token: string): number {
 @Injectable({ providedIn: 'root' })
 export class IamStore {
   private readonly iamApi = inject(IamApi);
-  private readonly assembler = new SignInAssembler();
 
   private readonly currentUserSignal = signal<User | null>(null);
   private readonly currentTokenSignal = signal<string | null>(null);
@@ -128,6 +125,38 @@ export class IamStore {
 
   /** Computed signal indicating if there is a signed-in user with a known role. */
   readonly hasActiveUser = computed(() => this.activeUser() !== null);
+
+  /** Navigation sections of the main role of the signed-in user. */
+  readonly navigationSections = computed(() => {
+    const user = this.activeUser();
+    return user ? this.iamApi.navigationFor(user.experience) : [];
+  });
+
+  /** Account page of the signed-in role; a director manages the cooperative one. */
+  readonly settingsRoute = computed(() => {
+    const user = this.activeUser();
+    return user ? this.iamApi.settingsRouteFor(user.experience) : '/settings';
+  });
+
+  /**
+   * Selects the menu entry that contains a page.
+   * @param url - Address of the page.
+   * @returns The link of the menu entry, or `null` when there is none.
+   */
+  activeNavigationLink(url: string): string | null {
+    const user = this.activeUser();
+    return user ? this.iamApi.activeNavigationLink(user.experience, url) : null;
+  }
+
+  /**
+   * Selects the menu label of a link for the signed-in role.
+   * @param link - Link of a menu entry.
+   * @returns The i18n key of the label, or `null` when the link is not in the menu.
+   */
+  navigationLabelFor(link: string): string | null {
+    const user = this.activeUser();
+    return user ? this.iamApi.navigationLabelFor(user.experience, link) : null;
+  }
 
   /**
    * Creates an instance of IamStore and restores the session saved before a reload.
@@ -267,7 +296,7 @@ export class IamStore {
     localStorage.setItem(TOKEN_KEY, signInResource.token);
     localStorage.setItem(USER_KEY, JSON.stringify({ ...signInResource, token: undefined }));
     this.currentTokenSignal.set(signInResource.token);
-    this.currentUserSignal.set(this.assembler.toEntityFromResource(signInResource));
+    this.currentUserSignal.set(this.iamApi.toUserFromSignIn(signInResource));
   }
 
   private restoreSession(): void {
@@ -280,7 +309,7 @@ export class IamStore {
     try {
       const resource = { ...(JSON.parse(user) as SignInResource), token };
       this.currentTokenSignal.set(token);
-      this.currentUserSignal.set(this.assembler.toEntityFromResource(resource));
+      this.currentUserSignal.set(this.iamApi.toUserFromSignIn(resource));
     } catch {
       this.clearSession();
     }

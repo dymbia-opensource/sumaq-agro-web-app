@@ -6,8 +6,8 @@
  * uses it for expenses, total investment and breakeven price.
  */
 export class Money {
-  private readonly _amount: number;
-  private readonly _currency: string;
+  readonly #amount: number;
+  readonly #currency: string;
 
   /**
    * Creates an amount of money.
@@ -18,18 +18,18 @@ export class Money {
     if (amount < 0) {
       throw new Error('The amount cannot be negative.');
     }
-    this._amount = amount;
-    this._currency = currency;
+    this.#amount = amount;
+    this.#currency = currency;
   }
 
   /** Amount of money. */
   get amount(): number {
-    return this._amount;
+    return this.#amount;
   }
 
   /** ISO 4217 currency code. */
   get currency(): string {
-    return this._currency;
+    return this.#currency;
   }
 
   /**
@@ -38,10 +38,10 @@ export class Money {
    * @returns A new {@link Money} with the sum.
    */
   add(other: Money): Money {
-    if (other.currency !== this._currency) {
+    if (other.currency !== this.#currency) {
       throw new Error('Cannot add amounts in different currencies.');
     }
-    return new Money(this._amount + other.amount, this._currency);
+    return new Money(this.#amount + other.amount, this.#currency);
   }
 
   /**
@@ -50,7 +50,7 @@ export class Money {
    * @returns A new {@link Money} with the product.
    */
   multiply(factor: number): Money {
-    return new Money(this._amount * factor, this._currency);
+    return new Money(this.#amount * factor, this.#currency);
   }
 
   /**
@@ -58,8 +58,8 @@ export class Money {
    * @param locale - Locale used to format the number.
    */
   format(locale = 'es-PE'): string {
-    return new Intl.NumberFormat(locale, { style: 'currency', currency: this._currency }).format(
-      this._amount,
+    return new Intl.NumberFormat(locale, { style: 'currency', currency: this.#currency }).format(
+      this.#amount,
     );
   }
 }

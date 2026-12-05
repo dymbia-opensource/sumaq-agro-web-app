@@ -12,40 +12,6 @@
     }
   </mat-form-field>
 
-  <div class="radio-field">
-    <span class="field-label">{{ 'farming.plot-form.crop-type' | translate }}</span>
-    <mat-radio-group
-      formControlName="cropType"
-      [attr.aria-label]="'farming.plot-form.crop-type' | translate"
-    >
-      @for (crop of cropTypes; track crop) {
-        <mat-radio-button [value]="crop">
-          {{ 'farming.crop-type.' + crop | translate }}
-        </mat-radio-button>
-      }
-    </mat-radio-group>
-  </div>
-
-  <mat-form-field>
-    <mat-label>{{ 'farming.plot-form.seed-variety' | translate }}</mat-label>
-    <input
-      matInput
-      formControlName="seedVariety"
-      [matAutocomplete]="varietyOptions"
-      [placeholder]="'farming.plot-form.variety-placeholder' | translate"
-      required
-    />
-    <mat-autocomplete #varietyOptions="matAutocomplete">
-      @for (variety of varieties(); track variety) {
-        <mat-option [value]="variety">{{ variety }}</mat-option>
-      }
-    </mat-autocomplete>
-    <mat-hint>{{ 'farming.plot-form.variety-hint' | translate }}</mat-hint>
-    @if (form.controls.seedVariety.touched && form.controls.seedVariety.hasError('required')) {
-      <mat-error>{{ 'common.required' | translate }}</mat-error>
-    }
-  </mat-form-field>
-
   <mat-form-field>
     <mat-label>{{ 'farming.plot-form.region' | translate }}</mat-label>
     <input
@@ -56,14 +22,6 @@
     />
     @if (form.controls.region.touched && form.controls.region.hasError('required')) {
       <mat-error>{{ 'farming.plot-form.region-required' | translate }}</mat-error>
-    }
-  </mat-form-field>
-
-  <mat-form-field>
-    <mat-label>{{ 'farming.plot-form.sowing-date' | translate }}</mat-label>
-    <input matInput type="date" formControlName="sowingDate" required />
-    @if (form.controls.sowingDate.touched && form.controls.sowingDate.hasError('required')) {
-      <mat-error>{{ 'common.required' | translate }}</mat-error>
     }
   </mat-form-field>
 

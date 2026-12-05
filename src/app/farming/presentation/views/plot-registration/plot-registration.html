@@ -12,7 +12,7 @@
 @if (error(); as error) {
   <app-message-card icon="error" [message]="error | translate" [alert]="true" />
 }
-@if (plotQuotaReached() || registrationIncomplete()) {
+@if (plotQuotaReached()) {
   <button mat-stroked-button (click)="onCancel()">
     {{ 'farming.plots.manage' | translate }}
   </button>

@@ -1,3 +1,4 @@
+import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -29,7 +30,7 @@ import { AuthLayout } from '../../components/auth-layout/auth-layout';
   templateUrl: './sign-in-form.html',
   styleUrl: './sign-in-form.css',
 })
-export class SignInForm {
+export class SignInForm extends BaseForm {
   protected readonly store = inject(IamStore);
   protected readonly hidePassword = signal(true);
   private readonly router = inject(Router);
@@ -51,6 +52,7 @@ export class SignInForm {
   });
 
   constructor() {
+    super();
     this.store.clearFeedback();
   }
 

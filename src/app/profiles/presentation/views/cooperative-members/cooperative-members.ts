@@ -23,7 +23,6 @@ import {
   PageHeader,
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { PlotAdvisorAssignment } from '../../components/plot-advisor-assignment/plot-advisor-assignment';
-import { ProfilesApi } from '../../../infrastructure/profiles-api';
 import { ProfilesStore } from '../../../application/profiles.store';
 import { MemberCandidate } from '../../../domain/model/entities/member-candidate';
 
@@ -56,7 +55,6 @@ export class CooperativeMembers {
     { label: 'profiles.cooperative.members.dossier' },
   ];
 
-  private readonly api = inject(ProfilesApi);
   private readonly store = inject(ProfilesStore);
   private readonly session = inject(IamStore);
   private readonly refresh = signal(0);
@@ -215,16 +213,16 @@ export class CooperativeMembers {
     toObservable(this.request).pipe(
       switchMap(({ user }) => {
         if (user?.experience !== 'COOPERATIVE_DIRECTOR') return of({ status: 'idle' } as const);
-        return this.api.getCooperativeByDirector(user.id).pipe(
+        return this.store.cooperativeByDirector(user.id).pipe(
           switchMap((cooperative) =>
             cooperative
-              ? this.api.getCooperativeMembers(Number(cooperative.id)).pipe(
+              ? this.store.cooperativeMembers(cooperative.id).pipe(
                   map(
                     (members) =>
                       ({
                         status: 'ready',
                         members,
-                        cooperativeId: Number(cooperative.id),
+                        cooperativeId: cooperative.id,
                         directorId: user.id,
                       }) as const,
                   ),

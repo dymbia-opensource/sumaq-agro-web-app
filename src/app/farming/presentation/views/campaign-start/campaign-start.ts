@@ -1,8 +1,10 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MessageCard } from '../../../../shared/presentation/components/message-card/message-card';
 import {
@@ -30,6 +32,8 @@ const CAMPAIGNS_ROUTE = '/campaigns';
     MatButtonModule,
     MatCardModule,
     MatProgressBarModule,
+    MatFormFieldModule,
+    MatSelectModule,
     TranslatePipe,
     PageHeader,
     MessageCard,
@@ -45,8 +49,19 @@ export class CampaignStart {
   // Store state
   readonly loading = this.store.loading;
   readonly error = this.store.error;
-  readonly plot = this.store.selectedPlot;
-  readonly hasCampaignInProgress = this.store.hasCampaignInProgress;
+  readonly plots = this.store.plots;
+  readonly plotsReady = this.store.ownedPlotsReady;
+  protected readonly plotId = signal<number | null>(
+    Number(inject(ActivatedRoute).snapshot.queryParamMap.get('plotId')) || null,
+  );
+  protected readonly plot = computed(() => this.plots().find((plot) => plot.id === this.plotId()));
+  private readonly previousCampaign = computed(() => {
+    const plot = this.plot();
+    return plot ? this.store.getCurrentCampaignOf(Number(plot.id))() : undefined;
+  });
+  protected readonly hasCampaignInProgress = computed(
+    () => this.previousCampaign()?.isActive() ?? false,
+  );
 
   // UI state
   protected readonly breadcrumbs: Breadcrumb[] = [
@@ -56,14 +71,15 @@ export class CampaignStart {
 
   /** The new campaign suggests the crop of the previous one. */
   readonly previousCropType = computed(
-    () => this.store.activeCampaign()?.cropType ?? CropType.ANDEAN_POTATO,
+    () => this.previousCampaign()?.cropType ?? CropType.ANDEAN_POTATO,
   );
 
   // Actions
   /** Turns the form data into domain commands and sends them to the store. */
   onStart(data: CampaignFormData) {
-    if (!data.sowingDate) return;
-    const plotId = this.plot()?.id as number;
+    const plot = this.plot();
+    if (!plot || !this.plotsReady() || this.hasCampaignInProgress() || !data.sowingDate) return;
+    const plotId = Number(plot.id);
     this.store.startCampaign(
       {
         start: new StartCropCampaignCommand({ plotId, season: data.season }),
@@ -75,7 +91,10 @@ export class CampaignStart {
         }),
         sowingDate: new RecordSowingDateCommand({ campaignId: 0, sowingDate: data.sowingDate }),
       },
-      () => this.onCancel(),
+      () => {
+        this.store.selectPlot(plotId);
+        this.onCancel();
+      },
     );
   }
 

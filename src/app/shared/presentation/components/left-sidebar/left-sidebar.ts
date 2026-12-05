@@ -9,7 +9,6 @@ import { filter, map } from 'rxjs';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { LayoutStore } from '../layout/layout.store';
-import { activeNavigationLink, navigationFor } from '../../../infrastructure/navigation-config';
 import { IamStore } from '../../../../iam/application/iam.store';
 
 /**
@@ -45,18 +44,10 @@ export class LeftSidebar {
   );
 
   /** Entry of the menu the visitor is inside, marked while the page is open. */
-  protected readonly activeLink = computed(() => {
-    const user = this.session.activeUser();
-
-    return user ? activeNavigationLink(user.experience, this.url()) : null;
-  });
+  protected readonly activeLink = computed(() => this.session.activeNavigationLink(this.url()));
 
   /** Navigation generated from the current participant's primary role. */
-  readonly sections = computed(() => {
-    const user = this.session.activeUser();
-
-    return user ? navigationFor(user.experience) : [];
-  });
+  readonly sections = this.session.navigationSections;
 
   protected signOut(): void {
     this.layout.closeSidebarOnHandset();

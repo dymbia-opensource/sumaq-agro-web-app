@@ -1,10 +1,10 @@
-import { ErrorHandlingEnabledBaseType } from './error-handling-enabled-base-type';
-
 /**
- * Base class for the API classes of the infrastructure layer.
+ * Defines the base type for API facades in a bounded context.
  *
  * @remarks
- * Each bounded context has one facade (for example, `FarmingApi`)
- * that groups its endpoints.
+ * A concrete API service composes one or more endpoint classes and exposes
+ * domain-driven-oriented methods to the application layer.
  */
-export abstract class BaseApi extends ErrorHandlingEnabledBaseType {}
+export abstract class BaseApi {
+  // No methods defined; child classes will compose endpoint instances
+}

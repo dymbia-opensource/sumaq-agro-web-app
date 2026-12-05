@@ -8,13 +8,13 @@ import { BaseEntity } from '../../../../shared/domain/model/base-entity';
  * for IAM, which is outside the scope of the current delivery.
  */
 export class FarmerProfile extends BaseEntity {
-  private readonly _userId: number;
-  private _phoneNumber: string;
-  private readonly _email: string;
-  private _firstName: string;
-  private _lastName: string;
-  private _dni: string;
-  private _sector: string;
+  readonly #userId: number;
+  #phoneNumber: string;
+  readonly #email: string;
+  #firstName: string;
+  #lastName: string;
+  #dni: string;
+  #sector: string;
 
   constructor(props: {
     id: number;
@@ -27,18 +27,18 @@ export class FarmerProfile extends BaseEntity {
     sector?: string;
   }) {
     super({ id: props.id });
-    this._userId = props.userId;
-    this._firstName = props.firstName?.trim() ?? '';
-    this._lastName = props.lastName?.trim() ?? '';
-    this._phoneNumber = props.phoneNumber.trim();
-    this._email = props.email;
-    this._dni = props.dni?.trim() ?? '';
-    this._sector = props.sector?.trim() ?? '';
+    this.#userId = props.userId;
+    this.#firstName = props.firstName?.trim() ?? '';
+    this.#lastName = props.lastName?.trim() ?? '';
+    this.#phoneNumber = props.phoneNumber.trim();
+    this.#email = props.email;
+    this.#dni = props.dni?.trim() ?? '';
+    this.#sector = props.sector?.trim() ?? '';
   }
 
   /** DNI the producer added so the cooperative does not have to type it; empty when he did not. */
   get dni(): string {
-    return this._dni;
+    return this.#dni;
   }
 
   /**
@@ -50,38 +50,38 @@ export class FarmerProfile extends BaseEntity {
     if (dni && !/^\d{8}$/.test(dni)) {
       throw new Error('profiles.errors.dni');
     }
-    this._dni = dni;
+    this.#dni = dni;
   }
 
   get sector(): string {
-    return this._sector;
+    return this.#sector;
   }
 
   updateSector(value: string): void {
     const sector = value.trim();
     if (sector.length > 100) throw new Error('profiles.errors.sector');
-    this._sector = sector;
+    this.#sector = sector;
   }
 
   /** Checks persisted contact details, rather than unsaved form values. */
   get missingPlotRegistrationFields(): ('dni' | 'phoneNumber' | 'sector')[] {
     const missing: ('dni' | 'phoneNumber' | 'sector')[] = [];
-    if (!/^\d{8}$/.test(this._dni)) missing.push('dni');
-    const mobile = this._phoneNumber.replace(/[\s()-]/g, '');
-    if (!/^(?:\+?51)?9\d{8}$/.test(mobile) || this._phoneNumber.length > 15)
+    if (!/^\d{8}$/.test(this.#dni)) missing.push('dni');
+    const mobile = this.#phoneNumber.replace(/[\s()-]/g, '');
+    if (!/^(?:\+?51)?9\d{8}$/.test(mobile) || this.#phoneNumber.length > 15)
       missing.push('phoneNumber');
-    if (!this._sector || this._sector.length > 100) missing.push('sector');
+    if (!this.#sector || this.#sector.length > 100) missing.push('sector');
     return missing;
   }
 
   get firstName(): string {
-    return this._firstName;
+    return this.#firstName;
   }
   get lastName(): string {
-    return this._lastName;
+    return this.#lastName;
   }
   get fullName(): string {
-    return [this._firstName, this._lastName].filter(Boolean).join(' ');
+    return [this.#firstName, this.#lastName].filter(Boolean).join(' ');
   }
 
   updateName(firstName: string, lastName: string): void {
@@ -90,20 +90,20 @@ export class FarmerProfile extends BaseEntity {
     if (!first || !last || first.length > 100 || last.length > 100) {
       throw new Error('profiles.errors.name');
     }
-    this._firstName = first;
-    this._lastName = last;
+    this.#firstName = first;
+    this.#lastName = last;
   }
 
   get userId(): number {
-    return this._userId;
+    return this.#userId;
   }
 
   get phoneNumber(): string {
-    return this._phoneNumber;
+    return this.#phoneNumber;
   }
 
   get email(): string {
-    return this._email;
+    return this.#email;
   }
 
   updatePhoneNumber(value: string): void {
@@ -111,6 +111,6 @@ export class FarmerProfile extends BaseEntity {
     if (phoneNumber.length > 15) {
       throw new Error('profiles.errors.phone');
     }
-    this._phoneNumber = phoneNumber;
+    this.#phoneNumber = phoneNumber;
   }
 }

@@ -16,37 +16,37 @@ export enum SoilTexture {
 
 /** A point of the plot polygon. */
 export class GeoCoordinate {
-  private _latitude: number;
-  private _longitude: number;
+  #latitude: number;
+  #longitude: number;
 
   constructor(latitude: number, longitude: number) {
-    this._latitude = latitude;
-    this._longitude = longitude;
+    this.#latitude = latitude;
+    this.#longitude = longitude;
   }
 
   get latitude(): number {
-    return this._latitude;
+    return this.#latitude;
   }
 
   set latitude(value: number) {
-    this._latitude = value;
+    this.#latitude = value;
   }
 
   get longitude(): number {
-    return this._longitude;
+    return this.#longitude;
   }
 
   set longitude(value: number) {
-    this._longitude = value;
+    this.#longitude = value;
   }
 }
 
 /** First soil analysis of the plot. */
 export class SoilBaseline {
-  private _ph: number;
-  private _texture: SoilTexture;
-  private _organicMatterPercentage: number;
-  private _recordedAt: Date;
+  #ph: number;
+  #texture: SoilTexture;
+  #organicMatterPercentage: number;
+  #recordedAt: Date;
 
   constructor(props: {
     ph: number;
@@ -54,55 +54,55 @@ export class SoilBaseline {
     organicMatterPercentage: number;
     recordedAt: Date;
   }) {
-    this._ph = props.ph;
-    this._texture = props.texture;
-    this._organicMatterPercentage = props.organicMatterPercentage;
-    this._recordedAt = props.recordedAt;
+    this.#ph = props.ph;
+    this.#texture = props.texture;
+    this.#organicMatterPercentage = props.organicMatterPercentage;
+    this.#recordedAt = props.recordedAt;
   }
 
   get ph(): number {
-    return this._ph;
+    return this.#ph;
   }
 
   set ph(value: number) {
-    this._ph = value;
+    this.#ph = value;
   }
 
   get texture(): SoilTexture {
-    return this._texture;
+    return this.#texture;
   }
 
   set texture(value: SoilTexture) {
-    this._texture = value;
+    this.#texture = value;
   }
 
   get organicMatterPercentage(): number {
-    return this._organicMatterPercentage;
+    return this.#organicMatterPercentage;
   }
 
   set organicMatterPercentage(value: number) {
-    this._organicMatterPercentage = value;
+    this.#organicMatterPercentage = value;
   }
 
   get recordedAt(): Date {
-    return this._recordedAt;
+    return this.#recordedAt;
   }
 
   set recordedAt(value: Date) {
-    this._recordedAt = value;
+    this.#recordedAt = value;
   }
 }
 
 /** Plot of a producer, with its GPS polygon and soil analysis. */
 export class FieldPlot extends BaseEntity {
-  private _ownerUserId: number;
-  private _name: string;
-  private _region: string;
-  private _status: PlotStatus;
-  private _boundary: GeoCoordinate[];
-  private _areaHectares: number;
-  private _agroMonitoringPolygonId: string | null;
-  private _soilBaseline: SoilBaseline | null;
+  #ownerUserId: number;
+  #name: string;
+  #region: string;
+  #status: PlotStatus;
+  #boundary: GeoCoordinate[];
+  #areaHectares: number;
+  #agroMonitoringPolygonId: string | null;
+  #soilBaseline: SoilBaseline | null;
 
   constructor(props: {
     id: number;
@@ -116,87 +116,87 @@ export class FieldPlot extends BaseEntity {
     soilBaseline?: SoilBaseline | null;
   }) {
     super({ id: props.id });
-    this._ownerUserId = props.ownerUserId;
-    this._name = props.name;
-    this._region = props.region;
-    this._status = props.status ?? PlotStatus.WITHOUT_POLYGON;
-    this._boundary = props.boundary ?? [];
-    this._areaHectares = props.areaHectares ?? 0;
-    this._agroMonitoringPolygonId = props.agroMonitoringPolygonId ?? null;
-    this._soilBaseline = props.soilBaseline ?? null;
+    this.#ownerUserId = props.ownerUserId;
+    this.#name = props.name;
+    this.#region = props.region;
+    this.#status = props.status ?? PlotStatus.WITHOUT_POLYGON;
+    this.#boundary = props.boundary ?? [];
+    this.#areaHectares = props.areaHectares ?? 0;
+    this.#agroMonitoringPolygonId = props.agroMonitoringPolygonId ?? null;
+    this.#soilBaseline = props.soilBaseline ?? null;
   }
 
   get ownerUserId(): number {
-    return this._ownerUserId;
+    return this.#ownerUserId;
   }
 
   set ownerUserId(value: number) {
-    this._ownerUserId = value;
+    this.#ownerUserId = value;
   }
 
   get name(): string {
-    return this._name;
+    return this.#name;
   }
 
   set name(value: string) {
-    this._name = value;
+    this.#name = value;
   }
 
   get region(): string {
-    return this._region;
+    return this.#region;
   }
 
   set region(value: string) {
-    this._region = value;
+    this.#region = value;
   }
 
   get status(): PlotStatus {
-    return this._status;
+    return this.#status;
   }
 
   set status(value: PlotStatus) {
-    this._status = value;
+    this.#status = value;
   }
 
   get boundary(): GeoCoordinate[] {
-    return this._boundary;
+    return this.#boundary;
   }
 
   set boundary(value: GeoCoordinate[]) {
-    this._boundary = value;
+    this.#boundary = value;
   }
 
   get areaHectares(): number {
-    return this._areaHectares;
+    return this.#areaHectares;
   }
 
   set areaHectares(value: number) {
-    this._areaHectares = value;
+    this.#areaHectares = value;
   }
 
   get agroMonitoringPolygonId(): string | null {
-    return this._agroMonitoringPolygonId;
+    return this.#agroMonitoringPolygonId;
   }
 
   set agroMonitoringPolygonId(value: string | null) {
-    this._agroMonitoringPolygonId = value;
+    this.#agroMonitoringPolygonId = value;
   }
 
   /** null until the soil analysis is recorded. */
   get soilBaseline(): SoilBaseline | null {
-    return this._soilBaseline;
+    return this.#soilBaseline;
   }
 
   set soilBaseline(value: SoilBaseline | null) {
-    this._soilBaseline = value;
+    this.#soilBaseline = value;
   }
 
   /** At least 3 points. Crop Health also uses it. */
   hasPolygon(): boolean {
-    return this._boundary.length >= 3;
+    return this.#boundary.length >= 3;
   }
 
   isMonitored(): boolean {
-    return this._status === PlotStatus.ACTIVE_MONITORING;
+    return this.#status === PlotStatus.ACTIVE_MONITORING;
   }
 }

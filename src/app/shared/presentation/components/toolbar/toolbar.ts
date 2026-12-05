@@ -2,42 +2,35 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
-import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LayoutStore } from '../layout/layout.store';
 import { CropStore } from '../../../../crop/application/crop.store';
-import { IamStore } from '../../../../iam/application/iam.store';
-import { settingsRouteFor } from '../../../infrastructure/navigation-config';
+import { AuthenticationSection } from '../../../../iam/presentation/components/authentication-section/authentication-section';
 
 /**
- * Top bar of the shell: mobile menu, search, connection status and user menu.
+ * Top bar of the shell: mobile menu, search, connection status and the authentication section.
  */
 @Component({
   selector: 'app-toolbar',
   imports: [
-    RouterLink,
     MatAutocompleteModule,
     MatButtonModule,
     MatChipsModule,
-    MatDividerModule,
     MatIconModule,
-    MatMenuModule,
     MatTooltipModule,
     MatToolbarModule,
     TranslatePipe,
+    AuthenticationSection,
   ],
   templateUrl: './toolbar.html',
   styleUrl: './toolbar.css',
 })
 export class Toolbar {
   protected readonly layout = inject(LayoutStore);
-  private readonly session = inject(IamStore);
-
   private readonly crop = inject(CropStore);
   private readonly router = inject(Router);
   protected readonly query = signal('');
@@ -63,19 +56,5 @@ export class Toolbar {
     this.query.set('');
     input.value = '';
     void this.router.navigate(['/monitoring']);
-  }
-
-  /** Display name provided by the current session projection. */
-  readonly userName = computed(() => this.session.activeUser()?.displayName ?? '');
-
-  /** Account page of the signed-in role; a director manages the cooperative one. */
-  protected readonly settingsRoute = computed(() => {
-    const experience = this.session.activeUser()?.experience;
-
-    return experience ? settingsRouteFor(experience) : '/settings';
-  });
-  protected signOut(): void {
-    this.layout.closeSidebarOnHandset();
-    this.session.signOut();
   }
 }

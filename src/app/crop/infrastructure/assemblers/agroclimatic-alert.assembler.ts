@@ -1,15 +1,23 @@
-﻿import { BaseAssembler } from '../../../shared/infrastructure/base-assembler';
+import { BaseAssembler } from '../../../shared/infrastructure/base-assembler';
 import { AgroclimaticAlert } from '../../domain/model/entities/agroclimatic-alert.entity';
 import {
   AgroclimaticAlertResource,
   AgroclimaticAlertsResponse,
 } from '../responses/agroclimatic-alert.response';
 
+/**
+ * Maps agroclimatic alert resources from the API to domain entities.
+ */
 export class AgroclimaticAlertAssembler implements BaseAssembler<
   AgroclimaticAlert,
   AgroclimaticAlertResource,
   AgroclimaticAlertsResponse
 > {
+  /**
+   * Converts a resource to a domain entity.
+   * @param resource - The resource to convert.
+   * @returns The converted entity.
+   */
   toEntityFromResource(resource: AgroclimaticAlertResource): AgroclimaticAlert {
     return new AgroclimaticAlert({
       id: resource.id,
@@ -21,6 +29,11 @@ export class AgroclimaticAlertAssembler implements BaseAssembler<
       source: resource.source,
     });
   }
+  /**
+   * Converts a domain entity to a resource.
+   * @param entity - The entity to convert.
+   * @returns The converted resource.
+   */
   toResourceFromEntity(entity: AgroclimaticAlert): AgroclimaticAlertResource {
     return {
       id: entity.id as number,
@@ -32,6 +45,11 @@ export class AgroclimaticAlertAssembler implements BaseAssembler<
       source: entity.source,
     };
   }
+  /**
+   * Converts a response envelope into a collection of domain entities.
+   * @param response - Response payload returned by the API.
+   * @returns Array of mapped domain entities.
+   */
   toEntitiesFromResponse(response: AgroclimaticAlertsResponse): AgroclimaticAlert[] {
     return response.alerts.map((r) => this.toEntityFromResource(r));
   }

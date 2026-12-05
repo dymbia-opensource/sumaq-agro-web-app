@@ -11,7 +11,6 @@ import {
 } from '@angular/core';
 import {
   catchError,
-  tap,
   concatMap,
   forkJoin,
   from,
@@ -24,16 +23,13 @@ import {
   throwError,
 } from 'rxjs';
 import { IamStore } from '../../iam/application/iam.store';
-import { FileDownloader } from '../../shared/infrastructure/file-downloader';
 import { SubscriptionsStore } from '../../subscriptions/application/subscriptions.store';
-import { CostReportPdf } from '../infrastructure/cost-report-pdf';
-import { OfflineSync } from '../infrastructure/offline/offline-sync';
-import { PendingOperationType } from '../infrastructure/offline/pending-operation';
 import { CloseCropCampaignCommand } from '../domain/model/commands/close-crop-campaign.command';
 import { ExportCampaignCostReportCommand } from '../domain/model/commands/export-campaign-cost-report.command';
 import { DelineatePlotBoundaryCommand } from '../domain/model/commands/delineate-plot-boundary.command';
 import { RecordActualYieldCommand } from '../domain/model/commands/record-actual-yield.command';
 import { RecordDailyLaborExpenseCommand } from '../domain/model/commands/record-daily-labor-expense.command';
+import { RecordFieldFreightExpenseCommand } from '../domain/model/commands/record-field-freight-expense.command';
 import { RecordInputExpenseCommand } from '../domain/model/commands/record-input-expense.command';
 import { RecordSoilBaselineCommand } from '../domain/model/commands/record-soil-baseline.command';
 import { RecordSowingDateCommand } from '../domain/model/commands/record-sowing-date.command';
@@ -54,14 +50,10 @@ import { FieldPlot, SoilBaseline } from '../domain/model/entities/field-plot.ent
 import { CampaignSummary } from '../domain/model/entities/campaign-summary';
 import { PlotSummary } from '../domain/model/entities/plot-summary';
 import { FarmingApi } from '../infrastructure/farming-api';
-import {
-  ExpenseCommand,
-  PendingExpenseAssembler,
-  PendingExpensePayload,
-} from '../infrastructure/assemblers/pending-expense-assembler';
 
 /** Any of the three expenses of the cost ledger (US-37 to US-39). */
-export type RecordExpenseCommand = ExpenseCommand;
+export type RecordExpenseCommand =
+  RecordInputExpenseCommand | RecordDailyLaborExpenseCommand | RecordFieldFreightExpenseCommand;
 
 /**
  * Commands of a new campaign (US-32 to US-34, US-40).
@@ -93,11 +85,7 @@ export interface CropCampaignSetup {
 export class FarmingStore {
   private readonly farmingApi = inject(FarmingApi);
   private readonly session = inject(IamStore);
-  private readonly offlineSync = inject(OfflineSync);
-  private readonly pendingExpenses = new PendingExpenseAssembler();
   private readonly subscriptions = inject(SubscriptionsStore);
-  private readonly fileDownloader = inject(FileDownloader);
-  private readonly costReportPdf = inject(CostReportPdf);
 
   private readonly plotsSignal = signal<FieldPlot[]>([]);
   private readonly campaignsByPlotSignal = signal<Map<number, CropCampaign[]>>(new Map());
@@ -114,7 +102,6 @@ export class FarmingStore {
   private readonly quotaOwner = signal<number | null>(null);
   private readonly quotaLoaded = signal(false);
   private readonly plotMutationBusy = signal(false);
-  private readonly registrationIncompleteSignal = signal(false);
   private readonly planPlotQuota = signal<{ ownerUserId: number; limit: number } | null>(null);
 
   /** Plots of the producer. */
@@ -132,12 +119,10 @@ export class FarmingStore {
   readonly error = this.errorSignal.asReadonly();
 
   /** `true` while the device has connection. */
-  readonly online = this.offlineSync.isOnline;
+  readonly online = this.farmingApi.isOnline;
 
   /** Expenses recorded offline that are waiting to be synchronized. */
-  readonly pendingExpenseCount = this.offlineSync.pendingCountOf(
-    PendingOperationType.FIELD_EXPENSE,
-  );
+  readonly pendingExpenseCount = this.farmingApi.pendingExpenseCount;
 
   /** `true` while the offline expenses are being synchronized. */
   readonly syncing = this.syncingSignal.asReadonly();
@@ -187,17 +172,13 @@ export class FarmingStore {
     () => this.plotQuotaReady() && this.plotCount() >= this.plotQuota(),
   );
 
-  /** A saved plot whose initial campaign failed must be reviewed before another registration. */
-  readonly registrationIncomplete = this.registrationIncompleteSignal.asReadonly();
-
   /** `true` only when a loaded producer has a free slot and no operation is in flight (US-22). */
   readonly canRegisterPlot = computed(
     () =>
       this.plotQuotaReady() &&
       this.remainingPlotSlots() > 0 &&
       !this.loading() &&
-      !this.plotMutationBusy() &&
-      !this.registrationIncomplete(),
+      !this.plotMutationBusy(),
   );
 
   /** Identifier of the plot shown in Field Management and Crop Health, or `null`. */
@@ -312,7 +293,6 @@ export class FarmingStore {
     this.plotMutationBusy.set(false);
     this.quotaOwner.set(ownerUserId);
     this.quotaLoaded.set(false);
-    this.registrationIncompleteSignal.set(false);
     this.plotsLoad?.unsubscribe();
     this.plotsLoadingSignal.set(true);
     this.startLoading();
@@ -458,16 +438,14 @@ export class FarmingStore {
   // ---------- FieldPlot aggregate ----------
 
   /**
-   * Registers a plot and starts its first campaign with the returned plot ID.
+   * Registers a plot before opening its polygon editor.
    * @remarks Rechecks the owner-scoped quota before POST and serializes local mutations.
    * The backend must enforce the quota atomically across browsers and clients.
    * @param command - Owner, name, region and declared area of the plot.
-   * @param setup - Commands of the first campaign.
    * @param onRegistered - Called with the new plot, to continue with its polygon.
    */
   registerPlot = (
     command: RegisterFieldPlotCommand,
-    setup: CropCampaignSetup,
     onRegistered?: (plot: FieldPlot) => void,
   ): void => {
     if (this.plotMutationBusy()) return;
@@ -498,7 +476,6 @@ export class FarmingStore {
       return;
     }
     const revision = this.plotRevision;
-    let created = false;
     let quotaChecked = false;
     let creationStarted = false;
     this.plotMutationBusy.set(true);
@@ -517,33 +494,22 @@ export class FarmingStore {
           creationStarted = true;
           return this.farmingApi.createPlot(plot);
         }),
-        tap((createdPlot) => {
-          if (
-            !this.isPlotParticipant(ownerUserId, revision) ||
-            createdPlot.ownerUserId !== ownerUserId
-          )
-            throw new Error('farming.errors.plot-not-owned');
-          created = true;
-          // The slot is consumed as soon as the plot exists, even if its campaign later fails.
+      )
+      .subscribe({
+        next: (createdPlot) => {
+          if (!this.isPlotParticipant(ownerUserId, revision)) return;
+          if (createdPlot.ownerUserId !== ownerUserId) {
+            this.plotMutationBusy.set(false);
+            this.quotaLoaded.set(false);
+            this.fail(null, 'farming.errors.plot-not-owned');
+            return;
+          }
           this.plotsSignal.update((plots) => [
             ...plots.filter((item) => item.id !== createdPlot.id),
             createdPlot,
           ]);
           this.campaignsByPlotSignal.update((campaigns) =>
             new Map(campaigns).set(createdPlot.id as number, []),
-          );
-        }),
-        switchMap((createdPlot) =>
-          this.createCampaign(createdPlot.id as number, setup).pipe(
-            map((campaign) => ({ createdPlot, campaign })),
-          ),
-        ),
-      )
-      .subscribe({
-        next: ({ createdPlot, campaign }) => {
-          if (!this.isPlotParticipant(ownerUserId, revision)) return;
-          this.campaignsByPlotSignal.update((campaigns) =>
-            new Map(campaigns).set(createdPlot.id as number, [campaign]),
           );
           this.plotMutationBusy.set(false);
           this.loadingSignal.set(false);
@@ -553,12 +519,10 @@ export class FarmingStore {
         error: (error) => {
           if (!this.isPlotParticipant(ownerUserId, revision)) return;
           this.plotMutationBusy.set(false);
-          this.registrationIncompleteSignal.set(created);
           // A lost POST response leaves an unknown count: refresh before attempting another write.
-          if (!quotaChecked || (creationStarted && !created)) this.quotaLoaded.set(false);
-          const key = created
-            ? 'farming.errors.registration-partial'
-            : error instanceof Error && error.message.startsWith('farming.errors.')
+          if (!quotaChecked || creationStarted) this.quotaLoaded.set(false);
+          const key =
+            error instanceof Error && error.message.startsWith('farming.errors.')
               ? error.message
               : creationStarted
                 ? 'farming.errors.registration-unconfirmed'
@@ -632,10 +596,18 @@ export class FarmingStore {
     onStarted?: (campaign: CropCampaign) => void,
   ): void => {
     const plotId = setup.start.plotId;
-    if (!this.findPlot(plotId) || this.loading()) return;
+    const ownerId = this.currentUserId();
+    if (ownerId === null || this.findPlot(plotId)?.ownerUserId !== ownerId || this.loading())
+      return;
+    if ((this.campaignsByPlotSignal().get(plotId) ?? []).some((campaign) => campaign.isActive())) {
+      this.errorSignal.set('farming.campaigns.one-in-progress');
+      return;
+    }
+    const revision = this.plotRevision;
     this.startLoading();
     this.createCampaign(plotId, setup).subscribe({
       next: (campaign) => {
+        if (!this.isPlotParticipant(ownerId, revision)) return;
         this.campaignsByPlotSignal.update((campaigns) =>
           new Map(campaigns).set(plotId, [...(campaigns.get(plotId) ?? []), campaign]),
         );
@@ -644,7 +616,15 @@ export class FarmingStore {
         this.loadingSignal.set(false);
         onStarted?.(campaign);
       },
-      error: (error) => this.fail(error, 'farming.errors.start-campaign'),
+      error: (error) => {
+        if (!this.isPlotParticipant(ownerId, revision)) return;
+        if (error instanceof HttpErrorResponse && error.status === 409) {
+          this.loadMyPlots(ownerId);
+          if (this.plotsLoading()) this.errorSignal.set('farming.campaigns.one-in-progress');
+          return;
+        }
+        this.fail(error, 'farming.errors.start-campaign');
+      },
     });
   };
 
@@ -705,7 +685,7 @@ export class FarmingStore {
    * expense only once per `clientSyncId`, so sending it again is safe.
    */
   recordExpense = (command: RecordExpenseCommand, onRecorded?: () => void): void => {
-    if (!this.offlineSync.isOnline()) {
+    if (!this.farmingApi.isOnline()) {
       this.recordOffline(command, onRecorded);
       return;
     }
@@ -717,7 +697,7 @@ export class FarmingStore {
         onRecorded?.();
       },
       error: (error) => {
-        if (!this.offlineSync.isOnline()) {
+        if (!this.farmingApi.isOnline()) {
           this.loadingSignal.set(false);
           this.recordOffline(command, onRecorded);
           return;
@@ -765,15 +745,13 @@ export class FarmingStore {
     const ledger = this.ledgersByCampaignSignal().get(command.campaignId);
     if (!campaign || !ledger) return;
     const plot = this.findPlot(campaign.plotId);
-    this.fileDownloader.save({
-      fileName: `cost-report-${campaign.season}.pdf`,
-      content: this.costReportPdf.build(
-        ledger,
-        campaign.season,
-        plot?.name ?? '',
-        plot?.areaHectares ?? 0,
-      ),
-    });
+    this.farmingApi.downloadCostReport(
+      `cost-report-${campaign.season}.pdf`,
+      ledger,
+      campaign.season,
+      plot?.name ?? '',
+      plot?.areaHectares ?? 0,
+    );
   };
 
   /**
@@ -781,10 +759,8 @@ export class FarmingStore {
    * The platform ignores the expenses that were already recorded.
    */
   syncPendingExpenses = (): void => {
-    if (this.syncingSignal() || !this.offlineSync.isOnline()) return;
-    const commands = this.offlineSync
-      .pendingOf<PendingExpensePayload>(PendingOperationType.FIELD_EXPENSE)
-      .map(this.pendingExpenses.toCommand);
+    if (this.syncingSignal() || !this.farmingApi.isOnline()) return;
+    const commands = this.farmingApi.getPendingExpenses();
     if (commands.length === 0) return;
     this.syncingSignal.set(true);
     from(commands)
@@ -803,7 +779,7 @@ export class FarmingStore {
       .subscribe({
         next: (result) => {
           if (!result) return;
-          this.offlineSync.remove([result.command.clientSyncId]);
+          this.farmingApi.removePendingExpenses([result.command.clientSyncId]);
           this.setLedger(result.ledger.campaignId, result.ledger);
         },
         complete: () => this.syncingSignal.set(false),
@@ -920,7 +896,7 @@ export class FarmingStore {
       this.fail(error, 'farming.errors.record-expense');
       return;
     }
-    this.offlineSync.enqueue(this.pendingExpenses.toOperation(command));
+    this.farmingApi.savePendingExpense(command);
     this.setLedger(ledger.campaignId, ledger);
     this.errorSignal.set(null);
     onRecorded?.();
@@ -971,7 +947,6 @@ export class FarmingStore {
     this.quotaLoaded.set(false);
     this.quotaOwner.set(null);
     this.planPlotQuota.set(null);
-    this.registrationIncompleteSignal.set(false);
     this.plotsLoadingSignal.set(false);
     this.plotsLoad?.unsubscribe();
     this.loadingSignal.set(false);

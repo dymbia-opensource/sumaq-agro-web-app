@@ -82,12 +82,25 @@
       </button>
     </mat-card-actions>
   </app-message-card>
-} @else if (!loading()) {
-  <app-message-card icon="receipt_long" [message]="'farming.finances.no-ledger' | translate">
-    <mat-card-actions align="end">
-      <a mat-flat-button routerLink="/plots">
-        {{ 'farming.finances.select-plot' | translate }}
-      </a>
-    </mat-card-actions>
-  </app-message-card>
+} @else if (!loading() && !ledgerLoading()) {
+  @if (plot(); as plot) {
+    <app-message-card
+      icon="receipt_long"
+      [message]="'farming.campaigns.no-campaign-help' | translate"
+    >
+      <mat-card-actions align="end">
+        <a mat-flat-button routerLink="/campaigns/new" [queryParams]="{ plotId: plot.id }">
+          {{ 'farming.campaigns.new' | translate }}
+        </a>
+      </mat-card-actions>
+    </app-message-card>
+  } @else {
+    <app-message-card icon="receipt_long" [message]="'farming.campaigns.no-plots' | translate">
+      <mat-card-actions align="end">
+        <a mat-flat-button routerLink="/plots">
+          {{ 'farming.finances.select-plot' | translate }}
+        </a>
+      </mat-card-actions>
+    </app-message-card>
+  }
 }

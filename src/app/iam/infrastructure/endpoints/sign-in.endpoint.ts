@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
+import { ErrorHandlingEnabledBaseType } from '../../../shared/infrastructure/error-handling-enabled-base-type';
 import { SignInCommand } from '../../domain/model/commands/sign-in.command';
 import { SignInAssembler } from '../assemblers/sign-in.assembler';
 import { SignInResource, SignInResponse } from '../responses/sign-in.response';
@@ -11,10 +12,10 @@ const signInApiEndpointUrl = `${environment.platformProviderApiBaseUrl}${environ
  * Encapsulates IAM sign-in HTTP operations.
  *
  * @remarks
- * HTTP errors reach the store untouched, so it can tell wrong credentials
- * (401) from a server that cannot be reached (0).
+ * It extends {@link ErrorHandlingEnabledBaseType} like the other endpoints, but HTTP errors reach the
+ * store untouched: the store needs the HTTP status (401, 403, 404, 409) to show the right message.
  */
-export class SignInApiEndpoint {
+export class SignInApiEndpoint extends ErrorHandlingEnabledBaseType {
   /**
    * Creates an instance of SignInApiEndpoint.
    * @param http - The HttpClient for making HTTP requests.
@@ -23,7 +24,9 @@ export class SignInApiEndpoint {
   constructor(
     private http: HttpClient,
     private assembler: SignInAssembler,
-  ) {}
+  ) {
+    super();
+  }
 
   /**
    * Authenticates a user with the remote IAM endpoint.

@@ -11,12 +11,76 @@ import { FieldPlot, GeoCoordinate, SoilBaseline } from '../domain/model/entities
 import { CampaignLedgersApiEndpoint } from './endpoints/campaign-ledgers-api-endpoint';
 import { CropCampaignsApiEndpoint } from './endpoints/crop-campaigns-api-endpoint';
 import { FieldPlotsApiEndpoint } from './endpoints/field-plots-api-endpoint';
+import { FileDownloader } from '../../shared/infrastructure/file-downloader';
+import { CostReportPdf } from './cost-report-pdf';
+import { OfflineSync } from './offline/offline-sync';
+import { PendingOperationType } from './offline/pending-operation';
+import {
+  ExpenseCommand,
+  PendingExpenseAssembler,
+  PendingExpensePayload,
+} from './assemblers/pending-expense-assembler';
 
 /**
  * Infrastructure facade for field plot, crop campaign and cost ledger endpoint operations.
  */
 @Injectable({ providedIn: 'root' })
 export class FarmingApi extends BaseApi {
+  private readonly offlineSync = inject(OfflineSync);
+  private readonly pendingExpenseAssembler = new PendingExpenseAssembler();
+  private readonly costReportPdf = inject(CostReportPdf);
+  private readonly fileDownloader = inject(FileDownloader);
+
+  /** `true` while the device has connection. */
+  readonly isOnline = this.offlineSync.isOnline;
+
+  /** Expenses recorded offline that are waiting to be synchronized. */
+  readonly pendingExpenseCount = this.offlineSync.pendingCountOf(
+    PendingOperationType.FIELD_EXPENSE,
+  );
+
+  /**
+   * Keeps an expense on the device until it can be sent.
+   * @param command - Expense recorded without connection.
+   */
+  savePendingExpense = (command: ExpenseCommand): void =>
+    this.offlineSync.enqueue(this.pendingExpenseAssembler.toOperation(command));
+
+  /**
+   * Reads the expenses kept on the device.
+   * @returns The expense commands waiting to be synchronized.
+   */
+  getPendingExpenses = (): ExpenseCommand[] =>
+    this.offlineSync
+      .pendingOf<PendingExpensePayload>(PendingOperationType.FIELD_EXPENSE)
+      .map(this.pendingExpenseAssembler.toCommand);
+
+  /**
+   * Forgets the expenses that were already synchronized.
+   * @param clientSyncIds - Identifiers of the synchronized expenses.
+   */
+  removePendingExpenses = (clientSyncIds: string[]): void => this.offlineSync.remove(clientSyncIds);
+
+  /**
+   * Downloads the cost report of a campaign as a PDF.
+   * @param fileName - Name of the downloaded file.
+   * @param ledger - Cost ledger of the campaign.
+   * @param season - Season of the campaign.
+   * @param plotName - Name of the plot.
+   * @param areaHectares - Area of the plot.
+   */
+  downloadCostReport = (
+    fileName: string,
+    ledger: CampaignLedger,
+    season: string,
+    plotName: string,
+    areaHectares: number,
+  ): void =>
+    this.fileDownloader.save({
+      fileName,
+      content: this.costReportPdf.build(ledger, season, plotName, areaHectares),
+    });
+
   private readonly plotRevision = signal(0);
   /** Notifies readers after a confirmed plot mutation; does not duplicate plot state. */
   readonly plotChanges = this.plotRevision.asReadonly();

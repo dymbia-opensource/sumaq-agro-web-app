@@ -1,3 +1,4 @@
+import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
 import { Component, inject, signal } from '@angular/core';
 import {
   FormControl,
@@ -46,7 +47,7 @@ const matchingPasswordsValidator: ValidatorFn = (group) => {
   templateUrl: './sign-up-form.html',
   styleUrl: './sign-up-form.css',
 })
-export class SignUpForm {
+export class SignUpForm extends BaseForm {
   protected readonly store = inject(IamStore);
   protected readonly hidePassword = signal(true);
   protected readonly hideConfirmPassword = signal(true);
@@ -105,6 +106,7 @@ export class SignUpForm {
     inject(ActivatedRoute).snapshot.queryParamMap.get('invitationToken')?.trim() ?? '';
 
   constructor() {
+    super();
     this.store.clearFeedback();
     // An invited user can only register as the agronomist the cooperative invited.
     if (this.invitationToken) {

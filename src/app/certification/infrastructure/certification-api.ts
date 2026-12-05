@@ -12,6 +12,7 @@ import { WeighDeliveredBatchCommand } from '../domain/model/commands/weigh-deliv
 import { HarvestBatchesApiEndpoint } from './endpoints/harvest-batches.endpoint';
 import { PublicTraceabilityApiEndpoint } from './endpoints/public-traceability.endpoint';
 import { QualityCertificatesApiEndpoint } from './endpoints/quality-certificates.endpoint';
+import { FileDownloader } from '../../shared/infrastructure/file-downloader';
 
 /**
  * Infrastructure facade of Harvest Certification: batches, certificates and
@@ -23,6 +24,7 @@ export class CertificationApi extends BaseApi {
   private readonly batches = new HarvestBatchesApiEndpoint(this.http);
   private readonly certificates = new QualityCertificatesApiEndpoint(this.http);
   private readonly traceability = new PublicTraceabilityApiEndpoint(this.http);
+  private readonly fileDownloader = inject(FileDownloader);
 
   getBatchesByCooperative = (cooperativeId: number) => this.batches.getByCooperative(cooperativeId);
   getBatch = (batchId: number) => this.batches.getById(batchId);
@@ -39,6 +41,14 @@ export class CertificationApi extends BaseApi {
   revokeCertificate = (command: RevokeQualityCertificateCommand) =>
     this.certificates.revoke(command);
   getCertificateDocument = (certificateId: number) => this.certificates.document(certificateId);
+
+  /**
+   * Saves the PDF of a certificate on the device.
+   * @param fileName - Name of the downloaded file.
+   * @param content - PDF of the certificate.
+   */
+  saveCertificateDocument = (fileName: string, content: Blob): void =>
+    this.fileDownloader.save({ fileName, content });
 
   verifyCertificate = (command: VerifyCertificateCommand) => this.traceability.verify(command);
 }

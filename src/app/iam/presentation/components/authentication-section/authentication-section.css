@@ -1,0 +1,12 @@
+.user-button .avatar {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: var(--mat-sys-tertiary);
+}
+
+@media (max-width: 959.98px) {
+  .user-name {
+    display: none;
+  }
+}

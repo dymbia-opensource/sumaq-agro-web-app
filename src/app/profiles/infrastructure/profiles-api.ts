@@ -1,4 +1,6 @@
 import { CooperativeMemberDetails } from './responses/cooperative-member.response';
+
+export type { CooperativeMemberDetails } from './responses/cooperative-member.response';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, shareReplay, tap, throwError } from 'rxjs';

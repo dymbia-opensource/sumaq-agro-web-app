@@ -20,6 +20,9 @@ import {
 } from '../../../../shared/presentation/components/page-header/page-header';
 import { CropStore } from '../../../application/crop.store';
 
+/**
+ * Shows a pest report of a producer with its inspections and prescriptions.
+ */
 @Component({
   selector: 'app-farmer-case',
   imports: [
@@ -36,24 +39,51 @@ import { CropStore } from '../../../application/crop.store';
 })
 export class FarmerCase {
   private readonly translate = inject(TranslateService);
+  /**
+   * Locale used to format dates.
+   */
   readonly locale = computed(() => (this.translate.currentLang() === 'es' ? 'es' : 'en'));
+  /**
+   * Identifier of the pest report, read from the route.
+   */
   readonly id = input.required({ transform: numberAttribute });
   readonly store = inject(CropStore);
+  /**
+   * `true` once the data of the report was loaded.
+   */
   readonly loaded = signal(false);
+  /**
+   * Prescription whose application is being confirmed, if any.
+   */
   readonly confirming = signal<number | null>(null);
 
+  /**
+   * Path from the menu to this page.
+   */
   protected readonly breadcrumbs: Breadcrumb[] = [
     { label: 'option.diagnosis-inbox', link: '/pest-reports' },
     { label: 'crop.case.title' },
   ];
+  /**
+   * Pest report shown on the page.
+   */
   readonly report = computed(() => this.store.pestReports().find((item) => item.id === this.id()));
+  /**
+   * Inspections of the pest report.
+   */
   readonly inspections = computed(() =>
     this.store.inspections().filter((item) => item.reportId === this.id()),
   );
+  /**
+   * Prescriptions of the pest report.
+   */
   readonly prescriptions = computed(() =>
     this.store.prescriptions().filter((item) => item.reportId === this.id()),
   );
 
+  /**
+   * Creates an instance of FarmerCase and loads the data of the report once the plots of the user are ready.
+   */
   constructor() {
     effect(() => {
       const ready = this.store.scopeReady();
@@ -67,6 +97,9 @@ export class FarmerCase {
     });
   }
 
+  /**
+   * Loads the data of the report again.
+   */
   reload(): void {
     this.loaded.set(false);
     if (this.store.scopeError()) {
@@ -76,6 +109,10 @@ export class FarmerCase {
     this.store.loadClinicalData(() => this.loaded.set(true));
   }
 
+  /**
+   * Registers that the producer applied a prescription.
+   * @param id - Prescription identifier.
+   */
   apply(id: number): void {
     if (this.confirming() !== id || this.store.saving()) return;
     this.store.applyPrescription(id, () => this.confirming.set(null));

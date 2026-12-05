@@ -1,3 +1,4 @@
+import { BaseForm } from '../../../../shared/presentation/components/base-form/base-form';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,6 +10,9 @@ import { RequestPasswordResetCommand } from '../../../domain/model/commands/requ
 import { AuthLayout } from '../../components/auth-layout/auth-layout';
 import { IamStore } from '../../../application/iam.store';
 
+/**
+ * Asks for an email to send a password recovery link.
+ */
 @Component({
   selector: 'app-forgot-password-form',
   imports: [
@@ -24,8 +28,11 @@ import { IamStore } from '../../../application/iam.store';
   templateUrl: './forgot-password-form.html',
   styleUrl: './forgot-password-form.css',
 })
-export class ForgotPasswordForm {
+export class ForgotPasswordForm extends BaseForm {
   protected readonly store = inject(IamStore);
+  /**
+   * Form-group for the forgot-password form.
+   */
   protected readonly form = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
@@ -33,7 +40,11 @@ export class ForgotPasswordForm {
     }),
   });
 
+  /**
+   * Creates an instance of ForgotPasswordForm and clears the previous feedback.
+   */
   constructor() {
+    super();
     this.store.clearPasswordRecovery();
 
     inject(DestroyRef).onDestroy(() => {
@@ -41,6 +52,9 @@ export class ForgotPasswordForm {
     });
   }
 
+  /**
+   * Requests the recovery email when the form is valid.
+   */
   protected submit(): void {
     if (this.store.passwordRecoveryLoading() || this.store.passwordRecoveryCompleted()) return;
     this.form.markAllAsTouched();

@@ -8,8 +8,10 @@
     <dl>
       <dt>{{ 'farming.saved.name' | translate }}</dt>
       <dd>{{ data.plot.name }}</dd>
-      <dt>{{ 'farming.saved.crop' | translate }}</dt>
-      <dd>{{ data.seedVariety }}</dd>
+      @if (data.seedVariety) {
+        <dt>{{ 'farming.saved.crop' | translate }}</dt>
+        <dd>{{ data.seedVariety }}</dd>
+      }
       <dt>{{ 'farming.saved.area' | translate }}</dt>
       <dd>
         {{ data.plot.areaHectares | number: '1.0-2' }}

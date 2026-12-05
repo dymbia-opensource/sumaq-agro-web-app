@@ -7,6 +7,9 @@ import {
   SatelliteObservationsResponse,
 } from '../responses/satellite-observation.response';
 
+/**
+ * Maps satellite observation resources from the API to domain entities.
+ */
 export class SatelliteObservationAssembler implements BaseAssembler<
   SatelliteObservation,
   SatelliteObservationResource,
@@ -18,6 +21,11 @@ export class SatelliteObservationAssembler implements BaseAssembler<
     return { plotId: command.plotId, mode: 'LATEST' };
   }
 
+  /**
+   * Converts a resource to a domain entity.
+   * @param resource - The resource to convert.
+   * @returns The converted entity.
+   */
   toEntityFromResource(resource: SatelliteObservationResource): SatelliteObservation {
     return new SatelliteObservation({
       id: resource.id,
@@ -30,6 +38,11 @@ export class SatelliteObservationAssembler implements BaseAssembler<
       cloudCoveragePercent: resource.cloudCoveragePercent,
     });
   }
+  /**
+   * Converts a domain entity to a resource.
+   * @param entity - The entity to convert.
+   * @returns The converted resource.
+   */
   toResourceFromEntity(entity: SatelliteObservation): SatelliteObservationResource {
     return {
       id: entity.id as number,
@@ -42,6 +55,11 @@ export class SatelliteObservationAssembler implements BaseAssembler<
       cloudCoveragePercent: entity.cloudCoveragePercent,
     };
   }
+  /**
+   * Converts a response envelope into a collection of domain entities.
+   * @param response - Response payload returned by the API.
+   * @returns Array of mapped domain entities.
+   */
   toEntitiesFromResponse(response: SatelliteObservationsResponse): SatelliteObservation[] {
     return response.observations.map((r) => this.toEntityFromResource(r));
   }

@@ -137,7 +137,7 @@ sumaq-agro-web-app/
 └── package.json
 ```
 
-A new *bounded context* creates its folder with the same layers, adds its `*.routes.ts` to `app.routes.ts`, and adds its translation file to `public/i18n/{es,en}/` and to `TRANSLATION_FILES` in `app.config.ts`.
+A new *bounded context* creates its folder with the same layers, adds its `*.routes.ts` to `app.routes.ts`, and adds its translations, under a key named after the context, to `public/i18n/en.json` and `public/i18n/es.json`.
 
 ## Documentation
 
@@ -152,7 +152,7 @@ A new *bounded context* creates its folder with the same layers, adds its `*.rou
 
 * **GitFlow:** `main` (production), `develop` (integration), and one `feature/<name>` branch per feature. Features are merged into `develop` using `git merge --no-ff`.
 * **Conventional Commits:** `feat(<context>): ...`, `fix(...)`, `refactor(...)`, `chore: ...`, `docs: ...`.
-* **Conflicts:** in `src/app/app.routes.ts`, preserve the lines from both branches. Each context edits only its own translation file.
+* **Conflicts:** in `src/app/app.routes.ts`, preserve the lines from both branches. Each context edits only its own top-level key of the translation files.
 
 ## Security
 

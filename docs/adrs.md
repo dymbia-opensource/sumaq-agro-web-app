@@ -33,7 +33,7 @@ Structure the frontend codebase according to Domain-Driven Design (DDD) tactical
 Accepted
 
 ### Context
-State management in modern Angular applications requires fine-grained reactivity, optimal change detection, predictable state mutations, and minimal boilerplate. The application is zoneless (no `zone.js` dependency), so the UI must react to signal changes.
+State management in modern Angular applications requires fine-grained reactivity, optimal change detection, predictable state mutations, and minimal boilerplate. The UI reacts to signal changes; `zone.js` also runs change detection after browser events (ADR 012).
 
 ### Decision
 Use lightweight, domain-scoped application stores (`IamStore`, `ProfilesStore`, `SubscriptionsStore`, `FarmingStore`, `CropStore`, `CertificationStore`, and `LayoutStore` in `shared`) powered by Angular Signals (`signal`, `WritableSignal`, `computed`, and `inject()`):
@@ -42,7 +42,7 @@ Use lightweight, domain-scoped application stores (`IamStore`, `ProfilesStore`, 
 - Asynchronous API interactions update signal state reactively, including loading and error states typed as string unions (e.g., `IamError`).
 
 ### Consequences
-- **Positive**: Integrates natively with Angular's zoneless signal reactivity; removes external state library dependencies.
+- **Positive**: Integrates natively with Angular signal reactivity; removes external state library dependencies.
 - **Negative**: Developers must follow conventions for managing immutable state updates inside store methods.
 
 ---
@@ -119,15 +119,15 @@ Accepted
 The application must support English and Spanish with runtime language switching without full page reloads, including dates and numbers formatted for Peru.
 
 ### Decision
-Use `@ngx-translate/core` and `@ngx-translate/http-loader` with one translation file per bounded context in `public/i18n/{lang}/` (`shared.json`, `iam.json`, `profiles.json`, `subscriptions.json`, `farming.json`, `crop.json`, `certification.json`):
-- Multi-file loader (`provideTranslateMultiHttpLoader`) configured in `app.config.ts`, with English as fallback.
+Use `@ngx-translate/core` and `@ngx-translate/http-loader` with one translation file per language, `public/i18n/en.json` and `public/i18n/es.json`, as in the reference application. Each bounded context keeps its keys under its own top-level key (`farming`, `crop`, `profiles`, `certification`, `iam`, `subscriptions`):
+- HTTP loader (`provideTranslateHttpLoader`) configured in `app.config.ts`, with English as fallback.
 - `LanguageSwitcher` shared component allows user-driven language toggling at runtime.
 - `TranslatedTitleStrategy` translates the browser tab title of each route.
 - Spanish (Peru) locale data (`es-PE`) is registered for Angular date and number pipes.
 
 ### Consequences
 - **Positive**: Dynamic, client-side translation switching without page reload; each bounded context owns its translation keys.
-- **Negative**: Async loading of translation files requires handling initial translation initialization; a new bounded context must be added to `TRANSLATION_FILES`.
+- **Negative**: Async loading of translation files requires handling initial translation initialization; the two files grow with every bounded context.
 
 ---
 
@@ -222,26 +222,26 @@ Producers draw plot boundaries and see NDVI/NDWI imagery on a map, dashboards sh
 
 ### Consequences
 - **Positive**: Open-source, lightweight libraries without paid map or chart services.
-- **Negative**: Leaflet and Chart.js are imperative libraries that must be wrapped carefully in components.
+- **Negative**: Leaflet, Chart.js and `ng2-charts` are dependencies outside the reference application; they are kept because maps and charts are core features of the product. Leaflet and Chart.js are imperative libraries that must be wrapped carefully in components.
 
 ---
 
-## ADR 012: Zoneless Change Detection Instead of zone.js
+## ADR 012: zone.js Change Detection as in the Reference Application
 
 ### Status
-Accepted
+Accepted (supersedes the zoneless decision of version 2.2.0)
 
 ### Context
-The reference application of the course (`learning-center`) loads `zone.js` and uses `provideZoneChangeDetection`, so Angular checks the whole component tree after every asynchronous browser task. SumaqAgro keeps all UI state in signals (see ADR 002) and also renders Leaflet maps and Chart.js charts (see ADR 011). These libraries emit high-frequency events (`mousemove`, `tileload`, animation frames) that, with `zone.js`, would trigger a full change detection pass over the 77 components of the application for each event.
+The reference application of the course (`learning-center`) loads `zone.js` and registers `provideZoneChangeDetection({ eventCoalescing: true })`. Version 2.2.0 of SumaqAgro was zoneless. The team aligns the change detection with the reference application.
 
 ### Decision
-- Keep the application zoneless, which is the default change detection mode of Angular since version 21: `zone.js` is not installed and `provideZoneChangeDetection` is not registered.
-- Update the view only through signals, `computed`, `effect`, `afterRenderEffect` and template events.
-- Karma runs the unit tests without `zone.js/testing`.
+- Install `zone.js` and load it as a polyfill of the build (`zone.js`) and of the unit tests (`zone.js`, `zone.js/testing`).
+- Register `provideZoneChangeDetection({ eventCoalescing: true })` in `app.config.ts`.
+- Keep the UI state in signals (ADR 002); they work the same with `zone.js`.
 
 ### Consequences
-- **Positive**: Change detection only runs when a signal changes, so dragging or zooming a map and animating a chart do not re-check the whole application; the initial bundle does not include `zone.js`.
-- **Negative**: This is a deliberate difference from the reference application. State changed outside a signal (for example, a plain field updated in a Leaflet callback) does not refresh the view, so new code must keep using signals.
+- **Positive**: Same change detection as the reference application.
+- **Negative**: Leaflet and Chart.js emit frequent events (`mousemove`, `tileload`, animation frames) that now trigger change detection; event coalescing groups them, and the bundle includes `zone.js`.
 
 ---
 
@@ -261,3 +261,39 @@ The course asks teams to adopt standard coding conventions (Angular coding style
 ### Consequences
 - **Positive**: Every member is checked by the same rules; accessibility problems in templates fail the lint; tests follow the conventions taught in the course.
 - **Negative**: Prettier is an extra dependency that the reference application does not use; formatting the whole code base at once must be coordinated with the team to avoid merge conflicts.
+
+---
+
+## ADR 014: Component Inputs, Outputs and Effects
+
+### Status
+Accepted
+
+### Context
+The reference application has no child components that receive data, so it does not show `input()`, `output()` or `effect()`. SumaqAgro splits its views into presentational components (`presentation/components`) that receive data from the view that hosts them.
+
+### Decision
+- Presentational components receive data with `input()` and notify the view with `output()`; they never inject a store.
+- Views read the state of the stores through signals and `computed`; `effect()` is only used to start a load when a signal the view depends on changes (for example, the selected plot).
+
+### Consequences
+- **Positive**: Uses the standard Angular API for component communication; components stay reusable and testable.
+- **Negative**: These APIs are not shown in the reference application.
+
+---
+
+## ADR 015: HTTP Status Available to the Stores of IAM and Certification
+
+### Status
+Accepted
+
+### Context
+Endpoints that are not CRUD extend `ErrorHandlingEnabledBaseType`, as `SignInApiEndpoint` does in the reference application, and translate HTTP errors with `handleError`. The IAM and Certification stores choose the message shown to the user from the HTTP status (wrong credentials 401, email in use 409, batch of another cooperative 403, certificate not found 404).
+
+### Decision
+- Every endpoint extends `BaseApiEndpoint` (CRUD) or `ErrorHandlingEnabledBaseType` (other operations).
+- `SignInApiEndpoint`, `SignUpApiEndpoint`, `PasswordRecoveryApiEndpoint`, `HarvestBatchesApiEndpoint`, `QualityCertificatesApiEndpoint` and `PublicTraceabilityApiEndpoint` do not apply `handleError`, so the store receives the original `HttpErrorResponse`. The other endpoints apply it.
+
+### Consequences
+- **Positive**: Users keep precise error messages.
+- **Negative**: Six endpoints differ from the reference application, which always applies `handleError`.

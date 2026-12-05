@@ -2,7 +2,6 @@ import { computed, DestroyRef, inject, Injectable, Signal, signal } from '@angul
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, forkJoin } from 'rxjs';
 import { IamStore } from '../../iam/application/iam.store';
-import { FileDownloader } from '../../shared/infrastructure/file-downloader';
 import { CancelSubscriptionCommand } from '../domain/model/commands/cancel-subscription.command';
 import { ConfirmPaymentCommand } from '../domain/model/commands/confirm-payment.command';
 import { StartPaymentCheckoutCommand } from '../domain/model/commands/start-payment-checkout.command';
@@ -36,7 +35,6 @@ export type PaymentResult =
 export class SubscriptionsStore {
   private readonly destroyRef = inject(DestroyRef);
   private readonly subscriptionsApi = inject(SubscriptionsApi);
-  private readonly fileDownloader = inject(FileDownloader);
   private readonly iam = inject(IamStore);
   private subscriptionRequest = 0;
   private loadedUserId: number | null = null;
@@ -362,7 +360,7 @@ export class SubscriptionsStore {
       this.errorSignal.set('subscriptions.errors.receipt');
       return;
     }
-    this.fileDownloader.save(this.subscriptionsApi.buildReceipt(payment));
+    this.subscriptionsApi.downloadReceipt(payment);
   };
 
   /** Clears the checkout (selected plan and result) when the user leaves it. */

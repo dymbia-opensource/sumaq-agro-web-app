@@ -77,16 +77,8 @@
   --mat-chip-elevated-selected-container-color: var(--mat-sys-secondary-container);
 }
 
-.user-button .avatar {
-  font-size: 32px;
-  width: 32px;
-  height: 32px;
-  color: var(--mat-sys-tertiary);
-}
-
 @media (max-width: 959.98px) {
-  .connection,
-  .user-name {
+  .connection {
     display: none;
   }
 }

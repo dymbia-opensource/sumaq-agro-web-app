@@ -14,7 +14,7 @@ export class RegistrationSteps {
 
   /** Number and i18n key of each step. */
   protected readonly steps = [
-    { number: 1, label: 'farming.steps.crop-data' },
+    { number: 1, label: 'farming.steps.plot-data' },
     { number: 2, label: 'farming.steps.map-title' },
   ];
 }
